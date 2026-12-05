@@ -3,12 +3,12 @@
 """Source-bound matched ideal and separately labelled phenomenological trials."""
 from __future__ import annotations
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 import phase1i_css_pauli as css
 import phase1i_experiment as old
@@ -17,7 +17,7 @@ import qada104_decoder as joint
 
 ROOT = Path(__file__).resolve().parents[1]
 BINARY = ROOT / "build/bin" / ("qec_binary_cli.exe" if os.name == "nt" else "qec_binary_cli")
-SCHEMA = "qec-ada.qada104.correlated.v1"
+SCHEMA = "qec-ada.qada104.correlated.v2"
 OUTCOMES = ("STABILIZER_EQUIVALENT_SUCCESS", "NONTRIVIAL_LOGICAL", "DETECTED_UNRESOLVED")
 PROTOCOL = {
     "matched_seed": old.SEED, "rates": list(old.RATES), "trials": old.TRIALS,
@@ -27,6 +27,7 @@ PROTOCOL = {
     "exact_limit": joint.EXACT_LIMIT, "sweeps": joint.SWEEPS,
     "noisy_lane": "static data error, 3 independent readout rounds, 500 bps per check, majority; not circuit-level",
     "correlated_lane": "disjoint adjacent index pairs, 800 bps per pair, same uniform Pauli on both; not physical geometry",
+    "unsolved_candidate_outcome": "DETECTED_UNRESOLVED_without_placeholder_classification",
     "historical_cohort_previously_observed": True,
     "raw_matrices_redistributed": False,
 }
@@ -37,11 +38,23 @@ def bits(mask, n):
 
 
 def native(model, x, z):
-    args = [str(model.n), str(len(model.xrows)), str(len(model.zrows)),
-            bits(x, model.n), bits(z, model.n)]
-    args += [bits(r, model.n) for r in model.xrows+model.zrows]
-    p = subprocess.run([str(BINARY), *args], capture_output=True, text=True,
-                       timeout=30, check=False)
+    # The built native classifier is the only executable. All variable
+    # arguments are bounded decimal dimensions or binary vector data,
+    # never paths, options, executable names, or shell fragments.
+    n = model.n
+    if (type(n) is not int or not 1 <= n <= 128
+            or not 1 <= len(model.xrows) <= 128
+            or not 1 <= len(model.zrows) <= 128):
+        raise ValueError("native CSS dimensions outside bounds")
+    masks_to_encode = (x, z, *model.xrows, *model.zrows)
+    if any(type(v) is not int or not 0 <= v < (1 << n)
+           for v in masks_to_encode):
+        raise ValueError("native CSS mask outside bounds")
+    p = subprocess.run(
+        ["qec_binary_cli", str(n), str(len(model.xrows)), str(len(model.zrows)),
+         *(bits(v, n) for v in masks_to_encode)],
+        executable=str(BINARY), cwd=ROOT, shell=False,
+        capture_output=True, text=True, timeout=30, check=False)
     if p.returncode or p.stderr or p.stdout.strip() not in OUTCOMES:
         raise ValueError("native GF(2) classification failed: " + p.stderr)
     outcome = p.stdout.strip()
@@ -63,9 +76,15 @@ def masks(tape):
 
 def evaluate(model, tape, sz, sx):
     candidate = joint.decode(model, sz, sx)
-    x,z = masks(tape)
+    # An inconsistent readout has no feasible correction. The returned
+    # zero masks are placeholders, not evidence of successful decoding.
+    if not candidate["solved"]:
+        outcome = OUTCOMES[2]
+    else:
+        x, z = masks(tape)
+        outcome = native(model, x ^ candidate["x"], z ^ candidate["z"])
     return {"measured_z": list(sz), "measured_x": list(sx), "candidate": candidate,
-            "outcome": native(model, x ^ candidate["x"], z ^ candidate["z"])}
+            "outcome": outcome}
 
 
 def noisy(target, code, rate, trial, side):
@@ -154,6 +173,30 @@ def make(donors, baseline):
     return old.canonical({**data,"sha256": old.digest(old.canonical(data))})+b"\n"
 
 
+def publish_receipt(path: Path, raw: bytes) -> None:
+    """Publish complete bytes atomically without replacing existing evidence.
+
+    A same-directory temporary file is flushed and fsynced before linking.
+    The final hard link is atomic and fails if the destination already
+    exists (including symlinks). No check-then-replace race or partial
+    final file. Filesystems without hard-link support fail closed.
+    """
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+                mode="wb", prefix=".qada104-", suffix=".tmp",
+                dir=path.parent, delete=False) as handle:
+            temporary = Path(handle.name)
+            if handle.write(raw) != len(raw):
+                raise OSError("incomplete QADA-104 receipt write")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=("create","verify"))
@@ -169,8 +212,7 @@ def main():
             raise ValueError("baseline too large")
         raw = make({"simula":a.simula,"explicit":a.explicit},a.baseline.read_bytes())
         if a.action == "create":
-            with a.path.open("xb") as h:
-                h.write(raw)
+            publish_receipt(a.path, raw)
         else:
             if a.path.stat().st_size != len(raw) or a.path.read_bytes() != raw:
                 raise ValueError("QADA-104 full semantic replay mismatch")
