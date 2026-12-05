@@ -29,8 +29,9 @@ the verbatim mirror is immutable. See [porting history](docs/PORTING.md).
 QADA-101 merged via PR #12 at `9b6e0863a409cf4d0bc274c216bad5bbfdda6824`.
 QADA-102 merged via PR #13 at `e8cc6d181c598ad62ac86989b32ea428ada70f55`.
 QADA-103 merged via PR #14 at `8a54ec117cdb974285de29c4d390fc93f8a50ae6`.
-QADA-104 is the next implementation candidate: [correlated decoder](docs/QADA104_CORRELATED_DECODER.md).
-QADA-105–106 remain proposals, not executed evidence. Keep frozen source bytes, licences, deterministic
+QADA-104 merged via PR #15 at `82c9d35079e27340f85e1d3e023ab75dc35a445b`.
+QADA-105 is the next implementation candidate: [trusted evidence kernel](docs/QADA105_TRUSTED_EVIDENCE.md).
+QADA-106 remains a proposal, not executed evidence. Keep frozen source bytes, licences, deterministic
 ordering, independent oracles, exact commit/tree identity, and separate
 build, runtime, proof, performance and hardware claims. Each PR requires
 full regression and independent review; no automatic merge/tag/deployment.

@@ -48,3 +48,5 @@ until separately ported, tested and verified.
 - [QADA-103 — Production proof discipline](QADA103_PROOF_DISCIPLINE.md)
 
 - [QADA-104 — Correlated decoder](QADA104_CORRELATED_DECODER.md)
+
+- [QADA-105 — Trusted evidence kernel](QADA105_TRUSTED_EVIDENCE.md)

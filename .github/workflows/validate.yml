@@ -377,3 +377,38 @@ jobs:
             echo "invalid trit accepted" >&2
             exit 1
           fi
+
+  trusted-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install native toolchain and optional Ed25519 backend (CI only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild python3-cryptography
+      - name: Build native trust kernel
+        run: gprbuild -p -P qec_ada.gpr qec_trust_cli.adb
+      - name: Mandatory real-signature and persistent admission trials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x build/bin/qec_trust_cli
+          python3 -c 'from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; k=Ed25519PrivateKey.generate(); k.public_key().verify(k.sign(b"probe"),b"probe")'
+          mkdir -p evidence/qada105
+          git rev-parse HEAD HEAD^{tree} > evidence/qada105/source.txt
+          python3 -c 'import cryptography, sqlite3; print(cryptography.__version__, sqlite3.sqlite_version)' >> evidence/qada105/source.txt
+          python3 -m unittest discover -s tests -p test_qada105.py -v 2>&1 | tee evidence/qada105/trials.txt
+          grep -F 'Ran 12 tests' evidence/qada105/trials.txt
+          if grep -E 'skipped|FAILED' evidence/qada105/trials.txt; then exit 1; fi
+      - name: Retain trial output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada105-trials-${{ github.sha }}
+          path: evidence/qada105/
+          if-no-files-found: warn
+          retention-days: 30

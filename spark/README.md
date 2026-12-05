@@ -31,3 +31,10 @@ The additional project qec_production.gpr analyzes actual
 codes/qec_proof_kernel.ad[sb] used by rank, circuit and toric execution.
 Run `python3 scripts/prove_qada103.py --output /tmp/qada103-proof`
 from an exact committed checkout. Caller bodies remain outside this target.
+
+## QADA-105 admission kernel
+
+The separate qec_trust.gpr target analyzes the executing qec_trust_gate
+unit. Its contracts cover admission and revocation decision/capacity properties conditional
+on supplied facts; cryptographic verification, SQLite transaction semantics,
+replay history construction and operator custody are not analyzed.

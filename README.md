@@ -406,3 +406,10 @@ Native GF(2) CSS residual classification and deterministic paired
 joint-support candidate selection, with frozen Phase 1I comparison and
 separate static-readout and index-pair noise experiments.
 See [protocol and limits](docs/QADA104_CORRELATED_DECODER.md).
+
+## QADA-105 — Trusted evidence kernel (candidate)
+
+An opt-in local observation gate composes real Ed25519 evidence and
+independently pinned grants, native SPARK admission decisions, and
+transactional SQLite replay/revocation history. No decoder or network
+service is connected to it. See [trust and storage boundaries](docs/QADA105_TRUSTED_EVIDENCE.md).

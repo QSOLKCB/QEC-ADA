@@ -1,0 +1,9 @@
+project QEC_Trust is
+   for Languages use ("Ada");
+   for Source_Dirs use ("../invariants");
+   for Source_Files use ("qec_trust_gate.ads", "qec_trust_gate.adb");
+   for Object_Dir use "../build/spark-trust";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022");
+   end Compiler;
+end QEC_Trust;
