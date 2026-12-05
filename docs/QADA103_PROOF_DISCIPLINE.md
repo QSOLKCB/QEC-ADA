@@ -37,6 +37,12 @@ The strict proof command uses --mode=all --level=2 --report=all
 --checks-as-errors=on --warnings=error --output=oneline -f.
 Receipts include commit/tree, SHA-256 of analyzed and caller-context
 files, policy hashes, command, prover version, status and raw log digest.
+The proof driver invokes only fixed version and proof argument vectors,
+without a shell, using the same absolute executable selected from the
+operator/CI-controlled PATH. A malicious toolchain or PATH is outside
+this source-level command-injection boundary; the output directory
+argument never enters the subprocess command. Mocked invocation tests
+are regression checks, not proof evidence.
 CI retains the report and receipt per run. No proof count is inferred
 from diagnostic line counts. PASS requires successful strict execution.
 

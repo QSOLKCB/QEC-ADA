@@ -48,11 +48,6 @@ def identities(paths: tuple[str, ...]) -> dict[str, str]:
     return result
 
 
-def run(argv: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(argv, cwd=ROOT, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, check=False)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path,
@@ -76,11 +71,25 @@ def main() -> int:
     tool = shutil.which("gnatprove")
     log = b"GNATprove unavailable; no formal proof executed.\n"
     if tool:
-        version = run([tool, "--version"])
+        # PATH is an operator/CI trust boundary. Use the same selected
+        # absolute executable for both calls; no user-supplied arguments,
+        # shell interpretation, or generic command-dispatch helper.
+        executable = str(Path(tool).absolute())
+        version = subprocess.run(
+            ["gnatprove", "--version"], executable=executable,
+            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            shell=False, check=False)
         receipt["tool_version"] = version.stdout.decode("utf-8", "replace").strip()
         log = version.stdout
         if version.returncode == 0:
-            proof = run([tool, *ARGS])
+            proof = subprocess.run(
+                ["gnatprove", "-P", "spark/qec_production.gpr",
+                 "-u", "qec_proof_kernel.adb", "--mode=all", "--level=2",
+                 "--report=all", "--checks-as-errors=on", "--warnings=error",
+                 "--output=oneline", "-f"],
+                executable=executable, cwd=ROOT, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, shell=False, check=False)
+            receipt["command"] = proof.args
             log = proof.stdout
             receipt["returncode"] = proof.returncode
             receipt["status"] = ("PASS" if proof.returncode == 0 and log.strip()
