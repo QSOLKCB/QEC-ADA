@@ -26,8 +26,9 @@ the verbatim mirror is immutable. See [porting history](docs/PORTING.md).
 | QADA-105 | Trusted Evidence Kernel | Verify signed source/input/result identities with established crypto backend; SPARK authorization, monotonic revocation, fail-closed capacity; test applicable Phase 623 scenarios, concurrent admission and restart/recovery under explicit storage assumptions |
 | QADA-106 | Performance Observatory | Invariant-based optimization, scalar/native differential tests, deterministic workload/receipt, latency and post-exec memory measurements; only claim measured equivalent-workload improvements |
 
-QADA-101 is the first implementation candidate. Future rows are proposals,
-not executed evidence. Keep frozen source bytes, licences, deterministic
+QADA-101 merged via PR #12 at `9b6e0863a409cf4d0bc274c216bad5bbfdda6824`.
+QADA-102 is the next implementation candidate: [native toric engine](docs/QADA102_TORIC_ENGINE.md).
+QADA-103–106 remain proposals, not executed evidence. Keep frozen source bytes, licences, deterministic
 ordering, independent oracles, exact commit/tree identity, and separate
 build, runtime, proof, performance and hardware claims. Each PR requires
 full regression and independent review; no automatic merge/tag/deployment.

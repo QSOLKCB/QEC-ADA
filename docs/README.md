@@ -42,3 +42,5 @@ Only the initial bounded GF(3) arithmetic and demo syndrome calculation are
 native implementation candidates. All other documentation is source context
 until separately ported, tested and verified.
 
+
+- [QADA-102 — Native toric engine](QADA102_TORIC_ENGINE.md)

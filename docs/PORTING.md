@@ -167,3 +167,9 @@ decoders are not claimed.
 See [ROADMAP.md](../ROADMAP.md) for QADA-101–106, with Phase 1J retained.
 [QADA-101](QADA101_ALGEBRAIC_FOUNDATION.md) adds the independent native
 algebra and circuit lane without promoting any decoder.
+
+## QADA-102 — Native toric engine
+
+[Implementation and limits](QADA102_TORIC_ENGINE.md): finite GF(3) CSS
+construction, immutable sparse radius-one candidates, syndrome-only lookup
+and exact residual classification. Preserve existing decoder lanes.
