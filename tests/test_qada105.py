@@ -45,9 +45,10 @@ def signed_case(operation="operation", result=b"result", signer=None, issuer=Non
     return a, raw, source, inputs, result
 
 
-def admission_worker(path, lid, case, queue):
+def admission_worker(path, lid, case, approval, queue):
     a, raw, source, inputs, result = case
-    queue.put(trust.admit(path, lid, a, a.client, raw, source, inputs, result)["reason"])
+    queue.put(trust.admit(path, lid, a, a.client, raw, source, inputs, result,
+                          operator_signature=approval)["reason"])
 
 
 def crash_before_commit(path):
@@ -58,9 +59,10 @@ def crash_before_commit(path):
     os._exit(17)
 
 
-def crash_after_commit(path, lid, case):
+def crash_after_commit(path, lid, case, approval):
     a, raw, source, inputs, result = case
-    answer = trust.admit(path, lid, a, a.client, raw, source, inputs, result)
+    answer = trust.admit(path, lid, a, a.client, raw, source, inputs, result,
+                         operator_signature=approval)
     os._exit(18 if answer["reason"] == "ALLOW" else 19)
 
 
@@ -68,11 +70,16 @@ def crash_after_commit(path, lid, case):
 class NativeDecisionTests(unittest.TestCase):
     def test_boolean_domain_and_capacity_boundaries(self):
         for used in (0, 1, 255, 256):
-            for flags in itertools.product((False, True), repeat=7):
+            for flags in itertools.product((False, True), repeat=8):
                 reason, append, count = trust.native_decision(used, flags)
                 self.assertEqual(trust.decision_oracle(used, flags), reason)
-                self.assertEqual(used < 256, append)
-                self.assertEqual(min(256, used+1), count)
+                self.assertEqual(reason == "ALLOW", append)
+                self.assertEqual(used + int(append), count)
+            for authorized, already in itertools.product((False, True), repeat=2):
+                reason, append, count = trust.native_revocation(used, authorized, already)
+                self.assertEqual(trust.revocation_oracle(used, authorized, already), reason)
+                self.assertEqual(reason == "REVOCATION_ACCEPTED", append)
+                self.assertEqual(used + int(append), count)
 
 
 @unittest.skipUnless(Ed25519PrivateKey is not None and trust.BINARY.is_file(),
@@ -83,20 +90,33 @@ class TrustTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / "ledger.sqlite"
         self.lid = identity("ledger")
-        trust.initialize(self.path, self.lid)
+        self.operator = Ed25519PrivateKey.generate()
+        self.operator_key = self.operator.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+        trust.initialize(self.path, self.lid, self.operator_key)
         self.case = signed_case()
+        self.approval = self.approve(self.case[0])
 
-    def admit(self, case=None, client=None, raw=None):
+    def approve(self, authority, lid=None):
+        return self.operator.sign(trust.canonical(
+            trust.operator_body(lid or self.lid, authority))).hex()
+
+    def revoke(self, path, subject, value):
+        signature = self.operator.sign(trust.canonical(
+            trust.revocation_body(self.lid, subject, value))).hex()
+        return trust.revoke(path, self.lid, subject, value, operator_signature=signature)
+
+    def admit(self, case=None, client=None, raw=None, approval=None):
         a, envelope, source, inputs, result = case or self.case
         return trust.admit(self.path, self.lid, a, a.client if client is None else client,
-                           envelope if raw is None else raw, source, inputs, result)
+                           envelope if raw is None else raw, source, inputs, result,
+                           operator_signature=self.approval if approval is None else approval)
 
     def test_valid_then_replay_and_alternate_valid_bundle(self):
         first = self.admit()
         self.assertEqual("ALLOW", first["reason"])
         self.assertEqual(trust.NOTICE, first["notice"])
         for case in (self.case, signed_case(result=b"alternate signed result")):
-            denied = self.admit(case)
+            denied = self.admit(case, approval=self.approve(case[0]))
             self.assertEqual("REPLAYED_OPERATION", denied["reason"])
             self.assertIsNone(denied["notice"])
         self.assertEqual([self.case[0].operation], trust.audit(self.path, self.lid)["spent"])
@@ -123,19 +143,21 @@ class TrustTests(unittest.TestCase):
             self.assertEqual("COMPOSITION_DENIED", self.admit(tuple(changed))["reason"])
         self.assertEqual("COMPOSITION_DENIED",
                          self.admit((replace(a, policy=identity("other policy")), raw,
-                                     source, inputs, result))["reason"])
+                                     source, inputs, result),
+                                    approval=self.approve(replace(a, policy=identity("other policy"))))["reason"])
         self.assertEqual("ALLOW", self.admit()["reason"])
 
     def test_revocation_all_four_subjects_persist(self):
         for subject in trust.KINDS:
             with self.subTest(subject=subject):
                 path = Path(self.temp.name) / (subject + ".sqlite")
-                trust.initialize(path, self.lid)
+                trust.initialize(path, self.lid, self.operator_key)
                 a, raw, source, inputs, result = self.case
                 value = a.identities()[subject]
-                trust.revoke(path, self.lid, subject, value)
-                self.assertIsNone(trust.revoke(path, self.lid, subject, value))
-                got = trust.admit(path, self.lid, a, a.client, raw, source, inputs, result)
+                self.revoke(path, subject, value)
+                self.assertIsNone(self.revoke(path, subject, value))
+                got = trust.admit(path, self.lid, a, a.client, raw, source, inputs, result,
+                                  operator_signature=self.approval)
                 self.assertEqual("REVOKED_" + subject.upper(), got["reason"])
                 self.assertIsNone(got["notice"])
                 self.assertEqual([value], trust.audit(path, self.lid)["revoked"][subject])
@@ -143,14 +165,14 @@ class TrustTests(unittest.TestCase):
     def test_saturation_never_evicts(self):
         # Fill by trusted revocation events; no expensive signature-loop setup.
         for i in range(trust.CAPACITY):
-            trust.revoke(self.path, self.lid, "operation", identity(str(i)))
+            self.revoke(self.path, "operation", identity(str(i)))
         before = trust.audit(self.path, self.lid)
         denied = self.admit()
         self.assertEqual("LEDGER_FULL", denied["reason"])
         self.assertIsNone(denied["notice"])
         self.assertIsNone(denied["receipt"])
         with self.assertRaises(ValueError):
-            trust.revoke(self.path, self.lid, "policy", identity("later"))
+            self.revoke(self.path, "policy", identity("later"))
         self.assertEqual(before, trust.audit(self.path, self.lid))
 
     def test_tampering_wrong_identity_and_no_implicit_creation(self):
@@ -158,7 +180,7 @@ class TrustTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             trust.audit(self.path, identity("wrong ledger"))
         with self.assertRaises(FileExistsError):
-            trust.initialize(self.path, self.lid)
+            trust.initialize(self.path, self.lid, self.operator_key)
         with sqlite3.connect(self.path) as db:
             db.execute("UPDATE events SET payload=? WHERE seq=1", (b"modified",))
         with self.assertRaises(ValueError):
@@ -168,11 +190,51 @@ class TrustTests(unittest.TestCase):
             trust.audit(missing, self.lid)
         self.assertFalse(missing.exists())
 
+    def test_self_signed_authority_and_cross_ledger_approval_denied(self):
+        attacker = Ed25519PrivateKey.generate()
+        foreign = signed_case("attacker")
+        signature = attacker.sign(trust.canonical(
+            trust.operator_body(self.lid, foreign[0]))).hex()
+        for case, approval in ((foreign, signature), (foreign, self.approval),
+                               (self.case, self.approve(self.case[0], identity("elsewhere")))):
+            denied = self.admit(case, approval=approval)
+            self.assertEqual("UNAUTHORIZED_OPERATOR", denied["reason"])
+            self.assertIsNone(denied["receipt"])
+            self.assertIsNone(denied["notice"])
+        self.assertEqual(0, trust.audit(self.path, self.lid)["events"])
+        self.assertEqual("ALLOW", self.admit()["reason"])
+
+    def test_revocation_requires_bound_operator_signature(self):
+        value = self.case[0].operation
+        other = Ed25519PrivateKey.generate()
+        body = trust.revocation_body(self.lid, "operation", value)
+        for signature in (other.sign(trust.canonical(body)).hex(), self.approval,
+                          self.operator.sign(trust.canonical(
+                              trust.revocation_body(self.lid, "policy", value))).hex()):
+            with self.assertRaises(PermissionError):
+                trust.revoke(self.path, self.lid, "operation", value,
+                             operator_signature=signature)
+        self.assertEqual(0, trust.audit(self.path, self.lid)["events"])
+        self.revoke(self.path, "operation", value)
+        self.assertEqual("REVOKED_OPERATION", self.admit()["reason"])
+        self.assertEqual(1, trust.audit(self.path, self.lid)["events"])
+
+    def test_denial_flood_does_not_consume_capacity(self):
+        before = trust.audit(self.path, self.lid)
+        for _ in range(trust.CAPACITY + 1):
+            denied = self.admit(raw=b"invalid")
+            self.assertEqual("COMPOSITION_DENIED", denied["reason"])
+            self.assertIsNone(denied["receipt"])
+            self.assertIsNone(denied["notice"])
+        self.assertEqual(before, trust.audit(self.path, self.lid))
+        self.assertEqual("ALLOW", self.admit()["reason"])
+        self.assertEqual(1, trust.audit(self.path, self.lid)["events"])
+
     def test_concurrent_processes_single_admission(self):
         ctx = multiprocessing.get_context("spawn")
         queue = ctx.Queue()
         workers = [ctx.Process(target=admission_worker,
-                               args=(self.path, self.lid, self.case, queue)) for _ in range(4)]
+                               args=(self.path, self.lid, self.case, self.approval, queue)) for _ in range(4)]
         try:
             for p in workers:
                 p.start()
@@ -181,7 +243,7 @@ class TrustTests(unittest.TestCase):
                 self.assertEqual(0, p.exitcode)
             self.assertEqual(["ALLOW"] + ["REPLAYED_OPERATION"]*3,
                              sorted(queue.get(timeout=5) for _ in workers))
-            self.assertEqual(4, trust.audit(self.path, self.lid)["events"])
+            self.assertEqual(1, trust.audit(self.path, self.lid)["events"])
         finally:
             for p in workers:
                 if p.is_alive():
@@ -194,7 +256,7 @@ class TrustTests(unittest.TestCase):
         ctx = multiprocessing.get_context("spawn")
         for target, args, exitcode in (
                 (crash_before_commit, (self.path,), 17),
-                (crash_after_commit, (self.path, self.lid, self.case), 18)):
+                (crash_after_commit, (self.path, self.lid, self.case, self.approval), 18)):
             p = ctx.Process(target=target, args=args)
             p.start()
             p.join(30)

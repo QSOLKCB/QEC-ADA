@@ -118,11 +118,38 @@ def verified(authority, raw, source, inputs, result):
         return False
 
 
+def operator_body(ledger_id, authority):
+    """Domain-separated approval of the exact expected authority."""
+    return {"schema": "qec-ada.qada105.operator-admit.v2",
+            "ledger": ledger_id, "context": authority.context(),
+            "capability": authority.capability}
+
+
+def revocation_body(ledger_id, subject, identity):
+    return {"schema": "qec-ada.qada105.operator-revoke.v2",
+            "ledger": ledger_id, "subject": subject, "identity": identity}
+
+
+def operator_verified(key, signature, body):
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+    if not hex_id(signature, 128):
+        return False
+    try:
+        Ed25519PublicKey.from_public_bytes(key).verify(
+            bytes.fromhex(signature), canonical(body))
+        return True
+    except (ValueError, InvalidSignature):
+        return False
+
+
 def decision_oracle(used, flags):
-    verified_flag, client, spent, op, signer, cap, policy = flags
+    operator, verified_flag, client, spent, op, signer, cap, policy = flags
     if used == CAPACITY:
         return "LEDGER_FULL"
     for condition, reason in (
+            (not operator, "UNAUTHORIZED_OPERATOR"),
             (not client, "WRONG_CLIENT"),
             (not verified_flag, "COMPOSITION_DENIED"),
             (spent, "REPLAYED_OPERATION"),
@@ -133,17 +160,15 @@ def decision_oracle(used, flags):
     return "ALLOW"
 
 
-def native_decision(used, flags):
+def _native(used, flags, expected, append):
     if (type(used) is not int or not 0 <= used <= CAPACITY
-            or len(flags) != 7 or any(type(v) is not bool for v in flags)):
-        raise ValueError("invalid admission state")
+            or any(type(v) is not bool for v in flags)):
+        raise ValueError("invalid native state")
     encoded = "".join("1" if v else "0" for v in flags)
     p = subprocess.run(
         ["qec_trust_cli", str(used), encoded], executable=str(BINARY),
         cwd=ROOT, shell=False, capture_output=True, text=True,
         timeout=10, check=False)
-    expected = decision_oracle(used, flags)
-    append = used < CAPACITY
     next_count = used + int(append)
     if (p.returncode or p.stderr or p.stdout.split() != [
             expected, "TRUE" if append else "FALSE", str(next_count)]):
@@ -151,6 +176,29 @@ def native_decision(used, flags):
     # Use the native returned decision after independent agreement.
     reason, write, count = p.stdout.split()
     return reason, write == "TRUE", int(count)
+
+
+def native_decision(used, flags):
+    if len(flags) != 8:
+        raise ValueError("invalid admission flags")
+    expected = decision_oracle(used, flags)
+    return _native(used, flags, expected, expected == "ALLOW")
+
+
+def revocation_oracle(used, authorized, already):
+    if not authorized:
+        return "UNAUTHORIZED_OPERATOR"
+    if already:
+        return "ALREADY_REVOKED"
+    if used == CAPACITY:
+        return "LEDGER_FULL"
+    return "REVOCATION_ACCEPTED"
+
+
+def native_revocation(used, authorized, already):
+    expected = revocation_oracle(used, authorized, already)
+    return _native(used, (authorized, already), expected,
+                   expected == "REVOCATION_ACCEPTED")
 
 
 def connect(path):
@@ -170,31 +218,36 @@ def connect(path):
         raise
 
 
-def initialize(path, ledger_id):
-    """Explicit one-time operator provisioning. Never resets an existing file."""
+def initialize(path, ledger_id, operator_key):
+    """Trusted one-time provisioning with independently chosen operator key."""
     if not hex_id(ledger_id):
         raise ValueError("invalid ledger identity")
+    if type(operator_key) is not bytes or len(operator_key) != 32:
+        raise ValueError("invalid operator public key")
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     os.close(fd)
     # An interrupted initialization leaves a fail-closed incomplete ledger.
     with closing(connect(path)) as db:
         db.execute("BEGIN IMMEDIATE")
-        db.execute("CREATE TABLE meta (id TEXT NOT NULL, schema TEXT NOT NULL)")
-        db.execute("INSERT INTO meta VALUES (?, ?)", (ledger_id, "qada105-v1"))
+        db.execute("CREATE TABLE meta (id TEXT NOT NULL, schema TEXT NOT NULL, operator_key BLOB NOT NULL)")
+        db.execute("INSERT INTO meta VALUES (?, ?, ?)", (ledger_id, "qada105-v2", operator_key))
         db.execute("CREATE TABLE events (seq INTEGER PRIMARY KEY, payload BLOB NOT NULL, hash TEXT NOT NULL)")
         db.commit()
 
 
-def flags_for(ids, checked, client, spent, revoked):
-    return (checked, client, ids["operation"] in spent,
+def flags_for(ids, authorized, checked, client, spent, revoked):
+    return (authorized, checked, client, ids["operation"] in spent,
             *(ids[k] in revoked[k] for k in KINDS))
 
 
 def history(db, ledger_id):
     """Validate the bounded event chain and derive state; never trust a cache."""
-    if not hex_id(ledger_id) or db.execute("SELECT id, schema FROM meta LIMIT 2").fetchall() != [
-            (ledger_id, "qada105-v1")]:
+    meta = db.execute("SELECT id, schema, operator_key FROM meta LIMIT 2").fetchall()
+    if (not hex_id(ledger_id) or len(meta) != 1
+            or meta[0][:2] != (ledger_id, "qada105-v2")
+            or type(meta[0][2]) is not bytes or len(meta[0][2]) != 32):
         raise ValueError("ledger identity/schema mismatch")
+    operator_key = meta[0][2]
     rows = db.execute("SELECT seq,payload,hash FROM events ORDER BY seq LIMIT ?",
                       (CAPACITY + 1,)).fetchall()
     if len(rows) > CAPACITY:
@@ -210,14 +263,16 @@ def history(db, ledger_id):
                 or event.get("seq") != seq or event.get("previous") != previous):
             raise ValueError("ledger sequence/chain mismatch")
         if event.get("kind") == "revoke":
-            if (set(event) != {"seq", "previous", "kind", "subject", "identity"}
+            if (set(event) != {"seq", "previous", "kind", "subject", "identity", "operator_signature"}
                     or event["subject"] not in KINDS or not hex_id(event["identity"])
-                    or event["identity"] in revoked[event["subject"]]):
+                    or event["identity"] in revoked[event["subject"]]
+                    or not operator_verified(operator_key, event["operator_signature"],
+                        revocation_body(ledger_id, event["subject"], event["identity"]))):
                 raise ValueError("invalid revocation record")
             revoked[event["subject"]].add(event["identity"])
         elif event.get("kind") == "admit":
             if set(event) != {"seq", "previous", "kind", "ids", "verified",
-                             "client_matches", "reason"}:
+                             "client_matches", "reason", "approval", "operator_signature"}:
                 raise ValueError("invalid admission record")
             ids = event["ids"]
             if (type(ids) is not dict or set(ids) != set(KINDS)
@@ -225,15 +280,25 @@ def history(db, ledger_id):
                     or type(event["verified"]) is not bool
                     or type(event["client_matches"]) is not bool):
                 raise ValueError("invalid recorded admission identities")
-            flags = flags_for(ids, event["verified"], event["client_matches"], spent, revoked)
-            if event["reason"] != decision_oracle(seq - 1, flags):
+            approval = event["approval"]
+            if (type(approval) is not dict or set(approval) != {
+                    "schema", "ledger", "context", "capability"}
+                    or approval["schema"] != "qec-ada.qada105.operator-admit.v2"
+                    or approval["ledger"] != ledger_id
+                    or approval["capability"] != ids["capability"]
+                    or type(approval["context"]) is not dict
+                    or any(approval["context"].get(k) != ids[k]
+                           for k in ("operation", "signer", "policy"))
+                    or not operator_verified(operator_key, event["operator_signature"], approval)):
+                raise ValueError("invalid recorded operator approval")
+            flags = flags_for(ids, True, event["verified"], event["client_matches"], spent, revoked)
+            if event["reason"] != "ALLOW" or decision_oracle(seq - 1, flags) != "ALLOW":
                 raise ValueError("invalid recorded admission decision")
-            if event["reason"] == "ALLOW":
-                spent.add(ids["operation"])
+            spent.add(ids["operation"])
         else:
             raise ValueError("unknown ledger event")
         previous = sha
-    return len(rows), previous, spent, revoked
+    return len(rows), previous, spent, revoked, operator_key
 
 
 def append_event(db, used, previous, event):
@@ -246,23 +311,29 @@ def append_event(db, used, previous, event):
     return {**data, "sha256": sha}
 
 
-def admit(path, ledger_id, authority, client, raw, source, inputs, result):
-    """One local acknowledgement only after the ALLOW event commits."""
+def admit(path, ledger_id, authority, client, raw, source, inputs, result,
+          *, operator_signature):
+    """Only independently operator-approved authority may authorize admission."""
     if type(authority) is not Authority:
         raise ValueError("operator authority required")
-    checked = verified(authority, raw, source, inputs, result)
+    approval = operator_body(ledger_id, authority)
     matches = hex_id(client) and client == authority.client
     ids = authority.identities()
     with closing(connect(path)) as db:
         db.execute("BEGIN IMMEDIATE")
-        used, previous, spent, revoked = history(db, ledger_id)
-        flags = flags_for(ids, checked, matches, spent, revoked)
+        used, previous, spent, revoked, operator_key = history(db, ledger_id)
+        authorized = operator_verified(operator_key, operator_signature, approval)
+        # Do not perform evidence verification against claimant-selected keys
+        # until the exact context is approved by the pinned operator.
+        checked = authorized and verified(authority, raw, source, inputs, result)
+        flags = flags_for(ids, authorized, checked, matches, spent, revoked)
         reason, write, count = native_decision(used, flags)
         receipt = None
         if write:
             receipt = append_event(db, used, previous, {
                 "kind": "admit", "ids": ids, "verified": checked,
-                "client_matches": matches, "reason": reason})
+                "client_matches": matches, "reason": reason,
+                "approval": approval, "operator_signature": operator_signature})
             if receipt["seq"] != count:
                 raise ValueError("native ledger count disagreement")
         db.commit()
@@ -271,18 +342,29 @@ def admit(path, ledger_id, authority, client, raw, source, inputs, result):
             "notice": NOTICE if reason == "ALLOW" else None}
 
 
-def revoke(path, ledger_id, subject, identity):
-    """Trusted operator only; monotonic, idempotent, no eviction/reset API."""
+def revoke(path, ledger_id, subject, identity, *, operator_signature):
+    """Pinned operator signature required; monotonic, idempotent revocation."""
     if subject not in KINDS or not hex_id(identity):
         raise ValueError("invalid revocation")
     with closing(connect(path)) as db:
         db.execute("BEGIN IMMEDIATE")
-        used, previous, _, revoked = history(db, ledger_id)
-        if identity in revoked[subject]:
+        used, previous, _, revoked, operator_key = history(db, ledger_id)
+        authorized = operator_verified(operator_key, operator_signature,
+                                       revocation_body(ledger_id, subject, identity))
+        reason, write, count = native_revocation(
+            used, authorized, identity in revoked[subject])
+        if reason == "UNAUTHORIZED_OPERATOR":
+            raise PermissionError("operator revocation approval required")
+        if reason == "ALREADY_REVOKED":
             db.commit()
             return None
+        if not write:
+            raise ValueError("ledger full")
         receipt = append_event(db, used, previous, {
-            "kind": "revoke", "subject": subject, "identity": identity})
+            "kind": "revoke", "subject": subject, "identity": identity,
+            "operator_signature": operator_signature})
+        if receipt["seq"] != count:
+            raise ValueError("native revocation count disagreement")
         db.commit()
         return receipt
 
@@ -290,7 +372,7 @@ def revoke(path, ledger_id, subject, identity):
 def audit(path, ledger_id):
     with closing(connect(path)) as db:
         db.execute("BEGIN")
-        used, previous, spent, revoked = history(db, ledger_id)
+        used, previous, spent, revoked, _ = history(db, ledger_id)
         db.commit()
     return {"events": used, "head_sha256": previous,
             "spent": sorted(spent), "revoked": {k: sorted(v) for k, v in revoked.items()},

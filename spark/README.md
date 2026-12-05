@@ -35,6 +35,6 @@ from an exact committed checkout. Caller bodies remain outside this target.
 ## QADA-105 admission kernel
 
 The separate qec_trust.gpr target analyzes the executing qec_trust_gate
-unit. Its contract proves local decision/capacity properties conditional
+unit. Its contracts cover admission and revocation decision/capacity properties conditional
 on supplied facts; cryptographic verification, SQLite transaction semantics,
 replay history construction and operator custody are not analyzed.

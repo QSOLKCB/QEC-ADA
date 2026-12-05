@@ -21,7 +21,7 @@ procedure QEC_Trust_CLI is
       Flags : constant String := Argument (2);
       D : Decision;
    begin
-      if Flags'Length /= 7 then
+      if Flags'Length /= 8 and then Flags'Length /= 2 then
          raise Constraint_Error;
       end if;
       for C of Flags loop
@@ -29,9 +29,13 @@ procedure QEC_Trust_CLI is
             raise Constraint_Error;
          end if;
       end loop;
-      D := Decide (Used, Flags (1) = '1', Flags (2) = '1',
-                   Flags (3) = '1', Flags (4) = '1', Flags (5) = '1',
-                   Flags (6) = '1', Flags (7) = '1');
+      if Flags'Length = 8 then
+         D := Decide (Used, Flags (1) = '1', Flags (2) = '1',
+                      Flags (3) = '1', Flags (4) = '1', Flags (5) = '1',
+                      Flags (6) = '1', Flags (7) = '1', Flags (8) = '1');
+      else
+         D := Decide_Revocation (Used, Flags (1) = '1', Flags (2) = '1');
+      end if;
       Put_Line (Reason'Image (D.Verdict) & " " &
                 Boolean'Image (D.Append_Event) &
                 Used_Count'Image (D.Next_Count));

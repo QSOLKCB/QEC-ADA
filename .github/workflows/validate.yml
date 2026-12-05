@@ -402,7 +402,7 @@ jobs:
           git rev-parse HEAD HEAD^{tree} > evidence/qada105/source.txt
           python3 -c 'import cryptography, sqlite3; print(cryptography.__version__, sqlite3.sqlite_version)' >> evidence/qada105/source.txt
           python3 -m unittest discover -s tests -p test_qada105.py -v 2>&1 | tee evidence/qada105/trials.txt
-          grep -F 'Ran 9 tests' evidence/qada105/trials.txt
+          grep -F 'Ran 12 tests' evidence/qada105/trials.txt
           if grep -E 'skipped|FAILED' evidence/qada105/trials.txt; then exit 1; fi
       - name: Retain trial output
         if: always()
