@@ -225,3 +225,12 @@ inverse matrices and negative convention controls. Gate proofs must analyze
 the same executing qec_gate_step unit; no claim of a proof of the circuit,
 elimination or decoder follows from local gate contracts. Keep QADA-102
 and Phase 1J separate; preserve the historical mirror and negative results.
+
+## QADA-102 native toric engine
+
+Keep redundant syndrome convention explicit: HX*z then -HZ*x. The
+immutable model binds contributions to native check matrices. Lookup accepts
+only syndrome; non-equivalent collisions are AMBIGUOUS. Zero syndrome
+alone is not success. Preserve the 2×2 negative control, 144 3×3 single-site
+cases, QADA-101 source pins and previous evidence. No linear-memory, speedup,
+formal proof or hardware claim follows from sparse candidate storage.

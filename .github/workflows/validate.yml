@@ -63,6 +63,13 @@ jobs:
           test -x build/bin/qec_algebra
           python3 -m unittest discover -s tests -p test_qada101.py -v
 
+      - name: QADA-102 native toric and sparse syndrome-only decoder conformance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x build/bin/qec_toric_cli
+          python3 -m unittest discover -s tests -p test_qada102.py -v
+
       - name: Execute native finite-field selftest
         run: ./build/bin/qec_ada selftest
 

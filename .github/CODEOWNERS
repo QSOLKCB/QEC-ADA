@@ -64,3 +64,9 @@
 /qec_ada.gpr @EmergentMonk
 /fixtures/qada101_sources.json @EmergentMonk
 /scripts/verify_qada101_sources.py @EmergentMonk
+
+# QADA-102 native toric model and independent tests.
+/codes/qec_toric.* @EmergentMonk
+/src/qec_toric_cli.adb @EmergentMonk
+/tests/test_qada102.py @EmergentMonk
+/docs/QADA102_TORIC_ENGINE.md @EmergentMonk

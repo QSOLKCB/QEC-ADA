@@ -385,3 +385,10 @@ rank, row-space membership and finite periodic SUM/SWAP circuit actions.
 Six QEC v177.2 fixtures are pinned as data, including the 17-gate toric
 case. The executing local gate unit has its own SPARK proof target;
 see [scope and reproduction](docs/QADA101_ALGEBRAIC_FOUNDATION.md).
+
+## QADA-102 — Native toric engine (candidate)
+
+A separate `qec_toric_cli` constructs periodic GF(3) CSS checks for
+2–6 cells per axis and performs syndrome-only radius-one lookup.
+Ambiguous keys fail closed; residual classification uses exact stabilizer
+membership. See [implementation and limits](docs/QADA102_TORIC_ENGINE.md).
