@@ -183,3 +183,8 @@ SPARK primitives, strict proof receipts and explicit open obligations.
 
 [Protocol and limits](QADA104_CORRELATED_DECODER.md): native GF(2) residual
 classification and paired-support candidates with matched and separate noise lanes.
+
+## QADA-105 — Trusted evidence kernel
+
+[Trust, storage and proof boundaries](QADA105_TRUSTED_EVIDENCE.md): local
+signed evidence admission, native decision, persistent one-use ledger.

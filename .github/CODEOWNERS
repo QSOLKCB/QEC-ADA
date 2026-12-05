@@ -84,3 +84,10 @@
 /scripts/qada104* @EmergentMonk
 /tests/test_qada104.py @EmergentMonk
 /docs/QADA104_CORRELATED_DECODER.md @EmergentMonk
+
+# QADA-105 trust, persistence and adversarial evidence.
+/invariants/qec_trust_gate.* @EmergentMonk
+/src/qec_trust_cli.adb @EmergentMonk
+/scripts/qada105_trust.py @EmergentMonk
+/tests/test_qada105.py @EmergentMonk
+/docs/QADA105_TRUSTED_EVIDENCE.md @EmergentMonk

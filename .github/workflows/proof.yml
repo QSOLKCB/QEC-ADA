@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'spark/**'
+      - 'invariants/qec_trust_gate.*'
+      - 'scripts/qada105_trust.py'
+      - 'src/qec_trust_cli.adb'
       - 'codes/qec_gate_step.*'
       - 'codes/qec_proof_kernel.*'
       - 'codes/qec_linear_gf3.*'
@@ -83,4 +86,25 @@ jobs:
           name: qada103-proof-${{ github.sha }}
           path: evidence/qada103/
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Prove executing QADA-105 admission kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada105-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada105-proof/source.txt
+          sha256sum invariants/qec_trust_gate.ad[sb] spark/qec_trust.gpr >> evidence/qada105-proof/source.txt
+          gnatprove --version > evidence/qada105-proof/tool.txt
+          gnatprove -P spark/qec_trust.gpr -u qec_trust_gate.adb \
+            --mode=all --level=2 --report=all --checks-as-errors=on \
+            --warnings=error --output=oneline -f 2>&1 | tee evidence/qada105-proof/report.txt
+
+      - name: Retain QADA-105 proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada105-proof-${{ github.sha }}
+          path: evidence/qada105-proof/
+          if-no-files-found: warn
           retention-days: 30

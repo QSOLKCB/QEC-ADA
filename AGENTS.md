@@ -263,3 +263,14 @@ placeholder corrections. Publish complete receipts atomically without
 overwriting existing evidence. Native subprocess arguments are bounded
 numeric/binary data only and shell execution is prohibited.
 Never redistribute raw source matrices.
+
+## QADA-105 trusted evidence boundary
+
+The authority, signer/issuer public keys, grant hash, client binding and
+ledger identity are operator inputs, never inferred from the claimant.
+Real Ed25519 verification is required; producer flags are not authority.
+Only a fixed local acknowledgement may follow committed admission.
+Do not recreate missing ledgers, evict spent operations or reset
+revocations. SQLite storage and trusted operator custody are explicit
+assumptions, not SPARK-proved. Keep native proof and actual signed
+concurrency/restart tests separate. No privileged effects or networking.
