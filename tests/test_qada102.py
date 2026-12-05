@@ -207,7 +207,7 @@ class NativeTests(unittest.TestCase):
             self.assertNotEqual(0, p.returncode, args)
             self.assertEqual("", p.stdout)
             self.assertIn("invalid toric input:", p.stderr)
-        self.assertEqual(output("inspect", 3, 3), output("inspect", 3, 3"))
+        self.assertEqual(output("inspect", 3, 3), output("inspect", 3, 3))
         self.assertEqual(output("lookup", 3, 3, "0"*18),
                          output("lookup", 3, 3, "0"*18))
 
