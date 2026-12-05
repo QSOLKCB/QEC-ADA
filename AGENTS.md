@@ -278,3 +278,15 @@ Do not recreate missing ledgers, evict spent operations or reset
 revocations. SQLite storage and trusted operator custody are explicit
 assumptions, not SPARK-proved. Keep native proof and actual signed
 concurrency/restart tests separate. No privileged effects or networking.
+
+## QADA-106 performance evidence
+
+Retain scalar and QADA-103 cached-vector comparators. Sparse column plans
+must be derived from the actual admitted matrices, enforce degree two per
+component and match every basis candidate before publication. Only compare
+identical ordered workload/output bytes, same executable and build flags.
+Keep preparation, native kernel and subprocess timings distinct; Linux
+VmHWM must be read inside the native process after work. No inferred
+speedup, historical timing authentication, whole-decoder throughput or
+memory-scaling claim. Keep all samples, including slower runs. Preserve
+prior proof and security gates. No automatic tag or release.

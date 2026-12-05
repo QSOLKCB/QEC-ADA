@@ -91,3 +91,9 @@
 /scripts/qada105_trust.py @EmergentMonk
 /tests/test_qada105.py @EmergentMonk
 /docs/QADA105_TRUSTED_EVIDENCE.md @EmergentMonk
+
+# QADA-106 optimization and measurement evidence.
+/src/qec_perf.adb @EmergentMonk
+/scripts/qada106_observatory.py @EmergentMonk
+/tests/test_qada106.py @EmergentMonk
+/docs/QADA106_PERFORMANCE_OBSERVATORY.md @EmergentMonk

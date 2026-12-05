@@ -413,3 +413,11 @@ An opt-in local observation gate composes real Ed25519 evidence and
 independently pinned grants, native SPARK admission decisions, and
 transactional SQLite replay/revocation history. No decoder or network
 service is connected to it. See [trust and storage boundaries](docs/QADA105_TRUSTED_EVIDENCE.md).
+
+## QADA-106 — Performance observatory (candidate)
+
+The native toric OPT path uses a validated sparse column plan (two terms
+per Pauli component), retaining scalar and previous cached-vector paths.
+The Linux observatory measures identical batches with full-output oracle
+parity, balanced trial order, kernel/prepare/process latency and post-exec
+VmHWM. See [protocol and limitations](docs/QADA106_PERFORMANCE_OBSERVATORY.md).

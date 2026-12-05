@@ -24,6 +24,9 @@ package QEC_Toric is
 
    -- Full redundant syndrome: HX*z followed by -HZ*x.
    function Scalar_Syndrome (M : Prepared; X, Z : Vector) return Vector;
+   -- Preserved QADA-103 full-vector cache path, for differential evidence.
+   function Cached_Syndrome (M : Prepared; X, Z : Vector) return Vector;
+   -- QADA-106: two nonzero terms per component of each site.
    function OPT_Syndrome (M : Prepared; X, Z : Vector) return Vector;
 
    type Lookup_Status is (Found, Ambiguous, No_Representative);
@@ -53,6 +56,12 @@ private
       Conflict : Boolean := False;
    end record;
    type Candidate_Table is array (Slot_Index) of Candidate;
+   type Term is record
+      Index : Site_Index := 1;
+      Coefficient : Trit := 0;
+   end record;
+   type Two_Terms is array (Positive range 1 .. 2) of Term;
+   type Column_Plan is array (Site_Index) of Two_Terms;
    type Prepared (LX, LY : Period) is record
       -- Internal construction only; no public default-initialized model.
       Ready : Boolean := False;
@@ -60,5 +69,7 @@ private
       RX, RZ : Natural := 0;
       Count, Distinct, Ambiguities : Natural range 0 .. Max_Candidates := 0;
       Table : Candidate_Table := (others => (others => <>));
+      -- Bound to the same immutable HX/HZ snapshot during Prepare.
+      X_Terms, Z_Terms : Column_Plan := (others => (others => (others => <>)));
    end record;
 end QEC_Toric;
