@@ -59,10 +59,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C .donor-qec rev-parse HEAD)" = "27bbc798c4e38138ca5b0fff70b15c3271a1917d"
-          test "$(git -C .donor-qec rev-parse HEAD:tests/fixtures/research/qutrit-css-decoupling-v1.json)" = "9a2ed76f9810d000495da496ac2fa64374e5399e"
-          cmp fixtures/qutrit-css-decoupling-v1.json .donor-qec/tests/fixtures/research/qutrit-css-decoupling-v1.json
-          cmp THIRD_PARTY_LICENSES/css-decoupling-MIT.txt .donor-qec/THIRD_PARTY_LICENSES/css-decoupling-MIT.txt
+          python3 scripts/verify_qada101_sources.py --donor .donor-qec
           test -x build/bin/qec_algebra
           python3 -m unittest discover -s tests -p test_qada101.py -v
 

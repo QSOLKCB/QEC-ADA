@@ -1,0 +1,32 @@
+{
+  "schema": "qec-ada.qada101.source-manifest.v1",
+  "source": {
+    "repo": "QSOLKCB/QEC",
+    "commit": "27bbc798c4e38138ca5b0fff70b15c3271a1917d",
+    "release": "v177.2",
+    "license": "MPL-2.0",
+    "attribution": "QSOLKCB/QEC contributors; QEC v177.2 fixture generator"
+  },
+  "upstream": {
+    "repo": "hmx21/css-decoupling",
+    "commit": "a48048c1097f4d1b37a55eca9a1796a823f0c124",
+    "license": "MIT",
+    "attribution": "Copyright 2026 Mingxin He; He, Wang, Song and Gu, Toric codes all the way down, arXiv:2610.40592v1"
+  },
+  "files": [
+    {
+      "path": "fixtures/qutrit-css-decoupling-v1.json",
+      "source_path": "tests/fixtures/research/qutrit-css-decoupling-v1.json",
+      "git_blob_sha1": "9a2ed76f9810d000495da496ac2fa64374e5399e",
+      "license_status": "QEC-generated conformance data; MPL-2.0 project attribution and upstream MIT notice retained",
+      "attribution": "QSOLKCB/QEC contributors; mathematical reference: He, Wang, Song and Gu"
+    },
+    {
+      "path": "THIRD_PARTY_LICENSES/css-decoupling-MIT.txt",
+      "source_path": "THIRD_PARTY_LICENSES/css-decoupling-MIT.txt",
+      "git_blob_sha1": "ea4ad4f9c4dcda299b8606b9ea122b0dd12827cd",
+      "license_status": "MIT notice",
+      "attribution": "Copyright 2026 Mingxin He"
+    }
+  ]
+}

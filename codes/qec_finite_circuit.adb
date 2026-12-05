@@ -2,6 +2,26 @@
 with QEC_GF3;
 with QEC_Gate_Step; use QEC_Gate_Step;
 package body QEC_Finite_Circuit is
+   function Make_SUM
+     (Control, Target : Species_Index; DX, DY : Shift;
+      W : QEC_Gate_Step.Weight) return Gate is
+   begin
+      if Control = Target then
+         raise Constraint_Error with "SUM requires distinct species";
+      end if;
+      return (Kind => SUM_Gate, A => Control, B => Target,
+              DX => DX, DY => DY, W => W);
+   end Make_SUM;
+
+   function Make_SWAP (Left, Right : Species_Index) return Gate is
+   begin
+      if Left = Right then
+         raise Constraint_Error with "SWAP requires distinct species";
+      end if;
+      return (Kind => SWAP_Gate, A => Left, B => Right,
+              DX => 0, DY => 0, W => 1);
+   end Make_SWAP;
+
    procedure Replay
      (LX, LY : Period; Species : Species_Count;
       Gates : Circuit; Backward : Boolean;
@@ -22,11 +42,14 @@ package body QEC_Finite_Circuit is
                B := Index_Of (I, J, G.B);
                P := (XC => Digit (X (A)), ZC => Digit (Z (A)),
                      XT => Digit (X (B)), ZT => Digit (Z (B)));
-               if G.Kind = SUM_Gate then
-                  Result := Apply_SUM (P, W);
-               else
-                  Result := Apply_SWAP (P);
-               end if;
+               case G.Kind is
+                  when SUM_Gate =>
+                     Result := Apply_SUM (P, W);
+                  when SWAP_Gate =>
+                     Result := Apply_SWAP (P);
+                  when Uninitialized =>
+                     raise Constraint_Error with "uninitialized gate";
+               end case;
                X (A) := QEC_GF3.Trit (Result.XC);
                Z (A) := QEC_GF3.Trit (Result.ZC);
                X (B) := QEC_GF3.Trit (Result.XT);
@@ -44,6 +67,9 @@ package body QEC_Finite_Circuit is
       -- Validate the entire circuit before any mutation. Different species
       -- ensure all translated pairs in one gate layer are disjoint.
       for G of Gates loop
+         if G.Kind = Uninitialized then
+            raise Constraint_Error with "uninitialized gate";
+         end if;
          if G.A = G.B or else G.A >= Species or else G.B >= Species
            or else (G.Kind = SWAP_Gate and then
                     (G.DX /= 0 or else G.DY /= 0 or else G.W /= 1))

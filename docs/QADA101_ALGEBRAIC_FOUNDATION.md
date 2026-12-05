@@ -11,14 +11,17 @@ Existing qutrit decoders, Phase 1I and historical mirror are unchanged.
   input rows at most 96, including empty spans.
 - Circuit bounds: rectangular periods 1–4, species 1–6, at most 64
   gates, signed shifts −4…4, distinct species. All gates admitted
-  before changing any vector; each layer pairs disjoint sites.
+  before changing any vector; each layer pairs disjoint sites. Private gate
+  values are constructed via Make_SUM or Make_SWAP; unused default slots
+  are explicitly uninitialized and rejected before mutation in either direction.
 - Cell-major lexicographic order, species within cell; X coordinates
   then Z, global phase omitted. SUM control at target+displacement,
   X target += w·X control, Z control -= w·Z target. SWAP both
   coordinates. Inverse reverses order and uses inverse weight for SUM.
 - Native CLI outputs full action **columns** as lines of trits;
   first n X basis columns, then n Z basis columns. Row-space and
-  rank arguments are compact trit rows, width explicit.
+  rank arguments are compact trit rows, width explicit. Invalid input emits
+  a specific diagnostic on stderr, with nonzero exit and empty stdout.
 
 ## Reproduce
 
@@ -46,8 +49,12 @@ Fixture copied byte-for-byte from QEC v177.2 commit
 `27bbc798c4e38138ca5b0fff70b15c3271a1917d`, Git blob
 `9a2ed76f9810d000495da496ac2fa64374e5399e`,
 `tests/fixtures/research/qutrit-css-decoupling-v1.json`.
-CI compares against an independent credentialless checkout of that exact
-commit. The donor is He, Wang, Song and Gu, *Toric codes all the way down*,
+The maintained [source manifest](../fixtures/qada101_sources.json) records
+both imported files, source paths, source and upstream revisions, Git blob
+identities, authorship and license status. CI validates the manifest against
+pinned admission policy and compares both files to independent Git objects
+and checked-out bytes using `scripts/verify_qada101_sources.py --donor .donor-qec`.
+The credentialless donor checkout is pinned to that exact commit. The donor is He, Wang, Song and Gu, *Toric codes all the way down*,
 arXiv:2610.40592v1; css-decoupling revision
 `a48048c1097f4d1b37a55eca9a1796a823f0c124`, MIT (Mingxin He).
 Preserve the MIT notice and QEC MPL-2.0 attribution; no donor code executes.

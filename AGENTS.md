@@ -215,7 +215,11 @@ negative predictor results and native GF(3) decoder are protected.
 
 ## QADA-101 algebra and circuit evidence
 
-Preserve the exact QEC v177.2 fixture Git blob and MIT notice. Native
+Preserve the exact QEC v177.2 fixture Git blob and MIT notice. Maintain
+fixtures/qada101_sources.json and independently validate its exact source
+commit, file identities, attribution and licence via the CI provenance gate.
+Gate values must use the explicit constructors; default slots must fail
+closed before circuit mutation. Native
 circuit actions must agree with independent Laurent expansion, including
 inverse matrices and negative convention controls. Gate proofs must analyze
 the same executing qec_gate_step unit; no claim of a proof of the circuit,

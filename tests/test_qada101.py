@@ -1,26 +1,26 @@
 # SPDX-License-Identifier: MPL-2.0
 """Independent data-only finite GF(3) oracle; never executes donor code."""
-import hashlib
+import copy
 import itertools
 import json
 import os
 from pathlib import Path
 import subprocess
 import unittest
+import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures/qutrit-css-decoupling-v1.json"
 BINARY = ROOT / "build/bin" / ("qec_algebra.exe" if os.name == "nt" else "qec_algebra")
-DONOR = "27bbc798c4e38138ca5b0fff70b15c3271a1917d"
-BLOB = "9a2ed76f9810d000495da496ac2fa64374e5399e"
+sys.path.insert(0, str(ROOT / "scripts"))
+import verify_qada101_sources as provenance
 NAMES = ("identity", "sum_weight_one", "sum_weight_two", "swap", "mixed", "toric_general")
 
 
 def load_fixture():
-    raw = FIXTURE.read_bytes()
-    if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != BLOB:
-        raise ValueError("pinned fixture Git blob mismatch")
-    data = json.loads(raw)
+    provenance.audit()
+    data = json.loads(FIXTURE.read_bytes())
     if (data["schema"], data["prime"], data["dimension"]) != (
         "qec.qutrit-css-decoupling-conformance.v1", 3, 2
     ) or tuple(c["name"] for c in data["circuits"]) != NAMES:
@@ -90,6 +90,43 @@ def native_matrix(case, lx, ly, direction):
 
 
 class FixtureTests(unittest.TestCase):
+    def test_manifest_rejects_metadata_and_inventory_mutation(self):
+        valid = provenance.audit()
+        for path in [("source", "commit"), ("upstream", "license"),
+                     ("source", "attribution")]:
+            altered = copy.deepcopy(valid)
+            altered[path[0]][path[1]] = "forged"
+            with self.assertRaises(ValueError):
+                provenance.validate_inventory(altered)
+        for field in ("path", "source_path", "git_blob_sha1", "license_status", "attribution"):
+            altered = copy.deepcopy(valid)
+            altered["files"][0][field] = "forged"
+            with self.assertRaises(ValueError):
+                provenance.validate_inventory(altered)
+        altered = copy.deepcopy(valid)
+        altered["files"].pop()
+        with self.assertRaises(ValueError):
+            provenance.validate_inventory(altered)
+
+    def test_manifest_rejects_modified_fixture_or_notice(self):
+        data = provenance.audit()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "fixtures").mkdir()
+            (root / "fixtures/qada101_sources.json").write_text(json.dumps(data))
+            for entry in data["files"]:
+                path = root / entry["path"]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / entry["path"]).read_bytes())
+            provenance.audit(root=root)
+            for entry in data["files"]:
+                path = root / entry["path"]
+                raw = path.read_bytes()
+                path.write_bytes(raw + b"tampered")
+                with self.assertRaises(ValueError):
+                    provenance.audit(root=root)
+                path.write_bytes(raw)
+
     def test_pinned_blob_and_inventory(self):
         d = load_fixture()
         self.assertEqual(17, len(d["circuits"][-1]["gates"]))
@@ -113,8 +150,35 @@ class NativeTests(unittest.TestCase):
                     self.assertEqual(ident(len(f)), mul(inv, f))
                 self.assertEqual(ident(len(x)), mul(transpose(x), z))
 
+    def test_gate_construction_and_default_slot_rejection(self):
+        p = command("selftest-gates")
+        self.assertEqual(0, p.returncode, p.stderr)
+        self.assertEqual("PASS gate construction and uninitialized slot rejection", p.stdout.strip())
+
+    def test_input_diagnostics_preserve_cause(self):
+        cases = [
+            (("rank", 2, "3x"), "invalid trit"),
+            (("rank", 2, "0"), "wrong vector width"),
+            (("rank", "2#10#"), "invalid integer"),
+            (("rank", 97), "matrix width out of range"),
+            (("circuit", 0, 1, 2, "forward"), "LX out of range"),
+            (("circuit", 1, 1, 2, "bad"), "invalid direction"),
+            (("circuit", 1, 1, 2, "forward", "sum", 0, 0, 0, 0, 1),
+             "SUM requires distinct species"),
+            (("circuit", 1, 1, 2, "forward", "swap", 0, 0),
+             "SWAP requires distinct species"),
+            (("circuit", 1, 1, 2, "forward", "sum", 0, 1, 0, 0, 0),
+             "SUM weight out of range"),
+            (("circuit", 1, 1, 2, "forward", "swap", 0), "invalid gate arguments"),
+        ]
+        for args, message in cases:
+            with self.subTest(args=args):
+                p = command(*args)
+                self.assertNotEqual(0, p.returncode)
+                self.assertEqual("", p.stdout)
+                self.assertEqual("invalid algebra input: " + message, p.stderr.strip())
+
     def test_negative_gate_conventions(self):
-        import copy
         case = load_fixture()["circuits"][4]
         expected = finite(case["actions"]["X"], 3, 2)
         for mutation in ("weight", "shift", "order", "swap"):

@@ -62,3 +62,5 @@
 /tests/test_qada101.py @EmergentMonk
 /docs/QADA101_ALGEBRAIC_FOUNDATION.md @EmergentMonk
 /qec_ada.gpr @EmergentMonk
+/fixtures/qada101_sources.json @EmergentMonk
+/scripts/verify_qada101_sources.py @EmergentMonk
