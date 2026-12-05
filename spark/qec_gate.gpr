@@ -1,0 +1,9 @@
+project QEC_Gate is
+   for Languages use ("Ada");
+   for Source_Dirs use ("../codes");
+   for Source_Files use ("qec_gate_step.ads", "qec_gate_step.adb");
+   for Object_Dir use "../build/spark-gate";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022");
+   end Compiler;
+end QEC_Gate;

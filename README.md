@@ -11,6 +11,7 @@ research implementations, not general QEC or full Strowger switching.
 
 - **Reference:** [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC) at pinned commit
   `27bbc798c4e38138ca5b0fff70b15c3271a1917d`.
+- **Active roadmap:** [Beyond Conformance](ROADMAP.md).
 - **Documentation:** [docs/README.md](docs/README.md), including the verbatim
   mirror in [docs/reference/qec/](docs/reference/qec/).
 - **Source layout:** `codes/` finite fields and fixed qutrit code; `decode/`
@@ -376,3 +377,11 @@ fault-tolerant circuit, joint correlated BP decoder, physical QEC
 threshold or independent hardware measurement. The existing
 native Ada GF(3) code and Phase 1E–H negative IPR evidence
 are left unchanged.
+
+## QADA-101 — Native algebraic foundation (candidate)
+
+A separate native `qec_algebra` executable provides bounded exact GF(3)
+rank, row-space membership and finite periodic SUM/SWAP circuit actions.
+Six QEC v177.2 fixtures are pinned as data, including the 17-gate toric
+case. The executing local gate unit has its own SPARK proof target;
+see [scope and reproduction](docs/QADA101_ALGEBRAIC_FOUNDATION.md).

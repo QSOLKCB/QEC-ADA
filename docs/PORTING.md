@@ -161,3 +161,9 @@ No container or hosted service needed.
 Quantum hardware thresholds, physical protection, scientific benchmarks,
 feature completeness, official replication and verified production-grade
 decoders are not claimed.
+
+## Beyond Conformance — active roadmap
+
+See [ROADMAP.md](../ROADMAP.md) for QADA-101–106, with Phase 1J retained.
+[QADA-101](QADA101_ALGEBRAIC_FOUNDATION.md) adds the independent native
+algebra and circuit lane without promoting any decoder.

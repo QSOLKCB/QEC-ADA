@@ -126,3 +126,8 @@ redistributed by the Phase 1I code or CI artifacts.
 The native Ada GF(3) mathematical code and third-party
 QEC reference executable are unchanged and not dependencies
 of the Phase 1I pure mathematical decoder.
+
+QADA-101 fixture: QSOLKCB/QEC v177.2, MPL-2.0, exact commit 27bbc798c4e38138ca5b0fff70b15c3271a1917d.
+Derived from He et al., Toric codes all the way down, css-decoupling
+(a48048c1097f4d1b37a55eca9a1796a823f0c124), MIT, copyright 2026 Mingxin He.
+See THIRD_PARTY_LICENSES/css-decoupling-MIT.txt. No donor code vendored.
