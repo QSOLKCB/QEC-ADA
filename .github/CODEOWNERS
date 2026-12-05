@@ -70,3 +70,10 @@
 /src/qec_toric_cli.adb @EmergentMonk
 /tests/test_qada102.py @EmergentMonk
 /docs/QADA102_TORIC_ENGINE.md @EmergentMonk
+
+# QADA-103 production proof and receipt boundary.
+/codes/qec_proof_kernel.* @EmergentMonk
+/src/qec_proof_probe.adb @EmergentMonk
+/scripts/prove_qada103.py @EmergentMonk
+/tests/test_qada103.py @EmergentMonk
+/docs/QADA103_PROOF_DISCIPLINE.md @EmergentMonk

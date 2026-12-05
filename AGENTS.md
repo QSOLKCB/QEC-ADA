@@ -239,3 +239,12 @@ only syndrome; non-equivalent collisions are AMBIGUOUS. Zero syndrome
 alone is not success. Preserve the 2×2 negative control, 144 3×3 single-site
 cases, QADA-101 source pins and previous evidence. No linear-memory, speedup,
 formal proof or hardware claim follows from sparse candidate storage.
+
+## QADA-103 production-linked proof boundary
+
+Analyze the actual executing qec_proof_kernel source. Do not replace
+a failing proof with an assumption, omitted obligation or shadow model.
+Caller identities in receipts do not imply their bodies were proved.
+Strict proof CI fails on warnings or unproved checks. Retain raw output,
+source SHA/tree, byte hashes and explicit open obligations; never commit
+a synthetic PASS receipt.

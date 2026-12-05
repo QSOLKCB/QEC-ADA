@@ -173,3 +173,8 @@ algebra and circuit lane without promoting any decoder.
 [Implementation and limits](QADA102_TORIC_ENGINE.md): finite GF(3) CSS
 construction, immutable sparse radius-one candidates, syndrome-only lookup
 and exact residual classification. Preserve existing decoder lanes.
+
+## QADA-103 — Production-linked proof discipline
+
+[Scope and reproduction](QADA103_PROOF_DISCIPLINE.md): actual executing
+SPARK primitives, strict proof receipts and explicit open obligations.

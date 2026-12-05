@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: MPL-2.0
 with QEC_GF3; use type QEC_GF3.Trit;
+with QEC_Proof_Kernel;
 package body QEC_Linear_GF3 is
    procedure Validate (A : Matrix) is
    begin
@@ -37,12 +38,14 @@ package body QEC_Linear_GF3 is
             -- The nonzero inverse equals itself in GF(3).
             Factor := M (R, C);
             for J in M'Range (2) loop
-               M (R, J) := M (R, J) * Factor;
+               M (R, J) := Trit (QEC_Proof_Kernel.Scale
+                 (Integer (M (R, J)), Integer (Factor)));
             end loop;
             for I in R + 1 .. M'Last (1) loop
                Factor := M (I, C);
                for J in M'Range (2) loop
-                  M (I, J) := M (I, J) - Factor * M (R, J);
+                  M (I, J) := Trit (QEC_Proof_Kernel.Eliminate
+                    (Integer (M (I, J)), Integer (Factor), Integer (M (R, J))));
                end loop;
             end loop;
          end if;

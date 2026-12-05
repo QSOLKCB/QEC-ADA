@@ -392,3 +392,10 @@ A separate `qec_toric_cli` constructs periodic GF(3) CSS checks for
 2–6 cells per axis and performs syndrome-only radius-one lookup.
 Ambiguous keys fail closed; residual classification uses exact stabilizer
 membership. See [implementation and limits](docs/QADA102_TORIC_ENGINE.md).
+
+## QADA-103 — Production proof discipline (candidate)
+
+The executing SPARK integer primitives for elimination, lattice indexing,
+toric contribution and admission have a separate strict proof target,
+source-bound receipts and native exhaustive domain tests.
+See [proof scope and open obligations](docs/QADA103_PROOF_DISCIPLINE.md).

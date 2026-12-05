@@ -27,8 +27,9 @@ the verbatim mirror is immutable. See [porting history](docs/PORTING.md).
 | QADA-106 | Performance Observatory | Invariant-based optimization, scalar/native differential tests, deterministic workload/receipt, latency and post-exec memory measurements; only claim measured equivalent-workload improvements |
 
 QADA-101 merged via PR #12 at `9b6e0863a409cf4d0bc274c216bad5bbfdda6824`.
-QADA-102 is the next implementation candidate: [native toric engine](docs/QADA102_TORIC_ENGINE.md).
-QADA-103–106 remain proposals, not executed evidence. Keep frozen source bytes, licences, deterministic
+QADA-102 merged via PR #13 at `e8cc6d181c598ad62ac86989b32ea428ada70f55`.
+QADA-103 is the next implementation candidate: [production proof discipline](docs/QADA103_PROOF_DISCIPLINE.md).
+QADA-104–106 remain proposals, not executed evidence. Keep frozen source bytes, licences, deterministic
 ordering, independent oracles, exact commit/tree identity, and separate
 build, runtime, proof, performance and hardware claims. Each PR requires
 full regression and independent review; no automatic merge/tag/deployment.
