@@ -77,3 +77,10 @@
 /scripts/prove_qada103.py @EmergentMonk
 /tests/test_qada103.py @EmergentMonk
 /docs/QADA103_PROOF_DISCIPLINE.md @EmergentMonk
+
+# QADA-104 source, protocol and replay.
+/codes/qec_binary_css.* @EmergentMonk
+/src/qec_binary_cli.adb @EmergentMonk
+/scripts/qada104* @EmergentMonk
+/tests/test_qada104.py @EmergentMonk
+/docs/QADA104_CORRELATED_DECODER.md @EmergentMonk

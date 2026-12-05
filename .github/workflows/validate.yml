@@ -346,6 +346,28 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: QADA-104 matched correlated decoder and separate noise lanes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x build/bin/qec_binary_cli
+          python3 -m unittest discover -s tests -p test_qada104.py -v
+          mkdir -p evidence/qada104
+          python3 scripts/qada104_experiment.py create evidence/qada104/result.json \
+            --baseline evidence/phase1i/css_pauli.json \
+            --simula .donor-nisqec --explicit .donor-explicit-qldpc
+          python3 scripts/qada104_experiment.py verify evidence/qada104/result.json \
+            --baseline evidence/phase1i/css_pauli.json \
+            --simula .donor-nisqec --explicit .donor-explicit-qldpc
+
+      - name: Retain QADA-104 derived-only replay evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada104-${{ github.sha }}
+          path: evidence/qada104/result.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Observational paired OPT benchmark (no speedup gate)
         run: python3 scripts/bench_qutrit.py --trials 7
 

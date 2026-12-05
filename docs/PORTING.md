@@ -178,3 +178,8 @@ and exact residual classification. Preserve existing decoder lanes.
 
 [Scope and reproduction](QADA103_PROOF_DISCIPLINE.md): actual executing
 SPARK primitives, strict proof receipts and explicit open obligations.
+
+## QADA-104 — Correlated decoder
+
+[Protocol and limits](QADA104_CORRELATED_DECODER.md): native GF(2) residual
+classification and paired-support candidates with matched and separate noise lanes.

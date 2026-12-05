@@ -248,3 +248,18 @@ Caller identities in receipts do not imply their bodies were proved.
 Strict proof CI fails on warnings or unproved checks. Retain raw output,
 source SHA/tree, byte hashes and explicit open obligations; never commit
 a synthetic PASS receipt.
+
+## QADA-104 correlated decoder
+
+Keep Phase 1I source and receipt semantics frozen. New decoder receives
+only measured syndromes and admitted code; true tapes are evaluator-only.
+Compare paired frame outcomes on identical tapes, retain logical and
+unresolved separately, never tune on results. Noisy static readout and
+index-pair noise are separate phenomenological lanes, not circuit-level
+fault tolerance or physical spatial geometry. Native GF(2) classification
+must agree with independent Python for solved candidates and baseline
+residuals. Unsolved candidates are DETECTED_UNRESOLVED; never classify
+placeholder corrections. Publish complete receipts atomically without
+overwriting existing evidence. Native subprocess arguments are bounded
+numeric/binary data only and shell execution is prohibited.
+Never redistribute raw source matrices.

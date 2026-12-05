@@ -46,3 +46,5 @@ until separately ported, tested and verified.
 - [QADA-102 — Native toric engine](QADA102_TORIC_ENGINE.md)
 
 - [QADA-103 — Production proof discipline](QADA103_PROOF_DISCIPLINE.md)
+
+- [QADA-104 — Correlated decoder](QADA104_CORRELATED_DECODER.md)
