@@ -399,3 +399,10 @@ The executing SPARK integer primitives for elimination, lattice indexing,
 toric contribution and admission have a separate strict proof target,
 source-bound receipts and native exhaustive domain tests.
 See [proof scope and open obligations](docs/QADA103_PROOF_DISCIPLINE.md).
+
+## QADA-104 — Correlated decoder (candidate)
+
+Native GF(2) CSS residual classification and deterministic paired
+joint-support candidate selection, with frozen Phase 1I comparison and
+separate static-readout and index-pair noise experiments.
+See [protocol and limits](docs/QADA104_CORRELATED_DECODER.md).
