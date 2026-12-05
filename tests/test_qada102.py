@@ -4,7 +4,9 @@ import itertools
 import os
 from pathlib import Path
 import random
+import shutil
 import subprocess
+import tempfile
 import unittest
 
 from test_qada101 import load_fixture, finite, encode, mul, transpose
@@ -108,6 +110,24 @@ def mapping(s):
 
 
 class OracleTests(unittest.TestCase):
+    def test_inverse_laurent_shift_direction(self):
+        # A Laurent monomial with exponent -1 moves the source column
+        # into the previous ROW. Gathering a fixed row instead needs
+        # the opposite column offset. Period 2 alone hides this error.
+        for lx, ly in ((2, 3), (3, 2), (3, 3), (4, 5)):
+            hx, hz = checks(lx, ly)
+            c = lx * ly
+            wrong = [[0] * (2*c) for _ in range(c)]
+            for i, j in itertools.product(range(lx), range(ly)):
+                r = i*ly+j
+                wrong[r][2*r] = 1
+                wrong[r][2*(i*ly+(j-1)%ly)] = 2
+                wrong[r][2*r+1] = 2
+                wrong[r][2*(((i-1)%lx)*ly+j)+1] = 1
+            self.assertNotEqual(hz, wrong)
+            self.assertTrue(any(v for row in mul(hx, transpose(wrong)) for v in row))
+            self.assertFalse(any(v for row in mul(hx, transpose(hz)) for v in row))
+
     def test_fixture_oracle_rank_and_ambiguity(self):
         for lx, ly in ((2, 2), (2, 3), (3, 3)):
             hx, hz = checks(lx, ly)
@@ -123,6 +143,34 @@ class OracleTests(unittest.TestCase):
 
 @unittest.skipUnless(BINARY.is_file(), "native toric CLI not compiled")
 class NativeTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("gnatmake"), "Ada compiler unavailable")
+    def test_prepared_requires_initialization(self):
+        # Positive control uses the same compiler, package and switches.
+        # The negative probe must specifically reject a bare private
+        # indefinite object, not merely fail for a missing dependency.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, declaration, valid in (
+                ("prepared_positive", "M : QEC_Toric.Prepared := QEC_Toric.Prepare (2, 3);", True),
+                ("prepared_negative", "M : QEC_Toric.Prepared;", False),
+            ):
+                source = root / (name + ".adb")
+                source.write_text(
+                    f"with QEC_Toric;\nprocedure {name} is\n   {declaration}\nbegin\n"
+                    f"   if QEC_Toric.Sites (M) /= 12 then\n"
+                    f"      raise Program_Error;\n   end if;\nend {name};\n",
+                    encoding="ascii")
+                p = subprocess.run(
+                    ["gnatmake", "-c", "-gnatc", "-gnat2022",
+                     "-I" + str(ROOT / "codes"), source.name],
+                    cwd=root, capture_output=True, text=True, timeout=60)
+                if valid:
+                    self.assertEqual(0, p.returncode, p.stderr)
+                else:
+                    self.assertNotEqual(0, p.returncode, p.stderr)
+                    self.assertIn(source.name + ":3:", p.stderr)
+                    self.assertRegex(p.stderr.lower(), r"(indefinite|unconstrained|initializ)")
+
     def test_native_construction_and_sparse_inventory(self):
         for lx, ly in ((2, 2), (2, 3), (3, 2), (3, 3), (4, 4), (5, 5), (6, 6)):
             with self.subTest(lx=lx, ly=ly):
@@ -198,6 +246,12 @@ class NativeTests(unittest.TestCase):
         self.assertEqual("DETECTED_UNRESOLVED",
                          output("classify", 3, 3, "1"+"0"*17, "0"*18))
 
+    def test_missing_classify_argument_diagnostic(self):
+        p = run("classify", 2, 2, "0"*8)
+        self.assertNotEqual(0, p.returncode)
+        self.assertEqual("", p.stdout)
+        self.assertIn("invalid toric command or argument count", p.stderr)
+
     def test_invalid_inputs_and_determinism(self):
         for args in (("inspect", 1, 3), ("inspect", 7, 3), ("lookup", 3, 3, "0"),
                      ("lookup", 2, 2, "0000000x"),
@@ -206,7 +260,7 @@ class NativeTests(unittest.TestCase):
             p = run(*args)
             self.assertNotEqual(0, p.returncode, args)
             self.assertEqual("", p.stdout)
-            self.assertIn("invalid toric input:", p.stderr)
+            self.assertTrue(p.stderr.strip(), args)
         self.assertEqual(output("inspect", 3, 3), output("inspect", 3, 3))
         self.assertEqual(output("lookup", 3, 3, "0"*18),
                          output("lookup", 3, 3, "0"*18))

@@ -137,7 +137,7 @@ package body QEC_Toric is
    end Equivalent;
 
    function Prepare (LX, LY : Period) return Prepared is
-      M : Prepared;
+      M : Prepared (LX, LY);
       C : constant Positive := LX * LY;
       N : constant Positive := 2 * C;
 
@@ -186,23 +186,21 @@ package body QEC_Toric is
          M.Count := K;
       end Add_Candidate;
       Pairing : Trit;
-      R : Positive;
    begin
-      M.LX := LX;
-      M.LY := LY;
-      -- Row cell = source+Laurent exponent.
+      -- Scatter each source column into row cell = source + exponent.
       -- HX=[x-1,y-1], HZ=[1-y^-1,x^-1-1].
+      -- Negative Laurent exponents are negative ROW shifts. In the
+      -- equivalent row-gather formulation their COLUMN offsets are positive.
       for I in 0 .. LX - 1 loop
          for J in 0 .. LY - 1 loop
-            R := Cell (I, J);
-            M.HX (R, Site (I, J, 0)) := 2;
-            M.HX (R, Site (I - 1, J, 0)) := 1;
-            M.HX (R, Site (I, J, 1)) := 2;
-            M.HX (R, Site (I, J - 1, 1)) := 1;
-            M.HZ (R, Site (I, J, 0)) := 1;
-            M.HZ (R, Site (I, J + 1, 0)) := 2;
-            M.HZ (R, Site (I, J, 1)) := 2;
-            M.HZ (R, Site (I + 1, J, 1)) := 1;
+            M.HX (Cell (I, J), Site (I, J, 0)) := 2;
+            M.HX (Cell (I + 1, J), Site (I, J, 0)) := 1;
+            M.HX (Cell (I, J), Site (I, J, 1)) := 2;
+            M.HX (Cell (I, J + 1), Site (I, J, 1)) := 1;
+            M.HZ (Cell (I, J), Site (I, J, 0)) := 1;
+            M.HZ (Cell (I, J - 1), Site (I, J, 0)) := 2;
+            M.HZ (Cell (I, J), Site (I, J, 1)) := 2;
+            M.HZ (Cell (I - 1, J), Site (I, J, 1)) := 1;
          end loop;
       end loop;
       -- Ready is internal until complete preparation returns.

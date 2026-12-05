@@ -112,6 +112,18 @@ begin
       raise Constraint_Error with
         "usage: inspect LX LY | syndrome LX LY scalar|opt X Z | lookup LX LY S | classify LX LY X Z";
    end if;
+   -- Reject malformed command shapes before preparing any model.
+   declare
+      Cmd : constant String := Argument (1);
+   begin
+      if not ((Cmd = "inspect" and then Argument_Count = 3)
+              or else (Cmd = "syndrome" and then Argument_Count = 6)
+              or else (Cmd = "lookup" and then Argument_Count = 4)
+              or else (Cmd = "classify" and then Argument_Count = 5))
+      then
+         raise Constraint_Error with "invalid toric command or argument count";
+      end if;
+   end;
    Run;
 exception
    when E : Constraint_Error =>

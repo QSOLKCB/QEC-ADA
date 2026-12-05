@@ -14,9 +14,19 @@ the pinned Laurent column convention. Cell-major order, lexicographic
 one dependent row each; ranks must equal LX*LY-1 and HX HZ^T must vanish.
 Logical dimension n-rank(HX)-rank(HZ)=2.
 
+The constructor scatters each source column at cell (i,j) to row cell
+(i+dx,j+dy), with periodic wrapping. The inverse Laurent terms in HZ
+therefore use negative **row** offsets; the equivalent row-gather
+implementation uses positive **column** offsets. Reversing those column
+offsets changes HZ when either axis exceeds 2 and violates CSS commutation.
+A directional negative control covers rectangular and square periods.
+
 Full redundant syndrome (HX*z, -HZ*x), length n=2*LX*LY, not an
 independent-generator coordinate or exponential integer key. The decoder
-receives only syndrome and immutable prepared model. Enumeration order:
+receives only syndrome and immutable prepared model. The private indefinite
+Ada type requires initialization with Prepare or an existing prepared value;
+a bare declaration is rejected at compile time. Positive and negative
+compiler probes guard this boundary. Enumeration order:
 identity, sites ascending, x then z in 0..2 skipping (0,0). Return the
 additive inverse of the first representative only if all candidates with
 that syndrome are stabilizer-equivalent. Non-equivalent collisions mark
@@ -50,7 +60,9 @@ uv run --no-project python -m unittest discover -s tests -p test_qada102.py -v
 
 Valid lookup outcomes use exit zero (including AMBIGUOUS and
 NO_REPRESENTATIVE); only FOUND emits correction vectors. Malformed
-commands fail with nonzero exit and stderr, no partial stdout.
+commands fail with nonzero exit and nonempty stderr, no partial stdout.
+Malformed command arity is rejected before model preparation; the missing
+classify vector has a separate actionable-diagnostic regression.
 Inspect reports full check matrices, ranks, candidate and distinct/ambiguous
 key counts. Tests reuse the pinned data-only Laurent oracle, independently
 classify collisions, exercise all 144 nonidentity single-site errors plus

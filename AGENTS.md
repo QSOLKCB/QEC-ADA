@@ -228,7 +228,12 @@ and Phase 1J separate; preserve the historical mirror and negative results.
 
 ## QADA-102 native toric engine
 
-Keep redundant syndrome convention explicit: HX*z then -HZ*x. The
+Keep redundant syndrome convention explicit: HX*z then -HZ*x. Laurent
+exponents translate source columns to row cells; inverse exponents are
+negative row shifts, not negative column offsets in a row-gather form.
+Keep direction-sensitive rectangular tests. Prepared is an indefinite
+private type; require construction and preserve compile-time rejection of
+bare declarations. The
 immutable model binds contributions to native check matrices. Lookup accepts
 only syndrome; non-equivalent collisions are AMBIGUOUS. Zero syndrome
 alone is not success. Preserve the 2×2 negative control, 144 3×3 single-site

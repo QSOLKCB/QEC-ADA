@@ -10,7 +10,9 @@ package QEC_Toric is
    subtype Vector is QEC_Linear_GF3.Vector;
    subtype Matrix is QEC_Linear_GF3.Matrix;
 
-   type Prepared is private;
+   -- Indefinite private type: callers must initialize with Prepare (or
+   -- copy an existing prepared value). Bare default objects are illegal.
+   type Prepared (<>) is private;
    function Prepare (LX, LY : Period) return Prepared;
    function Sites (M : Prepared) return Positive;
    function Checks (M : Prepared; X_Checks : Boolean) return Matrix;
@@ -51,9 +53,9 @@ private
       Conflict : Boolean := False;
    end record;
    type Candidate_Table is array (Slot_Index) of Candidate;
-   type Prepared is record
+   type Prepared (LX, LY : Period) is record
+      -- Internal construction only; no public default-initialized model.
       Ready : Boolean := False;
-      LX, LY : Period := 2;
       HX, HZ : Check_Storage := (others => (others => 0));
       RX, RZ : Natural := 0;
       Count, Distinct, Ambiguities : Natural range 0 .. Max_Candidates := 0;
