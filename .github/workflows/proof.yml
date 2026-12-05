@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'spark/**'
+      - 'codes/qec_gate_step.*'
       - 'scripts/prove_spark.sh'
       - '.github/workflows/proof.yml'
   workflow_dispatch:
@@ -58,3 +59,11 @@ jobs:
         run: |
           set -euo pipefail
           sh scripts/prove_spark.sh
+
+      - name: Prove executing QADA-101 local gate kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          gnatprove -P spark/qec_gate.gpr -u qec_gate_step.adb \
+            --mode=all --level=2 --report=all --checks-as-errors=on \
+            --warnings=error --output=oneline -f

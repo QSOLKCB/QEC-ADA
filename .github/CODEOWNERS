@@ -50,3 +50,15 @@
 /scripts/phase1i_experiment.py @EmergentMonk
 /tests/test_phase1i.py @EmergentMonk
 /docs/PHASE1I_CSS_PAULI_LOGICAL.md @EmergentMonk
+
+# QADA-101 source, proof and data boundaries.
+/ROADMAP.md @EmergentMonk
+/codes/qec_gate_step.* @EmergentMonk
+/codes/qec_linear_gf3.* @EmergentMonk
+/codes/qec_finite_circuit.* @EmergentMonk
+/src/qec_algebra.adb @EmergentMonk
+/fixtures/qutrit-css-decoupling-v1.json @EmergentMonk
+/THIRD_PARTY_LICENSES/css-decoupling-MIT.txt @EmergentMonk
+/tests/test_qada101.py @EmergentMonk
+/docs/QADA101_ALGEBRAIC_FOUNDATION.md @EmergentMonk
+/qec_ada.gpr @EmergentMonk

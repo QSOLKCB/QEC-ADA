@@ -30,7 +30,10 @@ jobs:
           repository: QSOLKCB/QEC
           ref: 27bbc798c4e38138ca5b0fff70b15c3271a1917d
           path: .donor-qec
-          sparse-checkout: docs
+          sparse-checkout: |
+            docs
+            tests/fixtures/research
+            THIRD_PARTY_LICENSES
           sparse-checkout-cone-mode: true
           persist-credentials: false
           fetch-depth: 1
@@ -51,6 +54,17 @@ jobs:
 
       - name: Build Ada project (not a formal proof)
         run: gprbuild -p -P qec_ada.gpr
+
+      - name: QADA-101 pinned fixture and mandatory native algebra conformance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .donor-qec rev-parse HEAD)" = "27bbc798c4e38138ca5b0fff70b15c3271a1917d"
+          test "$(git -C .donor-qec rev-parse HEAD:tests/fixtures/research/qutrit-css-decoupling-v1.json)" = "9a2ed76f9810d000495da496ac2fa64374e5399e"
+          cmp fixtures/qutrit-css-decoupling-v1.json .donor-qec/tests/fixtures/research/qutrit-css-decoupling-v1.json
+          cmp THIRD_PARTY_LICENSES/css-decoupling-MIT.txt .donor-qec/THIRD_PARTY_LICENSES/css-decoupling-MIT.txt
+          test -x build/bin/qec_algebra
+          python3 -m unittest discover -s tests -p test_qada101.py -v
 
       - name: Execute native finite-field selftest
         run: ./build/bin/qec_ada selftest

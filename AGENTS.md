@@ -212,3 +212,12 @@ Phase 1I's evidence. Its ideal-syndrome phenomenological
 results cannot be described as fault-tolerant circuit/noisy
 measurement/hardware performance. The original Phase 1E–H
 negative predictor results and native GF(3) decoder are protected.
+
+## QADA-101 algebra and circuit evidence
+
+Preserve the exact QEC v177.2 fixture Git blob and MIT notice. Native
+circuit actions must agree with independent Laurent expansion, including
+inverse matrices and negative convention controls. Gate proofs must analyze
+the same executing qec_gate_step unit; no claim of a proof of the circuit,
+elimination or decoder follows from local gate contracts. Keep QADA-102
+and Phase 1J separate; preserve the historical mirror and negative results.
