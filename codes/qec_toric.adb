@@ -86,7 +86,7 @@ package body QEC_Toric is
    function Slot (J : Positive; X, Z : Trit) return Slot_Index is
      (QEC_Proof_Kernel.Slot (J, Integer (X), Integer (Z)));
 
-   function OPT_Syndrome (M : Prepared; X, Z : Vector) return Vector is
+   function Cached_Syndrome (M : Prepared; X, Z : Vector) return Vector is
       N : constant Positive := Sites (M);
       S : Vector (1 .. N) := (others => 0);
    begin
@@ -102,6 +102,27 @@ package body QEC_Toric is
                     (Integer (S (R)), Integer (M.Table (K).Syndrome (R))));
                end loop;
             end;
+         end if;
+      end loop;
+      return S;
+   end Cached_Syndrome;
+
+   function OPT_Syndrome (M : Prepared; X, Z : Vector) return Vector is
+      N : constant Positive := Sites (M);
+      S : Vector (1 .. N) := (others => 0);
+   begin
+      Validate (M, X);
+      Validate (M, Z);
+      for J in 1 .. N loop
+         if X (J) /= 0 then
+            for T of M.X_Terms (J) loop
+               S (T.Index) := S (T.Index) + T.Coefficient * X (J);
+            end loop;
+         end if;
+         if Z (J) /= 0 then
+            for T of M.Z_Terms (J) loop
+               S (T.Index) := S (T.Index) + T.Coefficient * Z (J);
+            end loop;
          end if;
       end loop;
       return S;
@@ -175,6 +196,11 @@ package body QEC_Toric is
          if E.Syndrome (1 .. N) /= Scalar_Syndrome (M, SX, SZ) then
             raise Program_Error with "toric contribution mismatch";
          end if;
+         -- Independently validate the sparse plan on every basis/Pauli
+         -- candidate, before publishing the prepared code.
+         if E.Syndrome (1 .. N) /= OPT_Syndrome (M, SX, SZ) then
+            raise Program_Error with "sparse toric contribution mismatch";
+         end if;
          E.First := True;
          for I in 1 .. M.Count loop
             if M.Table (I).First and then M.Table (I).Syndrome = E.Syndrome then
@@ -243,6 +269,36 @@ package body QEC_Toric is
                raise Program_Error with "noncommuting toric checks";
             end if;
          end loop;
+      end loop;
+      -- Each toric column has precisely two nonzero HX and two HZ
+      -- entries for periods >= 2. Derive the signed plan from the
+      -- admitted matrices, never from a second geometry implementation.
+      for J in 1 .. N loop
+         declare
+            NX, NZ : Natural := 0;
+         begin
+            for R in 1 .. C loop
+               if M.HZ (R, J) /= 0 then
+                  if NX = 2 then
+                     raise Program_Error with "too many X contributions";
+                  end if;
+                  NX := NX + 1;
+                  M.X_Terms (J) (NX) :=
+                    (Index => C + R, Coefficient => -M.HZ (R, J));
+               end if;
+               if M.HX (R, J) /= 0 then
+                  if NZ = 2 then
+                     raise Program_Error with "too many Z contributions";
+                  end if;
+                  NZ := NZ + 1;
+                  M.Z_Terms (J) (NZ) :=
+                    (Index => R, Coefficient => M.HX (R, J));
+               end if;
+            end loop;
+            if NX /= 2 or else NZ /= 2 then
+               raise Program_Error with "unexpected toric column degree";
+            end if;
+         end;
       end loop;
       Add_Candidate (0, 0, 0);
       for J in 1 .. N loop

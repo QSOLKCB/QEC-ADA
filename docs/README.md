@@ -50,3 +50,5 @@ until separately ported, tested and verified.
 - [QADA-104 — Correlated decoder](QADA104_CORRELATED_DECODER.md)
 
 - [QADA-105 — Trusted evidence kernel](QADA105_TRUSTED_EVIDENCE.md)
+
+- [QADA-106 — Performance observatory](QADA106_PERFORMANCE_OBSERVATORY.md)

@@ -412,3 +412,33 @@ jobs:
           path: evidence/qada105/
           if-no-files-found: warn
           retention-days: 30
+
+  performance-observatory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: QADA-106 full-output parity and balanced performance observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada106
+          python3 scripts/qada106_observatory.py measure evidence/qada106/receipt.json
+          test -x build/bin/qec_perf
+          python3 -m unittest discover -s tests -p test_qada106.py -v
+          python3 scripts/qada106_observatory.py verify evidence/qada106/receipt.json
+          sha256sum evidence/qada106/receipt.json
+      - name: Retain QADA-106 raw measurements and deterministic receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada106-observatory-${{ github.sha }}
+          path: evidence/qada106/receipt.json
+          if-no-files-found: error
+          retention-days: 30

@@ -78,6 +78,8 @@ procedure QEC_Toric_CLI is
          begin
             if Argument (4) = "scalar" then
                Put_Line (Image (Scalar_Syndrome (M, X, Z)));
+            elsif Argument (4) = "cached" then
+               Put_Line (Image (Cached_Syndrome (M, X, Z)));
             elsif Argument (4) = "opt" then
                Put_Line (Image (OPT_Syndrome (M, X, Z)));
             else
@@ -110,7 +112,7 @@ procedure QEC_Toric_CLI is
 begin
    if Argument_Count < 3 then
       raise Constraint_Error with
-        "usage: inspect LX LY | syndrome LX LY scalar|opt X Z | lookup LX LY S | classify LX LY X Z";
+        "usage: inspect LX LY | syndrome LX LY scalar|cached|opt X Z | lookup LX LY S | classify LX LY X Z";
    end if;
    -- Reject malformed command shapes before preparing any model.
    declare

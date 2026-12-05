@@ -188,3 +188,9 @@ classification and paired-support candidates with matched and separate noise lan
 
 [Trust, storage and proof boundaries](QADA105_TRUSTED_EVIDENCE.md): local
 signed evidence admission, native decision, persistent one-use ledger.
+
+## QADA-106 — Performance observatory
+
+[Protocol and limits](QADA106_PERFORMANCE_OBSERVATORY.md): validated sparse
+toric contributions, full-output differential replay and balanced native
+latency/post-exec RSS observations. No performance claim before execution.
