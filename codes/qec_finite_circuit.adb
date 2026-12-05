@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MPL-2.0
 with QEC_GF3;
 with QEC_Gate_Step; use QEC_Gate_Step;
+with QEC_Proof_Kernel;
 package body QEC_Finite_Circuit is
    function Make_SUM
      (Control, Target : Species_Index; DX, DY : Shift;
@@ -28,8 +29,8 @@ package body QEC_Finite_Circuit is
       X, Z : in out QEC_Linear_GF3.Vector)
    is
       N : constant Positive := LX * LY * Species;
-      function Index_Of (I, J : Natural; S : Species_Index) return Positive is
-        ((I * LY + J) * Species + S + 1);
+      function Index_Of (I, J : Integer; S : Species_Index) return Positive is
+        (QEC_Proof_Kernel.Site (LX, LY, Species, I, J, S));
 
       procedure Apply (G : Gate) is
          W : constant Weight := (if Backward then Inverse_Weight (G.W) else G.W);
@@ -38,7 +39,7 @@ package body QEC_Finite_Circuit is
       begin
          for I in 0 .. LX - 1 loop
             for J in 0 .. LY - 1 loop
-               A := Index_Of ((I + G.DX) mod LX, (J + G.DY) mod LY, G.A);
+               A := Index_Of (I + G.DX, J + G.DY, G.A);
                B := Index_Of (I, J, G.B);
                P := (XC => Digit (X (A)), ZC => Digit (Z (A)),
                      XT => Digit (X (B)), ZT => Digit (Z (B)));

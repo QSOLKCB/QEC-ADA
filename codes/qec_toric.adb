@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MPL-2.0
 with QEC_GF3; use type QEC_GF3.Trit;
 with QEC_Linear_GF3; use type QEC_Linear_GF3.Vector;
+with QEC_Proof_Kernel;
 package body QEC_Toric is
    procedure Require_Ready (M : Prepared) is
    begin
@@ -83,7 +84,7 @@ package body QEC_Toric is
    end Scalar_Syndrome;
 
    function Slot (J : Positive; X, Z : Trit) return Slot_Index is
-     (1 + 8 * (J - 1) + 3 * Integer (X) + Integer (Z));
+     (QEC_Proof_Kernel.Slot (J, Integer (X), Integer (Z)));
 
    function OPT_Syndrome (M : Prepared; X, Z : Vector) return Vector is
       N : constant Positive := Sites (M);
@@ -97,7 +98,8 @@ package body QEC_Toric is
                K : constant Slot_Index := Slot (J, X (J), Z (J));
             begin
                for R in S'Range loop
-                  S (R) := S (R) + M.Table (K).Syndrome (R);
+                  S (R) := Trit (QEC_Proof_Kernel.Add
+                    (Integer (S (R)), Integer (M.Table (K).Syndrome (R))));
                end loop;
             end;
          end if;
@@ -142,10 +144,10 @@ package body QEC_Toric is
       N : constant Positive := 2 * C;
 
       function Cell (I, J : Integer) return Positive is
-        ((I mod LX) * LY + (J mod LY) + 1);
+        (QEC_Proof_Kernel.Cell (LX, LY, I, J));
 
       function Site (I, J, Species : Integer) return Positive is
-        (2 * (Cell (I, J) - 1) + Species + 1);
+        (QEC_Proof_Kernel.Site (LX, LY, 2, I, J, Species));
 
       procedure Add_Candidate (J : Natural; X, Z : Trit) is
          K : constant Slot_Index := M.Count + 1;
@@ -157,8 +159,15 @@ package body QEC_Toric is
          E.Z := Z;
          if J /= 0 then
             for R in 1 .. C loop
-               E.Syndrome (R) := M.HX (R, J) * Z;
-               E.Syndrome (C + R) := -M.HZ (R, J) * X;
+               declare
+                  P : constant QEC_Proof_Kernel.Pair :=
+                    QEC_Proof_Kernel.Contribution
+                      (Integer (M.HX (R, J)), Integer (M.HZ (R, J)),
+                       Integer (X), Integer (Z));
+               begin
+                  E.Syndrome (R) := Trit (P.SX);
+                  E.Syndrome (C + R) := Trit (P.SZ);
+               end;
             end loop;
             SX (J) := X;
             SZ (J) := Z;
@@ -183,6 +192,20 @@ package body QEC_Toric is
             M.Distinct := M.Distinct + 1;
          end if;
          M.Table (K) := E;
+         -- Validate stored entries against the code's actual check columns,
+         -- in addition to the independent scalar-vector check above.
+         if J /= 0 then
+            for R in 1 .. C loop
+               if not QEC_Proof_Kernel.Bound_To_Check
+                 (Integer (M.HX (R, J)), Integer (M.HZ (R, J)),
+                  Integer (M.Table (K).X), Integer (M.Table (K).Z),
+                  (SX => Integer (M.Table (K).Syndrome (R)),
+                   SZ => Integer (M.Table (K).Syndrome (C + R))))
+               then
+                  raise Program_Error with "stored toric contribution not bound";
+               end if;
+            end loop;
+         end if;
          M.Count := K;
       end Add_Candidate;
       Pairing : Trit;
@@ -243,11 +266,15 @@ package body QEC_Toric is
       Validate (M, S);
       for I in 1 .. M.Count loop
          if M.Table (I).First and then M.Table (I).Syndrome (1 .. N) = S then
-            if M.Table (I).Conflict then
+            if not QEC_Proof_Kernel.May_Return
+              (M.Table (I).First, M.Table (I).Syndrome (1 .. N) = S,
+               M.Table (I).Conflict)
+            then
                return (Status => Ambiguous, others => <>);
             end if;
             return (Status => Found, Site => M.Table (I).Site,
-                    X => -M.Table (I).X, Z => -M.Table (I).Z);
+                    X => Trit (QEC_Proof_Kernel.Negate (Integer (M.Table (I).X))),
+                    Z => Trit (QEC_Proof_Kernel.Negate (Integer (M.Table (I).Z))));
          end if;
       end loop;
       return (others => <>);

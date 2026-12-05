@@ -23,3 +23,11 @@ separate toolchain is present.
 
 GNATprove can be installed separately through Alire when desired; there is no
 added production runtime dependency or automatic remote service.
+
+## QADA-103 production primitives
+
+The previous isolated arithmetic and QADA-101 gate proof targets remain.
+The additional project qec_production.gpr analyzes actual
+codes/qec_proof_kernel.ad[sb] used by rank, circuit and toric execution.
+Run `python3 scripts/prove_qada103.py --output /tmp/qada103-proof`
+from an exact committed checkout. Caller bodies remain outside this target.

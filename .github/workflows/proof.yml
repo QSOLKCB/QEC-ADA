@@ -5,6 +5,11 @@ on:
     paths:
       - 'spark/**'
       - 'codes/qec_gate_step.*'
+      - 'codes/qec_proof_kernel.*'
+      - 'codes/qec_linear_gf3.*'
+      - 'codes/qec_finite_circuit.*'
+      - 'codes/qec_toric.*'
+      - 'scripts/prove_qada103.py'
       - 'scripts/prove_spark.sh'
       - '.github/workflows/proof.yml'
   workflow_dispatch:
@@ -67,3 +72,15 @@ jobs:
           gnatprove -P spark/qec_gate.gpr -u qec_gate_step.adb \
             --mode=all --level=2 --report=all --checks-as-errors=on \
             --warnings=error --output=oneline -f
+
+      - name: Prove executing QADA-103 production primitives
+        run: python3 scripts/prove_qada103.py --output evidence/qada103
+
+      - name: Retain QADA-103 proof receipt and raw report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada103-proof-${{ github.sha }}
+          path: evidence/qada103/
+          if-no-files-found: error
+          retention-days: 30

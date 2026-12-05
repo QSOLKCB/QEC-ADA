@@ -1,0 +1,9 @@
+project QEC_Production is
+   for Languages use ("Ada");
+   for Source_Dirs use ("../codes");
+   for Source_Files use ("qec_proof_kernel.ads", "qec_proof_kernel.adb");
+   for Object_Dir use "../build/spark-production";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022");
+   end Compiler;
+end QEC_Production;
