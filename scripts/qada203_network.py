@@ -29,6 +29,7 @@ PATHS = ("routing/qec_hilbert.ads", "routing/qec_hilbert.adb",
          "src/qec_hilbert_cli.adb", "spark/qec_hilbert.gpr",
          "scripts/qada203_network.py", "tests/test_qada203.py",
          "scripts/inv_tomo002.py", "scripts/qada201_fault_lab.py",
+         "scripts/qada201_diagnostics.py",
          "codes/qec_tomo.ads", "codes/qec_tomo.adb",
          "codes/qec_tomo_primitives.ads", "codes/qec_tomo_primitives.adb",
          "fixtures/qada203_protocol.json", "qec_ada.gpr",
@@ -215,8 +216,12 @@ class Graph:
         saturated = sum(self.used[a,b] >= self.limit and (a,b) not in self.closed
                         and self.open(a) and self.open(b) for a,b in self.edges)
         available = len(self.edges)-guarded-saturated
+        expected = Counter(edge for path,_ in self.active.values()
+                           for edge in zip(path,path[1:]))
+        leakage = sum((self.used-expected).values())
+        debt = sum((expected-self.used).values())
         return (4096-len(self.edges),guarded,saturated,available,
-                sum(self.used.values()),len(self.active),self.last)
+                sum(self.used.values()),len(self.active),self.last,leakage,debt)
 
     @staticmethod
     def render(r):
@@ -365,7 +370,6 @@ def allocation_experiment():
     counts=Counter()
     heldout=Counter()
     pending={}
-    current_id=None
     for cmd,result in zip(tape,expected):
         if cmd.startswith("A "):
             _,id_text,data=cmd.split()
@@ -376,6 +380,10 @@ def allocation_experiment():
             if result=="ACCEPTED":
                 require(ident not in pending,"duplicate active payload")
                 pending[ident]=data
+        elif cmd == "S":
+            values = list(map(int,result.split()))
+            require(sum(values[:4]) == 4096 and values[-2:] == [0,0],
+                    "coverage partition or capacity ledger mismatch")
         elif cmd.startswith("F "):
             current_id=int(cmd.split()[1])
             if result.startswith("RELEASED "):
@@ -391,7 +399,7 @@ def allocation_experiment():
             "missing adversarial refusal")
     require(expected[-1]=="0"*4096,"final capacity leakage")
     return {"commands":len(tape),"counts":dict(counts),"heldout":dict(heldout),
-            "final_usage":0,"tape_sha256":sha(canonical(tape)),
+            "final_usage":0,"leakage":0,"debt":0,"tape_sha256":sha(canonical(tape)),
             "transcript_sha256":sha(canonical(expected))},elapsed
 
 
@@ -443,7 +451,9 @@ def source():
     require(all(re.fullmatch(r"[0-9a-f]{40}",v) for v in (c,t)),"invalid source identity")
     return {"commit":c,"tree":t,"binary_sha256":sha(BINARY.read_bytes()),
             "files":{p:sha((ROOT/p).read_bytes()) for p in PATHS},
-            "approved_qada202_blobs":tomo.frozen()}
+            "approved_qada202_blobs":tomo.frozen(),
+            "historical_qada202_blobs":tomo.HISTORICAL_PINNED,
+            "qada202_corrective_commit":tomo.CORRECTIVE_COMMIT}
 
 
 def receipt():

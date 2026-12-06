@@ -444,3 +444,9 @@ and INV-TOMO-001 perturbation signatures. See [scope and reproduction](docs/QADA
 
 Standalone nine-trit signature research checkpoint before QADA-203. See
 [scope, evidence and reproduction](docs/INV-TOMO-002.md).
+
+## QADA-203 — The Hilbert Network (implementation candidate)
+
+Bounded two-clock channel addressing, deterministic graph routing, independent
+admission/release and INV-TOMO observability controls. See
+[scope and reproduction](docs/QADA203_HILBERT_NETWORK.md).

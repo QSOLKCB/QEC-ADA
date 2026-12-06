@@ -186,7 +186,8 @@ procedure QEC_Hilbert_CLI is
                   Put_Line (Natural'Image (C.Missing) & Natural'Image (C.Guarded) &
                     Natural'Image (C.Saturated) & Natural'Image (C.Available) &
                     Natural'Image (C.Used) & Natural'Image (C.Active) &
-                    Natural'Image (C.Last_ID));
+                    Natural'Image (C.Last_ID) & Natural'Image (C.Leakage) &
+                    Natural'Image (C.Debt));
                end;
             elsif Cmd = "U" then
                Finish;

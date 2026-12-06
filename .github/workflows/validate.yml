@@ -586,3 +586,34 @@ jobs:
           path: evidence/inv-tomo002/
           if-no-files-found: error
           retention-days: 30
+
+  qada203-hilbert-network:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Native Hilbert route, admission and observability evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qec_ada.gpr qec_hilbert_cli.adb -cargs:Ada -O2
+          test -x build/bin/qec_hilbert_cli
+          python3 -m unittest discover -s tests -p test_qada203.py -v
+          mkdir -p evidence/qada203
+          python3 scripts/qada203_network.py create evidence/qada203/receipt.json --observations evidence/qada203/observations.json
+          python3 scripts/qada203_network.py verify evidence/qada203/receipt.json
+          sha256sum evidence/qada203/*.json
+      - name: Retain Hilbert network evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada203-network-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada203/
+          if-no-files-found: error
+          retention-days: 30

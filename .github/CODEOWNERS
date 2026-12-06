@@ -139,3 +139,11 @@
 /fixtures/inv_tomo002_protocol.json @EmergentMonk
 /research/INV-TOMO-002.md @EmergentMonk
 /docs/INV-TOMO-002.md @EmergentMonk
+
+# Hilbert network and observation experiment.
+/routing/qec_hilbert* @EmergentMonk
+/src/qec_hilbert_cli.adb @EmergentMonk
+/scripts/qada203_network.py @EmergentMonk
+/tests/test_qada203.py @EmergentMonk
+/fixtures/qada203_protocol.json @EmergentMonk
+/docs/QADA203_HILBERT_NETWORK.md @EmergentMonk

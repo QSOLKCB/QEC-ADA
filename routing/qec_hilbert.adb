@@ -50,6 +50,13 @@ package body QEC_Hilbert is
             raise Constraint_Error with "cannot reconfigure occupied network";
          end if;
       end loop;
+      for I in Channel loop
+         for J in Channel loop
+            if N.Uses (I, J) /= 0 then
+               raise Program_Error with "capacity leak before reconfiguration";
+            end if;
+         end loop;
+      end loop;
       N.Axes := Axes;
       N.Enabled := Enabled;
       N.Limit := Limit;
@@ -279,6 +286,11 @@ package body QEC_Hilbert is
                R : constant Route := N.Slots (I).Path;
             begin
                for J in 2 .. R.Length loop
+                  if N.Uses (R.Nodes (J - 1), R.Nodes (J)) = 0 then
+                     raise Program_Error with "reservation capacity debt";
+                  end if;
+               end loop;
+               for J in 2 .. R.Length loop
                   declare
                      A : constant Channel := R.Nodes (J - 1);
                      B : constant Channel := R.Nodes (J);
@@ -297,10 +309,30 @@ package body QEC_Hilbert is
 
    function Inspect (N : Network) return Coverage is
       R : Coverage := (others => 0);
+      type Ledger_Counts is array (Channel, Channel) of Natural;
+      Expected : Ledger_Counts := (others => (others => 0));
    begin
+      for Item of N.Slots loop
+         if Item.Active then
+            R.Active := R.Active + 1;
+            for J in 2 .. Item.Path.Length loop
+               declare
+                  A : constant Channel := Item.Path.Nodes (J - 1);
+                  B : constant Channel := Item.Path.Nodes (J);
+               begin
+                  Expected (A, B) := Expected (A, B) + 1;
+               end;
+            end loop;
+         end if;
+      end loop;
       for A in Channel loop
          for B in Channel loop
             R.Used := R.Used + N.Uses (A, B);
+            if N.Uses (A, B) > Expected (A, B) then
+               R.Leakage := R.Leakage + N.Uses (A, B) - Expected (A, B);
+            elsif Expected (A, B) > N.Uses (A, B) then
+               R.Debt := R.Debt + Expected (A, B) - N.Uses (A, B);
+            end if;
             if Edge_Cost (N, A, B) = 0 then
                R.Missing := R.Missing + 1;
             elsif not N.Guards (A, B) or else not Node_Open (N, A)
@@ -313,11 +345,6 @@ package body QEC_Hilbert is
                R.Available := R.Available + 1;
             end if;
          end loop;
-      end loop;
-      for Item of N.Slots loop
-         if Item.Active then
-            R.Active := R.Active + 1;
-         end if;
       end loop;
       R.Last_ID := N.Last_ID;
       return R;

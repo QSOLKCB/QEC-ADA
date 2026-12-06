@@ -21,7 +21,8 @@ package QEC_Hilbert is
    type Network is limited private;
    type Admission is (Accepted, Invalid_Path, Duplicate_Or_Stale, Full, Invalid_Payload);
    type Coverage is record
-      Missing, Guarded, Saturated, Available, Used, Active, Last_ID : Natural;
+      Missing, Guarded, Saturated, Available, Used, Active, Last_ID,
+      Leakage, Debt : Natural;
    end record;
 
    function Singleton (I : Channel) return Mask;

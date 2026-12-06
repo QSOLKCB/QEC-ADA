@@ -50,7 +50,7 @@ class HilbertTests(unittest.TestCase):
         self.assertEqual("DUPLICATE_OR_STALE",g.command("A 1 "+data))
         self.assertEqual("RELEASED "+data,g.command("F 1"))
         self.assertEqual("UNKNOWN",g.command("F 1"))
-        self.assertEqual((3712,0,0,384,0,0,1),g.stats())
+        self.assertEqual((3712,0,0,384,0,0,1,0,0),g.stats())
 
     def test_coverage_partition_and_signed_alias(self):
         g=q.Graph()
