@@ -442,3 +442,47 @@ jobs:
           path: evidence/qada106/receipt.json
           if-no-files-found: error
           retention-days: 30
+
+  qada200-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Read-only pinned Companion reference
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Moriarty1982/QuantumSphere-Unfold
+          ref: 778501890cd10d768f021b47d0d9f9559d78c3df
+          path: .donor-qada200-companion
+          sparse-checkout: |
+            formal
+            tools/krypto
+            notes/research/v4_10_0_r32_r33/llm
+            notes/research/hilbert_shift_felder_2026_11_24
+            scripts/qsc_audit
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Read-only pinned standalone interface reference
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Moriarty1982/qam-framework-interface
+          ref: 78e00951c66364e58481fa51c5721f48a1e2fbd9
+          path: .donor-qada200-interface
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify external bytes and independent adapter controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_qada200_sources.py --companion .donor-qada200-companion --interface .donor-qada200-interface
+          python3 -m unittest discover -s tests -p test_qada200.py -v
+          out="$(mktemp -d)"
+          trap 'rm -rf "$out"' EXIT
+          for mode in continue guard reject export; do
+            python3 scripts/qada200_bridge.py create fixtures/qada200/context.json "fixtures/qada200/$mode.json" "$out/$mode.json"
+            python3 scripts/qada200_bridge.py verify fixtures/qada200/context.json "fixtures/qada200/$mode.json" "$out/$mode.json"
+          done

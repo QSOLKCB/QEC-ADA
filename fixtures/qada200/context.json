@@ -1,0 +1,74 @@
+{
+  "schema": "qec-ada.qada200.context.v1",
+  "scope": "bounded",
+  "objects": [
+    {
+      "id": "X",
+      "kind": "tensor",
+      "mask": "0000000000000001",
+      "payload_sha512": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "Y",
+      "kind": "tensor",
+      "mask": "0000000000000002",
+      "payload_sha512": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "Z",
+      "kind": "tensor",
+      "mask": "0000000000000004",
+      "payload_sha512": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "W",
+      "kind": "witness",
+      "mask": "0000000000000000",
+      "payload_sha512": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "relations": [
+    {
+      "id": "XY",
+      "kind": "QTensorAdm",
+      "args": [
+        "X",
+        "Y"
+      ],
+      "status": "declared",
+      "evidence": "Synthetic local declaration; not a proof."
+    },
+    {
+      "id": "YZ",
+      "kind": "QTensorAdm",
+      "args": [
+        "Y",
+        "Z"
+      ],
+      "status": "open",
+      "evidence": "Unresolved declaration."
+    }
+  ],
+  "guards": [
+    {
+      "id": "gXY",
+      "target": "XY",
+      "status": "declared_clear",
+      "evidence": "Synthetic assumption only."
+    },
+    {
+      "id": "gYZ",
+      "target": "YZ",
+      "status": "open",
+      "evidence": "Unresolved assumption."
+    }
+  ],
+  "residuals": [
+    {
+      "id": "r1",
+      "witness": "W",
+      "status": "open",
+      "evidence": "Unresolved witness retained."
+    }
+  ]
+}

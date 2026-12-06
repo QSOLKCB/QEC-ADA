@@ -1,0 +1,12 @@
+{
+  "schema": "qec-ada.qada200.request.v1",
+  "instruction": "SCRUB",
+  "target": "XY",
+  "args": [
+    "X",
+    "Y"
+  ],
+  "guards": [
+    "gXY"
+  ]
+}

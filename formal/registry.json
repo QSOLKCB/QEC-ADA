@@ -1,0 +1,2753 @@
+{
+  "schema": "qec-ada.lean-registry.v1",
+  "source_commit": "778501890cd10d768f021b47d0d9f9559d78c3df",
+  "inventory_method": "Named theorem/lemma declarations at line starts including modifiers; namespace and line anchors. Static inventory, not Lean elaboration or axiom audit.",
+  "modules": [
+    {
+      "module": "Boost",
+      "path": "formal/QSFormal/Boost.lean",
+      "source_blob": "8931cde61939b835cd7906713cc918fd5e77e1b2",
+      "sha256": "71a0326328a5ea5057e9c8b19b4f26bb57e13d26ee4e245c227e7bc588f12782",
+      "size": 4520,
+      "allocation": "PARTIAL",
+      "scope": "Lorentz constraint, nonzero denominators; special frame existence not proved.",
+      "imports": [
+        "import QSFormal.StateDisk"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Boost.sRe_boost",
+          "line": 36,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.sIm_boost",
+          "line": 41,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.bloch_boost",
+          "line": 47,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.dot_rot",
+          "line": 57,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.s_rot",
+          "line": 61,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.parallel_frame",
+          "line": 71,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.tanh_two_mul'",
+          "line": 80,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Boost.visibility",
+          "line": 89,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "ClockBound",
+      "path": "formal/QSFormal/ClockBound.lean",
+      "source_blob": "07b884560a3eccbe98b8804a21d93228561e7fa2",
+      "sha256": "a95098e984d9f617837a66037835897cd557fbbbcdf182bd7cdcfa7f8520739f",
+      "size": 4687,
+      "allocation": "PARTIAL",
+      "scope": "Real formulas under D1–D5, positivity and nonzero denominators.",
+      "imports": [
+        "import QSFormal.StateDisk"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.ClockBound.N_eq",
+          "line": 51,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.balance",
+          "line": 57,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.SM_eq",
+          "line": 62,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.ST_eq",
+          "line": 67,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.ΔM_eq",
+          "line": 73,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.ΔT_eq",
+          "line": 81,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.consistency_iff",
+          "line": 89,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.hopf",
+          "line": 103,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.consistency_fixed_N_iff",
+          "line": 112,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.quadratic_p",
+          "line": 125,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.ClockBound.pMinus_hopf",
+          "line": 133,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Dixon",
+      "path": "formal/QSFormal/Dixon.lean",
+      "source_blob": "442ae6005f4a3de53f1c35483398f92d8e4b00ac",
+      "sha256": "823d3f29e78bccd2f1c9ebf8dbfcb090847f7ed68743851ee31910af16a96889",
+      "size": 18800,
+      "allocation": "DISCRETE",
+      "scope": "Integer quaternion/octonion convention; masks; no full Dixon multiplication proof assumed.",
+      "imports": [],
+      "theorems": [
+        {
+          "name": "QSFormal.Dixon.conj_mul",
+          "line": 65,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.conj_not_hom",
+          "line": 72,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.t_cyc",
+          "line": 76,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.t_conjSwap",
+          "line": 83,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.so3_length",
+          "line": 124,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.a4_length",
+          "line": 125,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.inv_invOnBasis",
+          "line": 127,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.outside_fails",
+          "line": 133,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.not_inv_outside",
+          "line": 136,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.a4_eq",
+          "line": 142,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.inv_a4",
+          "line": 148,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.inv_iff",
+          "line": 163,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.channels_length",
+          "line": 178,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.channels_eq_range",
+          "line": 179,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.tripleMask_popcount",
+          "line": 189,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.colourMask_popcount",
+          "line": 190,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.colour_sub_triple",
+          "line": 191,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.tripleMask_lt",
+          "line": 192,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.conjC_support",
+          "line": 210,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.conjC_invol",
+          "line": 213,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.rotC_sq",
+          "line": 217,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.jB_eq_swap",
+          "line": 228,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.jB_invol",
+          "line": 236,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.maskJB_triple",
+          "line": 245,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.maskJB_disjoint",
+          "line": 246,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.maskJB_colour",
+          "line": 247,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.maskJB_popcount",
+          "line": 248,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.JB_eq",
+          "line": 274,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.nsq_T",
+          "line": 279,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.nsq_R",
+          "line": 282,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.nsq_JB",
+          "line": 285,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.tC_T",
+          "line": 289,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.tC_R",
+          "line": 297,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.tC_JB",
+          "line": 305,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.tC_JB_abs",
+          "line": 308,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.Q_eq",
+          "line": 324,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.H_eq",
+          "line": 325,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.SQ_eq",
+          "line": 327,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.r26_linear_in_e2",
+          "line": 331,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.S_axis",
+          "line": 347,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.Q_axis",
+          "line": 348,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.r32_linear_in_e3",
+          "line": 353,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Dixon.minor_neg",
+          "line": 364,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Doublet",
+      "path": "formal/QSFormal/Doublet.lean",
+      "source_blob": "b63a65ea23b6375fe938ea5ff38fbadd7e34a6cf",
+      "sha256": "4bdc8531ea507f7f519651f3a388f6839f129da5fca854d51dc57462b8995698",
+      "size": 5694,
+      "allocation": "PARTIAL",
+      "scope": "Real matrices and trigonometry; physical interpretation not derived.",
+      "imports": [
+        "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "import Mathlib.LinearAlgebra.Matrix.Notation",
+        "import Mathlib.Tactic.FinCases",
+        "import Mathlib.Tactic.IntervalCases"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Doublet.C_eq",
+          "line": 42,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.A_eq",
+          "line": 45,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.σx_orth",
+          "line": 50,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.σz_orth",
+          "line": 53,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.det_σx",
+          "line": 56,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.det_σz",
+          "line": 58,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.R_orth",
+          "line": 60,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.det_R",
+          "line": 64,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.σx_R",
+          "line": 68,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.enigma",
+          "line": 72,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.C_symm",
+          "line": 77,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.A_symm",
+          "line": 80,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.C_idem",
+          "line": 83,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.A_idem",
+          "line": 86,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.C_add_A",
+          "line": 89,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.C_mul_A",
+          "line": 92,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.C_R_C",
+          "line": 98,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.stages",
+          "line": 102,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.C_u",
+          "line": 111,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.energy_C",
+          "line": 115,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.energy_A",
+          "line": 120,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.cos_sq_pi_div_six",
+          "line": 126,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.stage_energy_pi_div_six",
+          "line": 130,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Doublet.first_stage_twenty",
+          "line": 135,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Entropy",
+      "path": "formal/QSFormal/Entropy.lean",
+      "source_blob": "7f297ddfeae3f24e540ce3e88ad266416a8e6227",
+      "sha256": "cc39fa54b2c57244d9af02dfa31ebfe2563ba8b9202fb279cb2c69dd5511b41e",
+      "size": 5528,
+      "allocation": "LEAN_ONLY",
+      "scope": "Real entropy and calculus; limiting values not formalized.",
+      "imports": [
+        "import QSFormal.StateDisk",
+        "import Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+        "import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+        "import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+        "import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Entropy.pMinus_zero",
+          "line": 34,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.pMinus_mem",
+          "line": 36,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.pMinus_strictMonoOn",
+          "line": 42,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.S_zero",
+          "line": 53,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.S_strictMonoOn",
+          "line": 56,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.S_lt_one",
+          "line": 64,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.photon_one_bit",
+          "line": 71,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.hasDerivAt_r",
+          "line": 79,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.bures_radial",
+          "line": 88,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.hasDerivAt_dist",
+          "line": 103,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.integral_sech",
+          "line": 114,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Entropy.dist_lt",
+          "line": 123,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Frames",
+      "path": "formal/QSFormal/Frames.lean",
+      "source_blob": "b092e755457e03b87cc05c65d8a64216b87cbf08",
+      "sha256": "cd15e69e3c4824a6f2eb3828dd919ab6cd2b66780170ea89c9f4a77d7c1726d1",
+      "size": 7135,
+      "allocation": "PARTIAL",
+      "scope": "Frame conventions and real/complex analytical identities.",
+      "imports": [
+        "import QSFormal.StateDisk",
+        "import QSFormal.ClockBound",
+        "import QSFormal.Entropy",
+        "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Frames.pPlus_inv",
+          "line": 34,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.pMinus_inv",
+          "line": 37,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.γ_inv",
+          "line": 40,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.symmetric_frame_free",
+          "line": 46,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.ratio",
+          "line": 51,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_fixes_C",
+          "line": 58,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_fixes_A",
+          "line": 61,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.T_swaps_ports",
+          "line": 64,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.ρ_eq",
+          "line": 67,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.port_C",
+          "line": 71,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.port_A",
+          "line": 74,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_ρ",
+          "line": 78,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.T_ρ",
+          "line": 83,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_port",
+          "line": 88,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.T_port",
+          "line": 93,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_channels",
+          "line": 97,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.spectrum_fixed",
+          "line": 101,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_swaps_iff",
+          "line": 113,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.J_B_fixes_iff",
+          "line": 123,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.C_axis",
+          "line": 133,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.A_R_A",
+          "line": 137,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.C_conj",
+          "line": 144,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.tanh_add_pi_div_two_I",
+          "line": 148,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Frames.reference_frame",
+          "line": 156,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Ladungen",
+      "path": "formal/QSFormal/Ladungen.lean",
+      "source_blob": "139d9b014160e32f22c45b0c50b3b54edbf40210",
+      "sha256": "6610924329373dd20b45fc9d4d4e35145e9fbbcd39b51b7d6ea2a58655c08317",
+      "size": 11787,
+      "allocation": "DISCRETE",
+      "scope": "Signed permutations; sector data and physical interpretations conditional.",
+      "imports": [
+        "import QSFormal.Dixon"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Ladungen.sigma_respects",
+          "line": 55,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.sigma_order3",
+          "line": 57,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.sigma_fixes_e7",
+          "line": 59,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.unique_extension",
+          "line": 77,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.conj_left_right_basis",
+          "line": 82,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.conj_left_right",
+          "line": 86,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.q6_values",
+          "line": 104,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.colour_dims",
+          "line": 109,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.q6_frameT",
+          "line": 114,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.trY_affine",
+          "line": 145,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.trY_zero_iff",
+          "line": 151,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.anomalies_left",
+          "line": 157,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.anomalies_right",
+          "line": 163,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.frameT_swaps_left",
+          "line": 168,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.generation_content",
+          "line": 180,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.charges",
+          "line": 187,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.weights_values",
+          "line": 194,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.weights_antisym",
+          "line": 198,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.mask_norms",
+          "line": 207,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.pow_two_mod_three",
+          "line": 212,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Ladungen.masks_div_three",
+          "line": 220,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Lesarten",
+      "path": "formal/QSFormal/Lesarten.lean",
+      "source_blob": "81e1be0fe6115780828a2415dafe7157e9523c1c",
+      "sha256": "14102dc37519ecd1886b79ddf641df19b1f8300d4d9393e0281a2b4ed505d7c8",
+      "size": 11362,
+      "allocation": "DISCRETE",
+      "scope": "Integer complex transforms; readout interpretations separate.",
+      "imports": [
+        "import QSFormal.Dixon"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Lesarten.jB_eq",
+          "line": 48,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.rot_sq",
+          "line": 51,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.jB_invol",
+          "line": 54,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.jB_clock",
+          "line": 58,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.conj_jB_anti",
+          "line": 63,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.conj_jB_ne",
+          "line": 66,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.conj_jB_quad",
+          "line": 72,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.d4_length",
+          "line": 95,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.d4_axial",
+          "line": 96,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.ops_in_d4",
+          "line": 98,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.clock_mixes",
+          "line": 102,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.LR_comm",
+          "line": 107,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.conj_cyc",
+          "line": 114,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.conj_i",
+          "line": 118,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.conj_generators_in_a4",
+          "line": 122,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.left_leaves_im",
+          "line": 125,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.left_moves_norms",
+          "line": 128,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.gram_left",
+          "line": 131,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.scalar_mul",
+          "line": 145,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.gram_left_comp",
+          "line": 149,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.gram_right",
+          "line": 160,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.right_cyc",
+          "line": 166,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.gram_pure",
+          "line": 172,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Lesarten.lagrange8",
+          "line": 178,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Models",
+      "path": "formal/QSFormal/Models.lean",
+      "source_blob": "8a21c86df342317948c5c100741cea061f032124",
+      "sha256": "def0b45b03e68378c2b0c44b888bf331e8725314826064fd7688d48da092d142",
+      "size": 2390,
+      "allocation": "DISCRETE",
+      "scope": "Total and empty models satisfy abstract premises; not physical selection.",
+      "imports": [
+        "import QSFormal.QAM"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.QAM.total_admissible",
+          "line": 37,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.total_closureCompatible_iff",
+          "line": 42,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.empty_chain",
+          "line": 48,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.empty_closureCompatible_iff",
+          "line": 55,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "QAM",
+      "path": "formal/QSFormal/QAM.lean",
+      "source_blob": "cc8edd1e50b2828956e9844191c984a1c8588514",
+      "sha256": "e5877c247ffefd467cc9d2dd46852f3655c0abd72f627c990b659e57fa7cbf1a",
+      "size": 6580,
+      "allocation": "DISCRETE",
+      "scope": "Parametric model; equivalence and admissibility-preserves-closure premises.",
+      "imports": [],
+      "theorems": [
+        {
+          "name": "QSFormal.QAM.qState_iff_tag",
+          "line": 56,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.not_state_and_op",
+          "line": 61,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.tag_lt_eight",
+          "line": 65,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.back_shift",
+          "line": 79,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.shift_back",
+          "line": 82,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.back_toShifted",
+          "line": 93,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.toShifted_back",
+          "line": 96,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.first_transport_principle",
+          "line": 123,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.first_op_transport",
+          "line": 131,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.chain_clEq",
+          "line": 156,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.QAM.chain_readout",
+          "line": 162,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Route",
+      "path": "formal/QSFormal/Route.lean",
+      "source_blob": "b4197f0244c0c9e16cdc986d0fe23b298c323a9f",
+      "sha256": "0eebd8545305ef098ea206295513246ee5d5fbf26ba554c5bb243123cf379128",
+      "size": 2495,
+      "allocation": "DISCRETE",
+      "scope": "Route composition is an explicit assumption.",
+      "imports": [
+        "import QSFormal.QAM"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Route.path_admissible",
+          "line": 40,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Route.path_clEq",
+          "line": 48,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Route.loop_clEq",
+          "line": 56,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Sektoren",
+      "path": "formal/QSFormal/Sektoren.lean",
+      "source_blob": "fe8052915105fa74120ff7202e44514aa413afd2",
+      "sha256": "7a3c9af3522209b8b3bffe71b92c12f324715a0d5faf1455fb87b218f89126c9",
+      "size": 12237,
+      "allocation": "DISCRETE",
+      "scope": "Scaled projectors; rank equals trace not independently formalized there.",
+      "imports": [
+        "import QSFormal.Ladungen"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Sektoren.iL_sq",
+          "line": 69,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.iR_sq",
+          "line": 73,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.iL_iR_comm",
+          "line": 77,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.P4_eigen",
+          "line": 83,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.P4_idem",
+          "line": 91,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.P4_orth",
+          "line": 98,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.P4_sum",
+          "line": 108,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.traces",
+          "line": 122,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.colourDim_from_trace",
+          "line": 127,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.Q6_on_sector",
+          "line": 131,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.Delta_on_sector",
+          "line": 139,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.T_iL",
+          "line": 152,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.T_iR",
+          "line": 156,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.T_P4",
+          "line": 161,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.sigma_comm_basis",
+          "line": 173,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.b_minus_l",
+          "line": 185,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.qem_not_sector_function",
+          "line": 192,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.R_iL",
+          "line": 198,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.R_iR",
+          "line": 202,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Sektoren.R_P4",
+          "line": 206,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "StateDisk",
+      "path": "formal/QSFormal/StateDisk.lean",
+      "source_blob": "6e970f711c1d2a799f514734cf80ffce141d37bc",
+      "sha256": "69053a205f65f7846d18784412013af81d0db37ad34c279db241caa665e78ac4",
+      "size": 7862,
+      "allocation": "PARTIAL",
+      "scope": "Real Gram geometry and trigonometric dependencies; omitted claims open.",
+      "imports": [
+        "import QSFormal.Doublet",
+        "import Mathlib.LinearAlgebra.CrossProduct",
+        "import Mathlib.LinearAlgebra.Matrix.Trace",
+        "import Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.StateDisk.G_decomp",
+          "line": 50,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.det_G",
+          "line": 55,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.trace_G",
+          "line": 58,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.u_sq_sub_det",
+          "line": 61,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.s_sq_le",
+          "line": 66,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.s_sq_eq_iff",
+          "line": 74,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.trace_ρ",
+          "line": 86,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.det_ρ",
+          "line": 89,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.eigenvalues",
+          "line": 93,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.G_rotate",
+          "line": 103,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.rotate_bloch",
+          "line": 107,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.J_B_bloch",
+          "line": 119,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.T_bloch",
+          "line": 123,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.port_energy",
+          "line": 128,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.p_plus",
+          "line": 134,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.p_minus",
+          "line": 143,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.cosh_two_mul_tanh",
+          "line": 152,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.hopf",
+          "line": 162,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.StateDisk.p_plus_tan",
+          "line": 168,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Store",
+      "path": "formal/QSFormal/Store.lean",
+      "source_blob": "8da5013f627670213440de21b0adc943b0f7743e",
+      "sha256": "b676bcff0fee7382b6b393dae5ff027befa1e8664a2f06ff80b5754a78fb77b0",
+      "size": 5964,
+      "allocation": "DISCRETE",
+      "scope": "Natural addresses, abstract lists; no CLONE/MERGE_CAND; not durable security ledger.",
+      "imports": [
+        "import QSFormal.QAM"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Store.admissible_ledger",
+          "line": 80,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_cont_admissible",
+          "line": 84,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_preserves",
+          "line": 94,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_logs",
+          "line": 104,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.run_preserves",
+          "line": 118,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.rollback_restores",
+          "line": 125,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.CertificateFinal.promote",
+          "line": 145,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.no_false_certificate",
+          "line": 152,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "StoreProgress",
+      "path": "formal/QSFormal/StoreProgress.lean",
+      "source_blob": "da2cbf484ec269b5bd83cc6d344866b55f5c554d",
+      "sha256": "301a243b40d85e65ee434da6138524f73177880d5a021f05099b7cb9f7471af4",
+      "size": 4510,
+      "allocation": "DISCRETE",
+      "scope": "Abstract atomicity and lineage; not crash durability.",
+      "imports": [
+        "import QSFormal.Store"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Store.raw_ledger",
+          "line": 21,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_ne_halt",
+          "line": 39,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_cont_iff",
+          "line": 48,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_reject_iff",
+          "line": 58,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_atomic",
+          "line": 68,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.snapshot_progress",
+          "line": 79,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.scrub_progress",
+          "line": 84,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.export_progress",
+          "line": 89,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.exec_ledger_length",
+          "line": 95,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Store.run_ledger_length",
+          "line": 106,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    },
+    {
+      "module": "Zaehlung",
+      "path": "formal/QSFormal/Zaehlung.lean",
+      "source_blob": "e3667f33ca2b4026402ff29d943e71378220ae55",
+      "sha256": "ca043d93c20c06b30fa538c9b53e3a53cb24fad0285f707b58ebdea545e24177",
+      "size": 3785,
+      "allocation": "PARTIAL",
+      "scope": "Real inequalities with spin bounds and boost hypotheses.",
+      "imports": [
+        "import Mathlib"
+      ],
+      "theorems": [
+        {
+          "name": "QSFormal.Zaehlung.perp_sub_abs",
+          "line": 29,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.robertson",
+          "line": 37,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.robertson_eq_iff",
+          "line": 45,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.saturating_iff",
+          "line": 59,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.spin_half_sd",
+          "line": 62,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.spin_one_zero_not_saturating",
+          "line": 65,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.floor_invariant",
+          "line": 72,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.floor_speed",
+          "line": 77,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        },
+        {
+          "name": "QSFormal.Zaehlung.floor_energy_neg",
+          "line": 88,
+          "disposition": "OPEN",
+          "lean": "NOT_RUN",
+          "spark": "NOT_RUN",
+          "refinement": "NOT_ESTABLISHED",
+          "conformance": "NOT_RUN",
+          "assumptions": "See pinned statement at line; detailed premise audit pending."
+        }
+      ]
+    }
+  ]
+}

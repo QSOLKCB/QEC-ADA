@@ -1,0 +1,226 @@
+{
+  "schema": "qec-ada.qada200.sources.v1",
+  "registry_sha256": "c010eca93b23aa27fb3820daeed0a7c43dfd95c4f78632736cac135bb9bf184f",
+  "sources": [
+    {
+      "repo": "Moriarty1982/QuantumSphere-Unfold",
+      "commit": "778501890cd10d768f021b47d0d9f9559d78c3df",
+      "tree": "65b61dec290862736be90ecfc32b82e4af9499d1",
+      "license_status": "Citation metadata CC BY 4.0; software reuse not agreed",
+      "attribution": "Marc Brendecke; ORCID 0009-0009-4034-598X; concept DOI 10.5281/zenodo.19210728",
+      "execution": "NOT_RUN",
+      "admission": "READ_ONLY_REFERENCE",
+      "files": [
+        {
+          "path": "CITATION.cff",
+          "git_blob_sha1": "cd5c0c09eda627a70f85f3f372339ed03fd14b21",
+          "sha256": "831a8e7fc6ac94c5a30eb56974985abb1b14c0511e8b6fe0c053338e94ecc6b2",
+          "size": 1257
+        },
+        {
+          "path": "formal/QSFormal.lean",
+          "git_blob_sha1": "7e7be843a45874e01b95f4d999863f7346a4cb60",
+          "sha256": "fa64e6838c0501abb024ffcabfed4f415992ea2dc9c36d803944eb87d41e1daf",
+          "size": 385
+        },
+        {
+          "path": "formal/QSFormal/Boost.lean",
+          "git_blob_sha1": "8931cde61939b835cd7906713cc918fd5e77e1b2",
+          "sha256": "71a0326328a5ea5057e9c8b19b4f26bb57e13d26ee4e245c227e7bc588f12782",
+          "size": 4520
+        },
+        {
+          "path": "formal/QSFormal/ClockBound.lean",
+          "git_blob_sha1": "07b884560a3eccbe98b8804a21d93228561e7fa2",
+          "sha256": "a95098e984d9f617837a66037835897cd557fbbbcdf182bd7cdcfa7f8520739f",
+          "size": 4687
+        },
+        {
+          "path": "formal/QSFormal/Dixon.lean",
+          "git_blob_sha1": "442ae6005f4a3de53f1c35483398f92d8e4b00ac",
+          "sha256": "823d3f29e78bccd2f1c9ebf8dbfcb090847f7ed68743851ee31910af16a96889",
+          "size": 18800
+        },
+        {
+          "path": "formal/QSFormal/Doublet.lean",
+          "git_blob_sha1": "b63a65ea23b6375fe938ea5ff38fbadd7e34a6cf",
+          "sha256": "4bdc8531ea507f7f519651f3a388f6839f129da5fca854d51dc57462b8995698",
+          "size": 5694
+        },
+        {
+          "path": "formal/QSFormal/Entropy.lean",
+          "git_blob_sha1": "7f297ddfeae3f24e540ce3e88ad266416a8e6227",
+          "sha256": "cc39fa54b2c57244d9af02dfa31ebfe2563ba8b9202fb279cb2c69dd5511b41e",
+          "size": 5528
+        },
+        {
+          "path": "formal/QSFormal/Frames.lean",
+          "git_blob_sha1": "b092e755457e03b87cc05c65d8a64216b87cbf08",
+          "sha256": "cd15e69e3c4824a6f2eb3828dd919ab6cd2b66780170ea89c9f4a77d7c1726d1",
+          "size": 7135
+        },
+        {
+          "path": "formal/QSFormal/Ladungen.lean",
+          "git_blob_sha1": "139d9b014160e32f22c45b0c50b3b54edbf40210",
+          "sha256": "6610924329373dd20b45fc9d4d4e35145e9fbbcd39b51b7d6ea2a58655c08317",
+          "size": 11787
+        },
+        {
+          "path": "formal/QSFormal/Lesarten.lean",
+          "git_blob_sha1": "81e1be0fe6115780828a2415dafe7157e9523c1c",
+          "sha256": "14102dc37519ecd1886b79ddf641df19b1f8300d4d9393e0281a2b4ed505d7c8",
+          "size": 11362
+        },
+        {
+          "path": "formal/QSFormal/Models.lean",
+          "git_blob_sha1": "8a21c86df342317948c5c100741cea061f032124",
+          "sha256": "def0b45b03e68378c2b0c44b888bf331e8725314826064fd7688d48da092d142",
+          "size": 2390
+        },
+        {
+          "path": "formal/QSFormal/QAM.lean",
+          "git_blob_sha1": "cc8edd1e50b2828956e9844191c984a1c8588514",
+          "sha256": "e5877c247ffefd467cc9d2dd46852f3655c0abd72f627c990b659e57fa7cbf1a",
+          "size": 6580
+        },
+        {
+          "path": "formal/QSFormal/Route.lean",
+          "git_blob_sha1": "b4197f0244c0c9e16cdc986d0fe23b298c323a9f",
+          "sha256": "0eebd8545305ef098ea206295513246ee5d5fbf26ba554c5bb243123cf379128",
+          "size": 2495
+        },
+        {
+          "path": "formal/QSFormal/Sektoren.lean",
+          "git_blob_sha1": "fe8052915105fa74120ff7202e44514aa413afd2",
+          "sha256": "7a3c9af3522209b8b3bffe71b92c12f324715a0d5faf1455fb87b218f89126c9",
+          "size": 12237
+        },
+        {
+          "path": "formal/QSFormal/StateDisk.lean",
+          "git_blob_sha1": "6e970f711c1d2a799f514734cf80ffce141d37bc",
+          "sha256": "69053a205f65f7846d18784412013af81d0db37ad34c279db241caa665e78ac4",
+          "size": 7862
+        },
+        {
+          "path": "formal/QSFormal/Store.lean",
+          "git_blob_sha1": "8da5013f627670213440de21b0adc943b0f7743e",
+          "sha256": "b676bcff0fee7382b6b393dae5ff027befa1e8664a2f06ff80b5754a78fb77b0",
+          "size": 5964
+        },
+        {
+          "path": "formal/QSFormal/StoreProgress.lean",
+          "git_blob_sha1": "da2cbf484ec269b5bd83cc6d344866b55f5c554d",
+          "sha256": "301a243b40d85e65ee434da6138524f73177880d5a021f05099b7cb9f7471af4",
+          "size": 4510
+        },
+        {
+          "path": "formal/QSFormal/Zaehlung.lean",
+          "git_blob_sha1": "e3667f33ca2b4026402ff29d943e71378220ae55",
+          "sha256": "ca043d93c20c06b30fa538c9b53e3a53cb24fad0285f707b58ebdea545e24177",
+          "size": 3785
+        },
+        {
+          "path": "formal/lake-manifest.json",
+          "git_blob_sha1": "b4b80a4236f2accecc73e63adc72d41133f96dc7",
+          "sha256": "e9d0c58f2455163e7aecd6a2be48a454cfa902345d3971e41665b8e524646829",
+          "size": 3142
+        },
+        {
+          "path": "formal/lakefile.toml",
+          "git_blob_sha1": "687c19d2b523c4c0f7eaafb6e4eb4c2211b38632",
+          "sha256": "ec4bc4c27ddbf1a2caf2516e075fafd050a953e95b6c6e0cb14a51a83a79bf85",
+          "size": 157
+        },
+        {
+          "path": "formal/lean-toolchain",
+          "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "size": 25
+        },
+        {
+          "path": "notes/research/hilbert_shift_felder_2026_11_24/README.md",
+          "git_blob_sha1": "11a97894a9c3bcb59ad517b1493101887b856ad9",
+          "sha256": "642123d51ff7a09882e3df29970383d8a540f8f5c17fcc7de0edc9963589bc5a",
+          "size": 9142
+        },
+        {
+          "path": "notes/research/v4_10_0_r32_r33/llm/Pruefung_Dixon_Ablage.md",
+          "git_blob_sha1": "cf0c7e263bb7ba1f2973c2ffcf5ff09b472acb37",
+          "sha256": "69d11442a8eee8624267266b367adb341c40f8fb95ed72d23274c07305498fb5",
+          "size": 13434
+        },
+        {
+          "path": "scripts/qsc_audit/QEC_HANDOFF.md",
+          "git_blob_sha1": "c268340c0a253942a58daad3123b47a6c459396f",
+          "sha256": "db6a816cef467636fec5e8863e896c3da64b5db581c4d05d287237153b45005e",
+          "size": 4532
+        },
+        {
+          "path": "tools/krypto/METHODEN.md",
+          "git_blob_sha1": "04712e0aacd2bde840313076449a3a785e822b93",
+          "sha256": "cb579fd5d6bb8852c27056c28c13dcda276d698ce216626a195273819c7a1801",
+          "size": 10559
+        },
+        {
+          "path": "tools/krypto/README.md",
+          "git_blob_sha1": "419d25e5d7e2a4b04564c7602ef21a5efee1e24b",
+          "sha256": "0e49a2ff77da47a445ff78d65e1473bd838edf469c103354900b20de41c295a9",
+          "size": 3876
+        },
+        {
+          "path": "tools/krypto/krypto_scan.py",
+          "git_blob_sha1": "e646e2e551902ba7a849566ea2ddd14f341e165a",
+          "sha256": "118ccbac87ea6a32e6f908cdc1df72b0e4104acd212b9facdfb6fc37a81f8fd9",
+          "size": 32562
+        },
+        {
+          "path": "tools/krypto/persistenz.py",
+          "git_blob_sha1": "a4dc22501d3f19dcfb69352afb4f7e6ddea6118e",
+          "sha256": "79192ea3c613b4f47d342a6c34b24902fc175e5f90231cc5ca0f148d01231aa0",
+          "size": 29306
+        }
+      ]
+    },
+    {
+      "repo": "Moriarty1982/qam-framework-interface",
+      "commit": "78e00951c66364e58481fa51c5721f48a1e2fbd9",
+      "tree": "ab12bd9c6cac89bf502691167a4c2d3a18bc4566",
+      "license_status": "Software reuse not agreed; explicit coordination requested",
+      "attribution": "Marc Brendecke; ORCID 0009-0009-4034-598X; concept DOI 10.5281/zenodo.19210728",
+      "execution": "NOT_RUN",
+      "admission": "READ_ONLY_REFERENCE",
+      "files": [
+        {
+          "path": "README.md",
+          "git_blob_sha1": "363c11dc1fd93d39b9e4a0a6db2a98a48f1cb5b3",
+          "sha256": "988a12f8cf349c646be46cd1a86ee569058010dd6b0e61895cf63a4d7eb8175f",
+          "size": 3508
+        },
+        {
+          "path": "scripts/qsc_audit/QEC_HANDOFF.md",
+          "git_blob_sha1": "c268340c0a253942a58daad3123b47a6c459396f",
+          "sha256": "db6a816cef467636fec5e8863e896c3da64b5db581c4d05d287237153b45005e",
+          "size": 4532
+        },
+        {
+          "path": "scripts/qsc_audit/framework_interface.py",
+          "git_blob_sha1": "d65f58f14fa934b01e15c84c5398cb69a2fffb51",
+          "sha256": "12aee4d872223adb03cbb4cb2ed4672f800a83c1ca59097626da663a3cd8546e",
+          "size": 14626
+        },
+        {
+          "path": "scripts/qsc_audit/rule_catalog.json",
+          "git_blob_sha1": "b2eb465e2ac4e6ad947761a08214045f85321cb9",
+          "sha256": "abe681dfed0238ae61e06075ec70ab99cb7908aa6df99e5b38489342dcc8549c",
+          "size": 2732
+        },
+        {
+          "path": "scripts/qsc_audit/tensor_grammar_check.py",
+          "git_blob_sha1": "089f36ca23ac180ff434c95a806cfb9a5da43c05",
+          "sha256": "604f5e6549e682a216ffb9cd53b7b4441ba82098530f2f28918408cc73c1bb10",
+          "size": 17536
+        }
+      ]
+    }
+  ]
+}

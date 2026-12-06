@@ -104,3 +104,12 @@
 
 # Companion theorem registry and refinement proof sources (planned).
 /formal/ @EmergentMonk
+
+# QADA-200 external source identities, adapter and independent controls.
+/fixtures/qada200_sources.json @EmergentMonk
+/fixtures/qada200/ @EmergentMonk
+/scripts/verify_qada200_sources.py @EmergentMonk
+/scripts/qada200_bridge.py @EmergentMonk
+/tests/test_qada200.py @EmergentMonk
+/docs/QADA200_BRIDGE.md @EmergentMonk
+/research/QADA200_SOURCE_QUALIFICATION.md @EmergentMonk

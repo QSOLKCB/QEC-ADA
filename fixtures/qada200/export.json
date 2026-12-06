@@ -1,0 +1,7 @@
+{
+  "schema": "qec-ada.qada200.request.v1",
+  "instruction": "EXPORT",
+  "target": null,
+  "args": [],
+  "guards": []
+}

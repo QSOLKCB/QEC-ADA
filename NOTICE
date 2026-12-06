@@ -131,3 +131,8 @@ QADA-101 fixture: QSOLKCB/QEC v177.2, MPL-2.0, exact commit 27bbc798c4e38138ca5b
 Derived from He et al., Toric codes all the way down, css-decoupling
 (a48048c1097f4d1b37a55eca9a1796a823f0c124), MIT, copyright 2026 Mingxin He.
 See THIRD_PARTY_LICENSES/css-decoupling-MIT.txt. No donor code vendored.
+
+QADA-200: independently authored MPL-2.0 structural adapter inspired by Marc
+Brendecke, Quantum Sphaera Companion (ORCID 0009-0009-4034-598X, concept DOI
+10.5281/zenodo.19210728). Exact external source pins and software reuse
+boundary: fixtures/qada200_sources.json. No donor code vendored or executed.

@@ -111,7 +111,9 @@ bounded local environment, without credentials or network access.
 
 One scoped implementation PR per milestone, sequential integration after
 owner review. Split a milestone only by explicit owner decision; no automatic
-release or promotion. All milestones initially PLANNED.
+release or promotion. QADA-200 is an implementation candidate ([bridge](docs/QADA200_BRIDGE.md));
+QADA-201–206 remain PLANNED. Donor execution, software reuse and theorem
+refinement remain separately gated.
 
 ## 5. QADA-200 — THE BRIDGE
 
