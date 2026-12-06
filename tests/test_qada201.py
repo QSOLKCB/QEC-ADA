@@ -4,6 +4,7 @@ import copy
 import hashlib
 import itertools
 import math
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -37,17 +38,55 @@ class FaultLabTests(unittest.TestCase):
         self.assertEqual("1111", row[18:])
 
     def test_all_exhaustive_positions_detected(self):
-        n = 0
+        seen = set()
         for trial in lab.inputs():
             if trial[1] != "exhaustive":
                 continue
-            expected = tuple(map(lab.oracle, trial[2]))
+            ident, _, rows, (position, delta) = trial
+            self.assertEqual(1, len(rows))
+            case = (rows[0], position, delta)
+            self.assertNotIn(case, seen)
+            seen.add(case)
+            expected = tuple(map(lab.oracle, rows))
             observed = lab.inject(trial, expected)
-            differences = sum(a != b for a,b in zip(expected[0], observed[0]))
-            self.assertEqual(1, differences)
-            self.assertTrue(lab.exact_scan(expected,observed,list(range(5)))["bad_lanes"])
-            n += 1
-        self.assertEqual(396,n)
+            self.assertEqual(1, len(observed))
+            self.assertEqual(22, len(observed[0]))
+            self.assertLessEqual(set(observed[0]), set("012"))
+            differences = [i for i, (a, b) in enumerate(zip(expected[0], observed[0]))
+                           if a != b]
+            self.assertEqual([position], differences, ident)
+            self.assertEqual(delta, (int(observed[0][position])
+                                     - int(expected[0][position])) % 3, ident)
+            lane = next(i for i, (lo, hi) in enumerate(lab.BOUNDS)
+                        if lo <= position < hi)
+            self.assertEqual([lane], lab.exact_scan(
+                expected, observed, list(range(5)))["bad_lanes"], ident)
+        self.assertEqual({(str(a)+str(b)+"0"*14, position, delta)
+                          for a, b, position, delta in
+                          itertools.product(range(3), range(3), range(22), (1, 2))},
+                         seen)
+
+    def test_exhaustive_assertions_kill_mutants(self):
+        original = lab.inject
+
+        def wrong_position(trial, expected):
+            ident, cls, rows, (_, delta) = trial
+            return original((ident, cls, rows, (0, delta)), expected)
+
+        def wrong_delta(trial, expected):
+            ident, cls, rows, (position, delta) = trial
+            return original((ident, cls, rows, (position, 3-delta)), expected)
+
+        for mutant in (wrong_position, wrong_delta):
+            with self.subTest(mutant=mutant.__name__), patch.object(lab, "inject", mutant):
+                with self.assertRaises(AssertionError):
+                    self.test_all_exhaustive_positions_detected()
+
+        trials = lab.inputs()
+        for mutant in (trials[:-1], trials[:-1]+[trials[-2]]):
+            with patch.object(lab, "inputs", return_value=mutant):
+                with self.assertRaises(AssertionError):
+                    self.test_all_exhaustive_positions_detected()
 
     def test_cancellation_escapes_weak_not_exact(self):
         for trial in lab.inputs():
@@ -115,6 +154,70 @@ class FaultLabTests(unittest.TestCase):
                          lab.gate_oracle(False,True,False))
         self.assertEqual("SUSPECT RECOVERING VERIFIED 1 TRUE",
                          lab.gate_oracle(False,True,True))
+
+    def test_evidence_preflight_preserves_existing_destinations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = root/"receipt.json"
+            observations = root/"observations.json"
+            observations.write_bytes(b"old")
+            with self.assertRaises(FileExistsError):
+                lab.publish_many([(observations, b"new"), (receipt, b"receipt")])
+            self.assertEqual(b"old", observations.read_bytes())
+            self.assertFalse(receipt.exists())
+            observations.unlink()
+            with self.assertRaises(ValueError):
+                lab.publish_many([(receipt, b"one"), (root/"."/"receipt.json", b"two")])
+            with self.assertRaises(FileNotFoundError):
+                lab.publish_many([(observations, b"new"),
+                                  (root/"missing"/"receipt.json", b"receipt")])
+            self.assertEqual([], list(root.iterdir()))
+
+    def test_evidence_link_failure_rolls_back_and_allows_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = root/"receipt.json"
+            observations = root/"observations.json"
+            outputs = [(observations, b"observations"), (receipt, b"receipt")]
+            link = os.link
+
+            def fail_receipt(source, destination):
+                if destination == receipt:
+                    raise OSError("injected publication failure")
+                link(source, destination)
+
+            with patch.object(lab.os, "link", side_effect=fail_receipt):
+                with self.assertRaisesRegex(OSError, "injected publication failure"):
+                    lab.publish_many(outputs)
+            self.assertEqual([], list(root.iterdir()))
+            lab.publish_many(outputs)
+            self.assertEqual(b"receipt", receipt.read_bytes())
+            self.assertEqual(b"observations", observations.read_bytes())
+
+    def test_evidence_staging_failure_publishes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outputs = [(root/"observations.json", b"observations"),
+                       (root/"receipt.json", b"receipt")]
+            with patch.object(lab.os, "fsync", side_effect=[None, OSError("fsync failed")]):
+                with self.assertRaisesRegex(OSError, "fsync failed"):
+                    lab.publish_many(outputs)
+            self.assertEqual([], list(root.iterdir()))
+
+    def test_create_refuses_existing_observations_without_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = root/"receipt.json"
+            observations = root/"observations.json"
+            observations.write_bytes(b"old")
+            argv = ["fault-lab", "create", str(receipt), "--observations", str(observations)]
+            with patch.object(sys, "argv", argv), \
+                    patch.object(lab, "receipt", return_value=({"receipt_sha256": "test"}, {})):
+                with self.assertRaises(SystemExit) as caught:
+                    lab.main()
+            self.assertEqual(1, caught.exception.code)
+            self.assertFalse(receipt.exists())
+            self.assertEqual(b"old", observations.read_bytes())
 
     def test_rehash_cannot_admit_changed_receipt(self):
         # Isolate the semantic equality check from expensive native reexecution.

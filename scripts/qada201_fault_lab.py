@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 import hashlib
 import itertools
 import json
@@ -390,18 +391,48 @@ def source_identity():
             "files":{p:sha((ROOT/p).read_bytes()) for p in SOURCE_PATHS}}
 
 
-def publish(path, raw):
-    demand(len(raw) <= MAX_RECEIPT, "receipt exceeds size bound")
-    path = Path(path)
-    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as stream:
-        name = Path(stream.name)
-        try:
+def publish_many(outputs):
+    """Stage all outputs, link without overwrite, roll back on link failure.
+
+    Destinations are caller-controlled directories. The receipt is linked last
+    when observations are requested. This is not a crash-atomic transaction
+    across arbitrary file paths.
+    """
+    prepared = []
+    seen = set()
+    for path, raw in outputs:
+        demand(len(raw) <= MAX_RECEIPT, "receipt exceeds size bound")
+        path = Path(path)
+        path = path.parent.resolve(strict=True) / path.name
+        demand(path not in seen, "duplicate evidence destination")
+        seen.add(path)
+        if os.path.lexists(path):
+            raise FileExistsError(str(path))
+        prepared.append((path, raw))
+
+    with ExitStack() as stack:
+        staged = []
+        for path, raw in prepared:
+            stream = stack.enter_context(tempfile.NamedTemporaryFile(dir=path.parent))
             stream.write(raw)
             stream.flush()
             os.fsync(stream.fileno())
-            os.link(name,path)
-        finally:
-            name.unlink()
+            staged.append((Path(stream.name), path))
+        linked = []
+        try:
+            for name, path in staged:
+                os.link(name, path)
+                linked.append((name, path))
+        except BaseException:
+            for name, path in reversed(linked):
+                # Do not remove a destination replaced by another writer.
+                if os.path.lexists(path) and os.path.samestat(name.stat(), path.lstat()):
+                    path.unlink()
+            raise
+
+
+def publish(path, raw):
+    publish_many([(path, raw)])
 
 
 def receipt():
@@ -435,12 +466,14 @@ def main():
     try:
         if a.action == "create":
             result,observations = receipt()
-            publish(a.path,canonical(result))
+            outputs = []
             if a.observations is not None:
-                publish(a.observations,canonical({
+                outputs.append((a.observations, canonical({
                     "schema":"qec-ada.qada201.observations.v1",
                     "receipt_sha256":result["receipt_sha256"],
-                    "observations":observations}))
+                    "observations":observations})))
+            outputs.append((a.path, canonical(result)))
+            publish_many(outputs)
         else:
             result = verify(a.path)
         print(json.dumps(result["deterministic"]["summary"],sort_keys=True))

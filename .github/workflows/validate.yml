@@ -509,11 +509,14 @@ jobs:
           mkdir -p evidence/qada201
           python3 scripts/qada201_fault_lab.py create evidence/qada201/receipt.json --observations evidence/qada201/observations.json
           python3 scripts/qada201_fault_lab.py verify evidence/qada201/receipt.json
+          test -s evidence/qada201/receipt.json
+          test -s evidence/qada201/observations.json
           sha256sum evidence/qada201/*.json
       - name: Retain fault experiment and observational timing
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qada201-fault-lab-${{ github.sha }}
+          name: qada201-fault-lab-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada201/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
