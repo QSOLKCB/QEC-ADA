@@ -11,6 +11,8 @@ on:
       - 'src/qec_trust_cli.adb'
       - 'codes/qec_dixon*'
       - 'codes/qec_tomo*'
+      - 'routing/qec_hilbert*'
+      - 'src/qec_hilbert_cli.adb'
       - 'src/qec_tomo_cli.adb'
       - 'src/qec_dixon_cli.adb'
       - 'codes/qec_gate_step.*'
@@ -173,5 +175,23 @@ jobs:
         with:
           name: inv-tomo002-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/inv-tomo002-proof/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing Hilbert addressing and capacity primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada203-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada203-proof/source.txt
+          sha256sum routing/qec_hilbert_primitives.ad[sb] spark/qec_hilbert.gpr >> evidence/qada203-proof/source.txt
+          gnatprove -P spark/qec_hilbert.gpr -u qec_hilbert_primitives.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f 2>&1 | tee evidence/qada203-proof/report.txt
+
+      - name: Retain Hilbert proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada203-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada203-proof/
           if-no-files-found: warn
           retention-days: 30

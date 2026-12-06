@@ -113,8 +113,8 @@ One scoped implementation PR per milestone, sequential integration after
 owner review. Split a milestone only by explicit owner decision; no automatic
 release or promotion. QADA-200 merged via PR #19 at `2db4e1fc894fd8410b7830288f1d0c3bd53cdb33` ([bridge](docs/QADA200_BRIDGE.md)).
 QADA-201 merged via PR #20 at `3293c264afb1903a5cc1c1f3d0aad7fd087f3339` ([fault laboratory](docs/QADA201_SELF_CORRECTING_KERNEL.md)).
-QADA-202 is an implementation candidate ([Dixon engine](docs/QADA202_DIXON_ENGINE.md));
-QADA-203–206 remain PLANNED. Donor execution, software reuse and theorem
+QADA-202 merged via PR #22 at `3e7ab9e5f4bfe5841b7fdb1e9d22d823f7302647` ([Dixon engine](docs/QADA202_DIXON_ENGINE.md)); INV-TOMO-002 merged via #23 at `2fac2fdc463a6f8295d6ab22dffc53edf1462f91`, with approved provenance correction #24 at `35ae5e12ef6c112035156040e9b7dde78442275e`.
+QADA-203 is an implementation candidate ([Hilbert network](docs/QADA203_HILBERT_NETWORK.md)); QADA-204–206 remain PLANNED. Donor execution, software reuse and theorem
 refinement remain separately gated.
 
 ## 5. QADA-200 — THE BRIDGE

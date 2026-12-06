@@ -343,3 +343,12 @@ Preserve QADA-202 original blobs and evidence. Distinguish detection,
 uniqueness within a declared fault catalog, higher-weight aliases and
 independent admission. No signature or lookup alone authorizes recovery.
 Report actual rank, collisions and measured equivalent-workload costs.
+
+## QADA-203 Hilbert network boundary
+
+Treat the binary cube as an independent QEC-ADA topology, not donor physics.
+Keep discovery, guard/capacity admission, exact payload release and
+observability separate. No mutable external effects or trust-ledger access.
+Require full path validation before allocation, per-edge ledger reconciliation,
+monotone session IDs and independent shortest-path/session replay. Preserve
+approved and historical INV-TOMO provenance. No signature authorizes repair.
