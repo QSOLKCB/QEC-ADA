@@ -1,8 +1,21 @@
 # INV-TOMO-002 — THE KERNEL INTERSECTION (candidate)
 
-Standalone research checkpoint before QADA-203. Original QADA-202
-protocol, oracle, engine, tests and experiment are pinned by ten Git
-blob identities; original receipts remain historical, never rewritten.
+Standalone research checkpoint before QADA-203. The ten original QADA-202
+blob identities remain recorded against the preregistered baseline commit
+`43b17da6ea202283d6b5d6ed69d7d31b0f29ca9a` and tree
+`598839a9b4b4b3a8b6097c5516941590f510e01f`. Original receipts remain
+historical, never rewritten.
+
+Integration correction: PR #22's approved evidence-hardening commit
+`ddd8decf1de181ad8e075fc921ed5cc26ffca9bd` (tree
+`c3cc8314143e1d81f7e975eb72ce3c2a89e2f013`) changed two of the ten
+pinned files before PR #23 merged. The active checkout now requires the
+exact corrected experiment and test blobs, plus the eight unchanged
+original blobs. Receipts record both the historical inventory and the
+active inventory, with the corrective commit/tree identity. Neither stale
+nor arbitrarily modified working-tree files pass the active check. The
+frozen protocol, original corpus, native math and proof targets are
+unchanged; this is a provenance reconciliation, not a new experiment.
 
 The 9-trit reduced stack contains positional rows and four of the five
 bucket rows. The last bucket is reconstructed from the shared sum.
