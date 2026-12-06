@@ -617,3 +617,34 @@ jobs:
           path: evidence/qada203/
           if-no-files-found: error
           retention-days: 30
+
+  qada204-zero-divisor-router:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Native zero-divisor graph, scheduling and temporal reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qec_ada.gpr qec_zero_router_cli.adb -cargs:Ada -O2
+          test -x build/bin/qec_zero_router_cli
+          python3 -m unittest discover -s tests -p test_qada204.py -v
+          mkdir -p evidence/qada204
+          python3 scripts/qada204_router.py create evidence/qada204/receipt.json --observations evidence/qada204/observations.json
+          python3 scripts/qada204_router.py verify evidence/qada204/receipt.json
+          sha256sum evidence/qada204/*.json
+      - name: Retain zero-divisor router evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada204-router-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada204/
+          if-no-files-found: error
+          retention-days: 30

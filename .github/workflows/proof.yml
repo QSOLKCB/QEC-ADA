@@ -12,6 +12,8 @@ on:
       - 'codes/qec_dixon*'
       - 'codes/qec_tomo*'
       - 'routing/qec_hilbert*'
+      - 'routing/qec_zero_router*'
+      - 'src/qec_zero_router_cli.adb'
       - 'src/qec_hilbert_cli.adb'
       - 'src/qec_tomo_cli.adb'
       - 'src/qec_dixon_cli.adb'
@@ -193,5 +195,24 @@ jobs:
         with:
           name: qada203-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada203-proof/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing zero-router eligibility gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada204-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada204-proof/source.txt
+          sha256sum routing/qec_zero_router_gate.ad[sb] spark/qec_zero_router.gpr >> evidence/qada204-proof/source.txt
+          gnatprove --version > evidence/qada204-proof/tool.txt
+          gnatprove -P spark/qec_zero_router.gpr -u qec_zero_router_gate.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f 2>&1 | tee evidence/qada204-proof/report.txt
+
+      - name: Retain zero-router proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada204-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada204-proof/
           if-no-files-found: warn
           retention-days: 30

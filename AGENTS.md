@@ -352,3 +352,13 @@ observability separate. No mutable external effects or trust-ledger access.
 Require full path validation before allocation, per-edge ledger reconciliation,
 monotone session IDs and independent shortest-path/session replay. Preserve
 approved and historical INV-TOMO provenance. No signature authorizes repair.
+
+## QADA-204 zero-divisor routing
+
+Separate exact directed products, mask occupancy and actual resource
+conflicts. Algebraic scores only rank feasible proposals. Retain the
+prespecified workload, independent session oracle and negative outcomes.
+No pairwise or parenthesization claim grants global route authority.
+Temporal reconstruction assumes the declared cyclic dynamics and checks
+all observations; it never authorizes correction. Keep prior receipts
+and provenance unchanged. Scoped scalar proofs are not full refinement.

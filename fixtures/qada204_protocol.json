@@ -1,0 +1,20 @@
+{
+  "schema": "qec-ada.qada204.protocol.v1",
+  "baseline": "922890b989aa893cfce9c85fef1aa6f853c1f59a",
+  "tree": "b752a82cc587abf223b213918ed11f33cca2a691",
+  "family": "64 elements: 62 signed binomials (1 +/- e_i), e_i^2=1, ascending i then +,-; plus e2-e11 and e4; all ordered products",
+  "policies": [
+    "first_free",
+    "shortest",
+    "load_balance",
+    "mask_only",
+    "annihilation"
+  ],
+  "workload": "128 batches of eight jobs, all arrive tick 0; four concurrent jobs; directed cube capacity 2; one exclusive resource (0..3) per job independent of algebra; duration 1..4 ticks; guards fixed per batch",
+  "seed": "qada204-holdout-v1",
+  "requests": 1024,
+  "primary": "annihilation policy strictly lower total completion latency than load_balance with all requests completed, zero invalid reservations, no worse max latency, and median matched process cost <=2 times load_balance; otherwise NEGATIVE",
+  "ties": "ascending input job index; scores only order feasible candidate proposals; route is Dijkstra except first_free uses Strowger with Dijkstra fallback; load score is current directed edge usage summed along path",
+  "timing": "five cyclic orders, identical tapes, native batch process cost includes setup and I/O",
+  "observability": "exact GF3 ranks at every horizon 1..64, first full rank; independent elimination reconstructs 64 basis states and 128 seeded states at minimum quadratic horizon; one corrupted observation control and short-horizon nullspace witness; no correction authority"
+}
