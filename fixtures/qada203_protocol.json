@@ -1,0 +1,28 @@
+{
+  "schema": "qec-ada.qada203.protocol.v1",
+  "baseline": "35ae5e12ef6c112035156040e9b7dde78442275e",
+  "tree": "952fd46e96c1120f3a14a96c8366ecc7491a22ec",
+  "topology": "64 channels; bidirectional hypercube edges differing by one of six binary address bits; separate directed guards and capacities; axis cost bit+1; no physical interpretation",
+  "clock": "HS(0)..HS(6), H0(k)=k+1, Hmask(k)=2^k, back only on occupied singleton; no donor schedule inferred",
+  "algorithms": [
+    "flat",
+    "first_free",
+    "bfs",
+    "dijkstra"
+  ],
+  "tie": "BFS ascending neighbors; Dijkstra ascending (distance,node), strict improvement; flat lowest differing bit; first-free Strowger ascending available differing bit",
+  "scenarios": [
+    "full",
+    "disabled-axis",
+    "guard-detour",
+    "node-mask",
+    "zero-mask"
+  ],
+  "pairs_per_algorithm": 4096,
+  "seed": "qada203-heldout-allocation-v1",
+  "cycles": 1024,
+  "capacity": 2,
+  "max_active": 16,
+  "measurement": "native batch process time including input/output; equivalent request tapes; no universal speed claim",
+  "observability": "GF(3) cyclic permutation; rank of stacked scalar, combined, quadratic and coordinate observations over horizons 1,2,4,8,16,32,64; explicit persistent invisible and detectable witnesses; no recovery authority"
+}
