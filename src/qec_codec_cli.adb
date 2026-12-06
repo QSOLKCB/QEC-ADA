@@ -371,16 +371,34 @@ procedure QEC_Codec_CLI is
       elsif Mode = "reconstruct" then
          Reconstruct_Batch (N);
       elsif Mode = "decode_trits" then
-         for I in 1 .. N loop
-            Put_Line (Trit_Image (Unpack_Trits (Unhex (Get_Line))));
-         end loop;
+         declare
+            Line : String (1 .. 27);
+            Last : Natural;
+         begin
+            for I in 1 .. N loop
+               Get_Line (Line, Last);
+               if Last /= 26 then
+                  raise Constraint_Error;
+               end if;
+               Put_Line (Trit_Image (Unpack_Trits (Unhex (Line (1 .. Last)))));
+            end loop;
+         end;
          if not End_Of_File then
             raise Constraint_Error;
          end if;
       elsif Mode = "decode_key" then
-         for I in 1 .. N loop
-            Put_Line (Natural'Image (Unpack_Key (Unhex (Get_Line))));
-         end loop;
+         declare
+            Line : String (1 .. 5);
+            Last : Natural;
+         begin
+            for I in 1 .. N loop
+               Get_Line (Line, Last);
+               if Last /= 4 then
+                  raise Constraint_Error;
+               end if;
+               Put_Line (Natural'Image (Unpack_Key (Unhex (Line (1 .. Last)))));
+            end loop;
+         end;
          if not End_Of_File then
             raise Constraint_Error;
          end if;
