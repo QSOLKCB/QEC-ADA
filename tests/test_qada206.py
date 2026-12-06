@@ -87,6 +87,20 @@ class IntegratedTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 j.open_existing(Path(tmp)/"missing.sqlite3")
 
+    def test_explicit_init_and_missing_resume(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"journal.sqlite3"
+            records=[(b"snapshot",b"result")]
+            with self.assertRaisesRegex(ValueError,"missing journal"):
+                q.persist("resume",p,"binding",records)
+            self.assertFalse(p.exists())
+            first,_=q.persist("init",p,"binding",records)
+            self.assertEqual({"STAGED":1,"COMMITTED":1},first)
+            with self.assertRaisesRegex(ValueError,"already exists"):
+                q.persist("init",p,"binding",records)
+            replay,_=q.persist("resume",p,"binding",records)
+            self.assertEqual({"EXISTING":2},replay)
+
     def test_actual_process_death_and_restart(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"journal.sqlite3"

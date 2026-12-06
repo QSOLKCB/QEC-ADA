@@ -57,7 +57,11 @@ The Python stdlib harness executes the two native protected modes on
 identical tapes, four alternating orders, including all refusal cases.
 The scalar path uses the original toric and Dixon implementation; the
 OPT path uses qualified sparse plans. Both retain the same diagnostics,
-codec, temporal checks and route admission. Separate unprotected 3x3
+codec, temporal checks and route admission. Both also prepare the immutable
+Dixon plan, even though the scalar path does not use it; this is a shared
+setup cost, not an optimized minimal scalar executable. Native jobs are
+sequential; contention is qualified by the unchanged QADA-203/204 tests,
+while duplicate journal commits are exercised concurrently here. Separate unprotected 3x3
 toric-only measurements rebuild the exact nine released v1.0.0 kernel
 and benchmark source blobs. The 1024-input subset has matched syndrome
 outputs; it is not equivalent total work to the integrated lane, nor
@@ -83,8 +87,8 @@ This is bounded local logical idempotence, not exactly-once computation,
 distributed delivery, privileged rollback resistance or guaranteed
 power-loss durability. No operation touches QADA-105's authority,
 quota, signature, revocation or replay ledger. Journal results are
-research evidence, not trusted evidence admission. Resume reruns the
-whole deterministic corpus; it does not skip prior computation.
+research evidence, not trusted evidence admission. Explicit init creates a new journal; resume refuses a missing journal.
+Resume reruns the whole deterministic corpus; it does not skip prior computation.
 A failure during initial schema creation requires operator inspection
 of the incomplete file; never silently recreate it.
 
@@ -96,7 +100,7 @@ uv run --no-project python -m unittest discover -s tests -p test_qada206.py -v
 out="$(mktemp -d)"
 uv run --no-project python scripts/qada206_integrated.py create "$out/receipt.json" --observations "$out/observations.json"
 uv run --no-project python scripts/qada206_integrated.py verify "$out/receipt.json"
-uv run --no-project python scripts/qada206_integrated.py resume "$out/research.sqlite3"
+uv run --no-project python scripts/qada206_integrated.py init "$out/research.sqlite3"
 uv run --no-project python scripts/qada206_integrated.py resume "$out/research.sqlite3"
 gnatprove -P spark/qec_resilient.gpr -u qec_resilient_gate.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f
 ~~~

@@ -271,6 +271,15 @@ def journal_run(path,binding,records,create=False,interrupt_at=None):
     return dict(status),time.perf_counter_ns()-start
 
 
+def persist(action,path,binding,records):
+    require(action in ("init","resume"),"invalid journal action")
+    if action=="init":
+        require(not path.exists(),"journal already exists")
+    else:
+        require(path.is_file(),"missing journal; explicit init required")
+    return journal_run(path,binding,records,create=action=="init")
+
+
 def journal_experiment(binding,records):
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/"kernel.sqlite3"
@@ -377,7 +386,7 @@ def verify(path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("create","verify","resume"))
+    p.add_argument("action",choices=("create","verify","init","resume"))
     p.add_argument("path",type=Path)
     p.add_argument("--observations",type=Path)
     a=p.parse_args()
@@ -399,8 +408,7 @@ def main():
             # and compare prior bytes before resuming. No trust effects.
             r,_=receipt()
             e=r["evidence"]
-            result,_=journal_run(a.path,e["journal_binding"],journal_records(e["records"]),
-                                 create=not a.path.exists())
+            result,_=persist(a.action,a.path,e["journal_binding"],journal_records(e["records"]))
             print("Journal",json.dumps(result,sort_keys=True))
         print(json.dumps({k:r["evidence"][k] for k in
               ("summary","totals","wrong_accepted","journal","legacy","gate_cases")},sort_keys=True))
