@@ -434,3 +434,8 @@ Lean theorem inventory. See [scope, reproduction and limitations](docs/QADA200_B
 Isolated native result-boundary fault laboratory, independent exact oracle,
 cryptanalysis-inspired diagnostics and bounded recovery gate. See
 [protocol and limits](docs/QADA201_SELF_CORRECTING_KERNEL.md).
+
+## QADA-202 — The Dixon Engine (implementation candidate)
+
+Native bounded signed tensor-product algebra, channel masks, scaled projectors
+and INV-TOMO-001 perturbation signatures. See [scope and reproduction](docs/QADA202_DIXON_ENGINE.md).

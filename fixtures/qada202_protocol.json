@@ -1,0 +1,25 @@
+{
+  "schema": "qec-ada.qada202.protocol.v1",
+  "seed": "qada202-mixed-v1",
+  "mixed_products": 1024,
+  "signature_seed": "inv-tomo-001-qada202-v1",
+  "signature_cases_per_class": 100,
+  "classes": [
+    "clean",
+    "single",
+    "pair",
+    "cancel",
+    "swap",
+    "sign_flip",
+    "triple_kernel",
+    "random_three",
+    "periodic",
+    "burst",
+    "stale",
+    "dense"
+  ],
+  "domain": "64 signed integer coefficients bounded by +/-1000000; GF(3) signature on 64 canonical trits",
+  "primary": "zero misses in exhaustive weight 1 and 2; prospective detection improvement relative to scalar checksum; diagnostics only, no recovery admission",
+  "baseline": "five trits: sum of values grouped by index mod 5",
+  "cost": "report elapsed native batch and oracle time separately; no speedup claim"
+}

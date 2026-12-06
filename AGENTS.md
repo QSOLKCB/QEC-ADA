@@ -326,3 +326,13 @@ full-result comparison gates native recovery publication. One bounded
 retry from verified checkpoint, persistent-fault and damaged-checkpoint
 negative controls, separate timing observations and semantic replay.
 Store/StoreProgress-inspired contracts are not a proved Lean refinement.
+
+## QADA-202 Dixon and INV-TOMO boundaries
+
+Keep exact factorwise signs and parenthesization, bounded coefficient checks,
+independent recursive oracle and complete basis comparisons. Separate mask
+occupancy from payloads. Finite signature collisions, nilpotent and
+higher-weight kernel controls remain mandatory; no zero signature or
+annihilation relation confers correction or routing authority. Preserve
+QADA-201 evidence and sealed QADA-200 theorem registry. Scoped scalar
+proofs do not establish a full multiplication or refinement theorem.

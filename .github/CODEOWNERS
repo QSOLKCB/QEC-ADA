@@ -122,3 +122,11 @@
 /scripts/qada201* @EmergentMonk
 /tests/test_qada201.py @EmergentMonk
 /docs/QADA201_SELF_CORRECTING_KERNEL.md @EmergentMonk
+
+# Dixon and perturbation observation.
+/codes/qec_dixon* @EmergentMonk
+/src/qec_dixon_cli.adb @EmergentMonk
+/scripts/qada202* @EmergentMonk
+/tests/test_qada202.py @EmergentMonk
+/fixtures/qada202_protocol.json @EmergentMonk
+/docs/QADA202_DIXON_ENGINE.md @EmergentMonk
