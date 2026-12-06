@@ -1,0 +1,411 @@
+# MISSION QEC-ADA II — THE SELF-CORRECTING MACHINE
+
+**Candidate destination: v2.0.0 — THE RESILIENT QUANTUM KERNEL**
+
+Status: proposed research programme, 2026-12-06. Seven scoped milestones,
+QADA-200 through QADA-206. Version targets are proposals, not release
+commitments. No experiment or theorem is deemed established by this roadmap.
+
+## 1. Mission
+
+Investigate whether cryptanalysis-inspired fault diagnostics, exact Dixon
+algebra, hierarchical channel addressing and algebraically informed routing
+can make the classical computational machinery of QEC-ADA more resilient,
+more compact and more efficient without weakening mathematical correctness.
+
+The programme is inspired by Marc Brendecke's Quantum Sphaera Companion
+and his December 2026 suggestions to Trent Slade. It is a new QSOL-IMC
+research programme, not an endorsement of every Quantum Sphaera physical
+claim, a declaration of joint authorship, or a port of that entire project.
+
+The central distinction is between errors in a simulated quantum system
+and faults in the classical computation which simulates or decodes that
+system. Both may use syndrome-like information, but their failure models,
+ground truth and acceptance rules must remain separate.
+
+**Architecture:** observe → diagnose → propose recovery → independently
+verify → commit, or refuse. Statistical diagnostics may prioritize work,
+never confer correctness or authorization.
+
+## 2. Frozen baselines
+
+| Baseline | Identity |
+| --- | --- |
+| [QEC-ADA v1.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0) | commit `70ed93cc395be49de5d9f2fa729855e3cd98f7a2`, tree `975e0067edaf5590f3d424e0daad03eac77e3979` |
+| [Generation I roadmap](ROADMAP.md) | QADA-101–106; retain historical source and release evidence |
+| QEC v177.2 | commit `27bbc798c4e38138ca5b0fff70b15c3271a1917d` |
+| QADA-106 deterministic corpus | SHA-256 `f088aef830e8a864a09685a4e4a8b693a032f80566497264ccbd79aad958acd4` |
+
+The released baseline records 59,049 fixed-qutrit parity inputs, 144
+nonidentity radius-one errors corrected on 3×3 toric code, 257,594
+production primitive checks, 106 scoped SPARK checks and 12 real-signature
+trust tests. Local qualification: 180 passing tests, 15 expected
+external-donor skips, no failures. See release and its linked CI runs.
+
+QADA-104 remains experimental: at 8% in the 56-case held-out publisher
+cohort, success/logical/unresolved changed from 19/5/32 to 26/30/0.
+The prespecified improvement criterion failed. Do not promote that
+candidate or conceal this result.
+
+QADA-106 measured 28.83× scalar/OPT and 6.17× cached/OPT median kernel
+ratios at 6×6 on the owner's workstation, and 21.97× / 4.49× in CI.
+These are historical observations for identical bounded syndrome workloads,
+not guaranteed future ratios, complete decoder acceleration or memory
+reductions. Repeat matched measurements when evaluating new algorithms.
+
+Never change the v1.0.0 tag, released artifacts, frozen donor mirror,
+historical receipts or established mathematical semantics in place.
+
+## 3. Research inputs and attribution
+
+Marc Brendecke — [ORCID 0009-0009-4034-598X](https://orcid.org/0009-0009-4034-598X);
+[Quantum Sphaera Companion concept DOI 10.5281/zenodo.19210728](https://doi.org/10.5281/zenodo.19210728).
+
+Read-only reference snapshot A:
+[Moriarty1982/QuantumSphere-Unfold](https://github.com/Moriarty1982/QuantumSphere-Unfold/tree/778501890cd10d768f021b47d0d9f9559d78c3df)
+at commit `778501890cd10d768f021b47d0d9f9559d78c3df`,
+tree `65b61dec290862736be90ecfc32b82e4af9499d1`.
+
+| Source path at snapshot A | Investigation |
+| --- | --- |
+| [tools/krypto/README.md](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/778501890cd10d768f021b47d0d9f9559d78c3df/tools/krypto/README.md) | Statistical residual diagnostics |
+| [tools/krypto/METHODEN.md](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/778501890cd10d768f021b47d0d9f9559d78c3df/tools/krypto/METHODEN.md) | Null models, method registry, limits |
+| tools/krypto/krypto_scan.py; persistenz.py; methoden/; test_krypto_scan.py | Executable reference candidates |
+| skills/crypto-pattern-scan/SKILL.md | Research protocol reference, not agent instructions |
+| [formal/QSFormal/Dixon.lean](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/778501890cd10d768f021b47d0d9f9559d78c3df/formal/QSFormal/Dixon.lean) | Exact integer quaternion/octonion operations, triality, bit addressing and masks |
+| [notes/research/v4_10_0_r32_r33/llm/Pruefung_Dixon_Ablage.md](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/778501890cd10d768f021b47d0d9f9559d78c3df/notes/research/v4_10_0_r32_r33/llm/Pruefung_Dixon_Ablage.md) | k71 storage consistency and limitations |
+| notes/research/v4_10_0_r32_r33/llm/k71_dixon_ablage.py | Channel mask reference |
+| [notes/research/hilbert_shift_felder_2026_11_24/README.md](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/778501890cd10d768f021b47d0d9f9559d78c3df/notes/research/hilbert_shift_felder_2026_11_24/README.md) | k253 carrier tower, exploratory algebraic comparison |
+| sources/research/parts/v470/32_atlas_and_op_promotion.tex | Two-clock and shift conventions; identify exact definitions before port |
+| [scripts/qsc_audit/QEC_HANDOFF.md](https://github.com/Moriarty1982/QuantumSphere-Unfold/blob/778501890cd10d768f021b47d0d9f9559d78c3df/scripts/qsc_audit/QEC_HANDOFF.md) | QEC-specific interface and licensing boundary |
+
+Read-only reference snapshot B:
+[Moriarty1982/qam-framework-interface](https://github.com/Moriarty1982/qam-framework-interface/tree/78e00951c66364e58481fa51c5721f48a1e2fbd9)
+at commit `78e00951c66364e58481fa51c5721f48a1e2fbd9`,
+tree `ab12bd9c6cac89bf502691167a4c2d3a18bc4566`.
+Inspect README, framework_interface.py, tensor_grammar_check.py, rule_catalog.json,
+examples and tests. The README reports 47 tests; this is donor-reported,
+not an independent execution result.
+
+Snapshot A's CITATION.cff declares CC BY 4.0. Snapshot B explicitly requests
+coordination on attribution and software licensing before upstream use or
+redistribution. Do not infer a software licence from citation metadata or
+public accessibility. Obtain explicit permission for source reuse; otherwise
+independently implement published mathematical definitions with attribution.
+No donor code is executed, imported, vendored or redistributed by this roadmap.
+Read-only source inspection does not authorize execution. Any reference
+execution requires separate owner approval, reviewed inputs and an isolated
+bounded local environment, without credentials or network access.
+
+## 4. Milestone map
+
+| Milestone | Candidate version | Primary deliverable | Depends on |
+| --- | --- | --- | --- |
+| QADA-200 — THE BRIDGE | v1.1.0 | Source qualification and read-only QAM adapter | v1.0.0 |
+| QADA-201 — THE SELF-CORRECTING KERNEL | v1.2.0 | Fault laboratory, diagnostics and verified bounded recovery | 200 |
+| QADA-202 — THE DIXON ENGINE | v1.3.0 | Exact signed algebra and 64-channel selection masks | 200 |
+| QADA-203 — THE HILBERT NETWORK | v1.4.0 | Explicit shift/clock conventions and deterministic channel routing | 202 |
+| QADA-204 — THE ZERO-DIVISOR ROUTER | v1.5.0 | Tested annihilation predicates and scheduling/routing comparison | 202, 203 |
+| QADA-205 — THE COMPRESSION DISCIPLINE | v1.6.0 | Lossless bounded encoding and matched storage/latency evidence | 202–204 |
+| QADA-206 — THE RESILIENT QUANTUM KERNEL | v2.0.0 | Qualified integrated research system, proof and release audit | 200–205 |
+
+One scoped implementation PR per milestone, sequential integration after
+owner review. Split a milestone only by explicit owner decision; no automatic
+release or promotion. All milestones initially PLANNED.
+
+## 5. QADA-200 — THE BRIDGE
+
+**Question:** Which donor concepts are precisely specified, reproducible,
+licensable and applicable to QEC-ADA without changing the release contract?
+
+Deliverables:
+
+- Immutable reference manifest with repository/commit/tree, per-file Git
+  blob and SHA-256, attribution, source paths, licence status and admission
+  decisions. Source bytes remain external unless permission is established.
+- Inventory exact donor definitions, commands, dependencies, proof status
+  and reported outputs; distinguish independently executed, donor-reported,
+  inferred, contradicted and open findings. Record the scope of each
+  selected Lean theorem; a theorem declaration is not a proof run.
+- Reconcile HS(0) counting with the seventh-stage colloquial description,
+  and distinguish the clock/selector convention from standard Hilbert
+  curves, Cayley–Dickson multiplication and quantum time evolution.
+- Design an inert versioned QAM adapter: typed objects, declared relations,
+  guard/residual witnesses and EXPORT/SCRUB with continue/guard/reject.
+  No arbitrary evaluation, implicit relation, guard discharge, or mutation
+  of the source context. SHA-512 identities remain separate from SHA-256
+  QEC evidence; never replace or silently reinterpret existing receipts.
+- Candidate docs: research/QADA200_SOURCE_QUALIFICATION.md,
+  docs/QADA200_BRIDGE.md, fixtures/qada200_sources.json (metadata only).
+  Establish bounded reference examples and an independent stdlib oracle.
+
+Acceptance: verify exact source pins and per-file identities; reject changed
+source, unsafe paths, malformed/oversize/duplicate fields, invalid masks,
+unrelated guards and rehashed forged results. Reproduce selected reference
+controls independently; if donor execution is approved, record exact toolchain,
+actual test inventory and results separately. Preserve open residuals and
+unproved relations on successful structural checks. Test byte-identical replay.
+Unlicensed code remains unvendored. Produce a decision matrix of qualified,
+deferred and rejected concepts.
+
+Open questions for Marc: exact two-clock update/order and indexing convention;
+intended mapping from annihilation to compatibility and routing; coefficient
+encoding versus occupancy masks; desired source reuse/licensing and attribution.
+Do not block independent bounded research merely because a hypothesis is open.
+
+## 6. QADA-201 — THE SELF-CORRECTING KERNEL
+
+**Question:** Can classical computational faults be detected and recovered
+under an explicit bounded fault model, and do the diagnostic methods help
+localize faults beyond conventional invariant checks?
+
+- Establish an isolated deterministic fault injector for intermediate
+  GF(3) arithmetic, gate action, cached/sparse syndrome, routing metadata
+  and serialized evidence. No physical device fault-injection or production
+  corruption; no unauthorized modification of external systems.
+- Fault classes: single changed trit/coefficient, stale value, wrong index,
+  dropped/duplicated update, periodic and burst faults, and paired faults
+  that can cancel simple residual checks. Include fault-free controls and
+  independent fault ground truth available only to the evaluator.
+- Emit typed residual streams (operation, check identifier, syndrome delta,
+  category, sequence); separate deterministic identity from runtime timings.
+- Start with conventional exact invariants, independent scalar recomputation
+  and checkpoint validation. Add diagnostic candidates: frequency/IC,
+  Kasiski, Friedman, runs, Markov and spectral persistence. Prespecify
+  symbolization, window sizes, search range, null models, seeds, multiple
+  testing and held-out tapes. Use Markov/null controls when appropriate.
+- Compare exact-invariant-only, diagnostics-only (observational), and
+  invariant plus diagnostic-prioritized recovery on matched tapes.
+  Diagnostics propose verification order, not permission to accept output.
+- Recovery state machine: VALID → SUSPECT → RECOVERING → VERIFIED or
+  REFUSED. Bound retries and resources, restore a verified checkpoint
+  or independently recompute, verify entire result and applicable logical
+  class before publishing. No silent correction, guessed repair or
+  rewriting original evidence. Use executing SPARK contracts for state
+  and admission properties; report unsupported fault classes explicitly.
+
+Acceptance: exhaustive single-fault injection on a declared small domain,
+at least 1,000 deterministic held-out trials spanning declared fault/no-fault
+classes, no accepted wrong output in tested domain, no wrong rejection
+accounting, replay exact identities; count detected, missed, recovered,
+refused and incorrectly accepted separately. Report false alarms, recovery
+latency, overhead, localization accuracy and uncertainty. Demonstrate
+unrecoverable and cancellation counterexamples. A zero observed miss count
+is not proof of universal fault coverage. If diagnostics add no measured
+benefit, retain the negative finding and do not admit them as authority.
+
+## 7. QADA-202 — THE DIXON ENGINE
+
+**Question:** Can the 64-channel algebra be represented exactly and its
+useful identities be checked with native Ada, independent of speculative
+physical interpretation?
+
+Define D = C ⊗_R H ⊗_R O, dimension 2·4·8 = 64 over R, with
+factorwise multiplication extended bilinearly and explicit parentheses.
+Start with bounded signed integer coefficients, not arbitrary real arithmetic;
+document overflow policy, coefficient domain and basis ordering.
+
+- Native complex/quaternion/octonion multiplication, conjugation and tensor
+  product; explicit sign convention and independent reference multiplication.
+- Define basis index k = 32a + 8b + c for 0≤a<2, 0≤b<4, 0≤c<8.
+  Implement native 64-bit modular masks, inverse decoding, popcount, set
+  operations, partner transforms and explicit finite complement universe.
+  Mask data is separate from numerical coefficient payload.
+- Validate source-referenced channel cardinality, 24-channel triplet,
+  9-channel submask and partner disjointness. Keep algebraic claims
+  distinct from any physical interpretation of generations or colour.
+- Enumerate bounded zero-divisor/annihilator families using exact products.
+  Record left and right annihilation separately, nonzero witnesses and
+  nonassociative counterexamples. Example u = I⊗i⊗1, u² = 1;
+  (1+u)(1−u)=0, even though the two supports coincide.
+- A separate optional GF(3) reduction must define its own algebra and
+  validate its identities; characteristic two collapses signs and cannot
+  silently serve as an equivalent signed algebra.
+- Candidate native modules: codes/qec_dixon.*, codes/qec_dixon_masks.*;
+  independent stdlib oracle; executing SPARK contracts for bounded indexing,
+  masks, checked arithmetic and selected algebraic identities.
+
+Acceptance: compare all 4,096 basis products and all 64³ basis associators
+against independent exact implementation; exhaustive 64-channel encode/decode,
+single-bit operations and bounded coefficient fixtures, signed cancellation,
+zero-divisor and nonassociativity witnesses; at least 1,000 seeded mixed
+products; reject out-of-range coefficients/overflow and invalid dimensions.
+No claim of associativity, division algebra or general lossless compression.
+
+## 8. QADA-203 — THE HILBERT NETWORK
+
+**Question:** Is the donor's two-clock/selector addressing useful as a
+deterministic routing topology when separated from physical interpretations?
+
+- Explicit carrier C_n = 2^n, selector count 2^(C_n), HS(0)…HS(6).
+  Distinguish seven indexed stages from six increments. At HS(6), the
+  64-dimensional Dixon tensor product is not the sixth Cayley–Dickson
+  algebra. Do not materialize 2^64 masks.
+- Reconstruct and verify the exact H_0/H_mask/back conventions from pinned
+  source; specify index base, boundary tag, carry/overflow behaviour and
+  inactive mask. Until confirmed, label any alternative as a QEC-ADA
+  proposed mapping rather than Marc's implementation.
+- Develop a bounded channel graph with explicit links, capacities, costs,
+  guards and payload IDs. Specify whether edges follow carrier hierarchy,
+  partner transform, algebraic multiplication or an independent network
+  rule; do not conflate these relations.
+- Compare flat channel indexing, existing first-free/Strowger routing,
+  BFS for unit weights and Dijkstra for nonnegative weights. Deterministic
+  tie-break and canonical routes; preserve input/payload bytes.
+- Keep route discovery, reservation, release, blocked/unreachable status
+  and integrity admission separate. No actual network traffic or
+  physical transport claim.
+
+Acceptance: all channels, hierarchy levels and boundaries round-trip;
+verify every source/destination pair on the 64-node reference topology
+against an independent shortest-path oracle; test disconnected graphs,
+ties, invalid indices, zero masks, blocked links, bounded congestion and
+capacity. At least 1,000 deterministic allocation/release cycles with no
+lost or duplicate payload and no leaked capacity. Measure routing costs,
+path lengths, explored nodes and overhead; no speed claim without parity.
+
+## 9. QADA-204 — THE ZERO-DIVISOR ROUTER
+
+**Question:** Do exact annihilation relations add useful predictive or
+structural information for routing and scheduling compared with simpler
+mask and graph techniques?
+
+- Construct a directed graph for left/right zero products on a finite
+  declared set of nonzero algebra elements. Use exact signed coefficient
+  products; preserve ordering/parentheses. Treat an annihilating pair as
+  a candidate relation, not a proven independence or compatibility rule.
+- Compare three predicates separately: disjoint occupancy masks,
+  algebraic annihilation, and actual resource conflict/dependency
+  predicate of the target workload. Include disjoint-support nonzero
+  products and overlapping-support zero products as negative controls.
+- Test whether graph-derived candidate routing or scheduling lowers cost
+  under an independently defined feasibility contract. Never assume
+  pairwise compatibility implies global or higher-order compatibility.
+- Compare canonical first-free, shortest path, ordinary load balancing,
+  mask-only and annihilation-guided policies on identical request tapes,
+  topology and capacities. Measure completion, fairness, max load,
+  latency, route cost, search work and failed reservations. Require
+  actual resource checks before committing a route.
+- Prespecify hypothesis, primary metric, admissible overhead and
+  improvement criterion before held-out evaluation; record tuning
+  separately and report all failures.
+
+Acceptance: exact graph reproduction; verify every recorded zero-divisor
+edge with independently computed products; test directional asymmetry,
+nonassociative multi-step counterexamples and cancellation; prove or test
+bounded route reservation/release invariants. At least 1,000 held-out
+requests including adversarial conflicts and saturated resources. No
+infeasible path or false acceptance in tested domain. Admit the heuristic
+only if correctness gates pass and prespecified benefit is measured;
+otherwise retain an observational graph and negative result.
+
+## 10. QADA-205 — THE COMPRESSION DISCIPLINE
+
+**Question:** Does a mask-plus-payload representation reduce real storage or
+work on qualified workloads, after all metadata and validation are counted?
+
+- Distinguish 64 Boolean occupancy flags (64 bits), 64 arbitrary trits
+  (at least ceil(log2(3^64)) = 102 bits) and signed coefficient payloads.
+  A 64-bit selector cannot encode an unrestricted Dixon element.
+- Compare dense coefficient arrays, ordinary sparse index/value pairs,
+  mask plus canonical ordered payload, and any qualified algebra-aware
+  representation. Explicit bit order, byte order, coefficient range,
+  schema, version and unique canonical representation.
+- Round-trip exact payload and selection semantics; reject malformed,
+  duplicate, truncated, oversized and noncanonical encodings.
+  Zero coefficients, sign changes, cancellation and all-active cases
+  must be handled without data loss.
+- Measure serialized bytes, metadata, alignment, in-memory allocation,
+  native post-exec RSS, encode/decode latency, setup and end-to-end cost.
+  Compare same input/output, compiler flags and validation work; retain
+  all densities and slower cases. Include conventional bitset baseline
+  to distinguish useful generic sparsity from genuinely algebraic gain.
+- Preserve QADA-106 scalar/cached/OPT evidence and workload identities;
+  use separate schemas for new measurements.
+
+Acceptance: exhaustive small-domain encoding oracle and at least 1,000
+deterministic mixed-density round trips; boundary and adversarial cases;
+no collisions for canonical admitted states, byte-identical replay,
+full payload equality before timing. Use balanced A/B orders, raw samples,
+median/distribution, preparation and process time, native post-exec RSS.
+Claim only measured improvement for admitted domains. No general
+compression or information-theoretic gain from annihilation alone.
+
+## 11. QADA-206 — THE RESILIENT QUANTUM KERNEL
+
+**Question:** Which independently qualified capabilities compose safely
+and produce measurable benefits on classical QEC execution?
+
+- Integrate only accepted QADA-200–205 functionality, in explicit opt-in
+  research lanes first. Preserve the v1.0.0 mathematical kernel, decoder
+  semantics and receipt compatibility; keep QADA-104 unpromoted.
+- Provide native CLI demonstrations of fault observation, diagnostic
+  analysis, verified recovery, algebraic channel mapping, deterministic
+  routing and lossless data replay. Read-only QAM bridge retains unresolved
+  guards. No new daemon, cloud dependency or network operation.
+- Define immutable job snapshots, checked checkpoints and a bounded
+  deterministic scheduler. Recovery never weakens QADA-105 operator
+  authorization, consumes an operation twice or silently changes a
+  historical receipt. Keep authorization separate from mathematical proof.
+- Exercise fault-free, detected/recovered, detected/refused, missed-fault
+  negative controls, malformed inputs, capacity, concurrency, interrupted
+  commit and restart under explicit storage assumptions. Do not claim
+  physical quantum self-correction or exactly-once distributed delivery.
+- Execute existing native selftests, full regression, strict prior SPARK
+  gates, new scoped production proof targets and independent oracles.
+  Maintain exact-head reviewed proof/claim matrix and reproducible
+  evidence package, including failed hypotheses and rejected candidates.
+- Compare equivalent protected work against v1.0.0 and simpler algorithms.
+  Measure overhead of diagnostics and recovery, including preparation,
+  checkpoint costs and unsuccessful recovery; do not benchmark only
+  successful paths.
+
+Acceptance: complete existing release gates without weakening; ≥1,000
+deterministic integrated cycles plus matched fault-injection battery,
+full replay and no incorrect output accepted in the declared tested domain.
+All production-linked proof claims list actual discharged and open
+obligations. Owner reviews release candidate, source licensing, scientific
+claims, CI and local SHA-256 inventory before creating v2.0.0. If an
+experimental capability fails qualification, leave it isolated/disabled,
+record why, and reassess the release scope rather than force promotion.
+
+## 12. Common engineering and research rules
+
+- Native Ada/SPARK for authoritative bounded execution; Python stdlib and
+  uv for independent oracles, experiments and receipts. No Docker,
+  Kubernetes, Node/npm or cloud runtime dependencies by default.
+  Optional tools (Lean, Wolfram, NumPy) are reference-only, separately
+  authorized and versioned. No new runtime dependency without justification.
+- Keep structural checks, empirical diagnostics, proof, execution,
+  mathematical equivalence, trust authorization and physical claims distinct.
+  Statistical significance is not a correctness certificate.
+- Freeze hypothesis, protocol, seeds, denominators, fault classes, held-out
+  split and improvement criteria before evaluation. No retroactive threshold
+  changes or promotion after inspecting data. Preserve negative results.
+- Every receipt records schema, exact commit/tree, input/output identities,
+  workload counts, algorithm/mode, environment and proof/test status;
+  canonical serialization, SHA-256 inventory, independent semantic replay,
+  atomic no-overwrite publication. Hashes alone are not proof of authenticity.
+- No performance claim from operation counts, unbalanced trials, unequal
+  workloads or inherited launcher memory. Preserve raw observations,
+  failures, overhead and source/build/binary provenance.
+- Existing local/donor gates, trust ledger and proof flags remain intact.
+  Each PR has a bounded test inventory, executable positive and negative
+  controls, independent review and explicit executed/not-run status.
+  Do not assume tests executed simply because CI is green.
+- New documents in docs/ and research/; new source in established native
+  directories. Do not modify docs/reference/qec/. Maintain CODEOWNERS for
+  new security/proof/evidence paths. No automatic merges/tags/deployments.
+
+## 13. Exit dispositions
+
+Use QUALIFIED, EXPERIMENTAL, NEGATIVE, BLOCKED or DEFERRED for each hypothesis.
+A milestone may finish with a defensible negative result. Qualification
+requires evidence for the specific admitted behaviour, not a desired outcome.
+
+The roadmap establishes a research direction, not a physical theory.
+Dynamic Phase 1J quantum syndrome extraction and genuine geometry-correlated
+physical noise remain separate open research lanes.
+
+**Correctness before optimization. Evidence before assertion.
+Discovery before promotion.**
