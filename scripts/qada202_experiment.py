@@ -72,7 +72,12 @@ def native(mode, rows=()):
         p = subprocess.run(["qec_dixon_cli","observe"],**opts)
     else:
         raise ValueError("unsupported native mode")
-    return [tuple(map(int,line.split())) for line in p.stdout.decode("ascii").splitlines()]
+    lines = p.stdout.decode("ascii").splitlines()
+    if mode == "signature":
+        require(all(len(line)==11 and line[5]==" " and
+                    set(line[:5]+line[6:])<=set("012") for line in lines),
+                "invalid signature output")
+    return [tuple(map(int,line.split())) for line in lines]
 
 
 def compare(mode, expected, rows=()):
@@ -183,7 +188,7 @@ def experiment():
                                "partner":triplet<<32}
     transforms=[tuple(v) for i in range(64) for v in signed_transform(i)]
     evidence["transforms"]=compare("transforms",transforms)
-    # Actual native products of transformed basis vectors are also checked.
+    # Products of the independently matched signed basis images are checked.
     for i,j in itertools.product(range(64),repeat=2):
         k,s=ref.basis_product(i,j)
         x,y=signed_transform(i),signed_transform(j)
@@ -250,7 +255,7 @@ def experiment():
     evidence["annihilation"]={"family":[[i,s] for i,s,_ in family],
                               "directed_zero_products":zero,
                               "left_only":[[i,j] for i,j in zero if (j,i) not in zero],
-                              "right_only":[[i,j] for i,j in zero if (i,j) not in zero],
+                              "right_only":[[j,i] for i,j in zero if (j,i) not in zero],
                               "pairs":len(pairs)}
     # Exact boundary coefficient and cancellation controls.
     big=ref.basis(0,1_000_000)
