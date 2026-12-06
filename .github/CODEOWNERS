@@ -156,3 +156,13 @@
 /fixtures/qada204_protocol.json @EmergentMonk
 /research/QADA204_PROTOCOL.md @EmergentMonk
 /docs/QADA204_ZERO_DIVISOR_ROUTER.md @EmergentMonk
+
+# Compression and native temporal reconstruction.
+/codes/qec_codec* @EmergentMonk
+/codes/qec_dixon_opt* @EmergentMonk
+/codes/qec_temporal* @EmergentMonk
+/src/qec_codec_cli.adb @EmergentMonk
+/scripts/qada205_compression.py @EmergentMonk
+/tests/test_qada205.py @EmergentMonk
+/fixtures/qada205_protocol.json @EmergentMonk
+/docs/QADA205_COMPRESSION_DISCIPLINE.md @EmergentMonk

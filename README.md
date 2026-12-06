@@ -483,3 +483,9 @@ dynamic repeated-syndrome models and independently evaluated integration
 of the resilience machinery. It is not an active implementation roadmap.
 Finish and qualify Generation II first; Phase 1J and general decoder
 equivalence remain open. See [ROADMAP-V2.md](ROADMAP-V2.md).
+
+## QADA-205 — The Compression Discipline (implementation candidate)
+
+Canonical lossless coefficient codecs, packed ternary observations, sparse
+Dixon multiplication and native temporal reconstruction with measured
+mixed-density costs. See [scope and reproduction](docs/QADA205_COMPRESSION_DISCIPLINE.md).

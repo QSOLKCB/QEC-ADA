@@ -1,0 +1,29 @@
+{
+  "schema": "qec-ada.qada205.protocol.v1",
+  "baseline": "e3b0a5a105bdad141f293ffd21dbc37e939e65a9",
+  "tree": "4eb0a56e8611ec0b525e88c41464253574454239",
+  "seed": "qada205-density-v1",
+  "densities": [
+    0,
+    1,
+    4,
+    8,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "per_density": 128,
+  "exhaustive": "first four channels, coefficients -1,0,1; 81 states",
+  "wire": "Q byte 0x51, version 1, mode 0 dense/1 sparse/2 mask, count of nonzero coefficients; biased signed 24-bit big endian value v+1000000; sparse ascending byte indices; mask eight bytes little endian; adaptive smallest size, ties dense then sparse then mask",
+  "methods": [
+    "dense",
+    "sparse",
+    "mask",
+    "adaptive"
+  ],
+  "products": "128 pairs per density, bounded +/-3 inputs, scalar versus precomputed signed basis and occupied-index lists",
+  "temporal": "18 frames, 9 trits per frame, native elimination prepared from basis observations, full observation check; 64 basis and 128 seeded states plus inconsistent observation",
+  "timing": "four cyclic orders for codecs, alternating scalar/OPT order, identical input/output and compiler; native preparation, encode/decode, multiply, post-exec VmHWM and process ns; no universal improvement claim"
+}

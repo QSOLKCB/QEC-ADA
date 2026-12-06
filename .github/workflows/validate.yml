@@ -648,3 +648,36 @@ jobs:
           path: evidence/qada204/
           if-no-files-found: error
           retention-days: 30
+
+  qada205-compression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Canonical wire, sparse Dixon and temporal reconstruction evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          gnat --version
+          gprbuild --version
+          gprbuild -p -P qec_ada.gpr qec_codec_cli.adb -cargs:Ada -O2
+          test -x build/bin/qec_codec_cli
+          python3 -m unittest discover -s tests -p test_qada205.py -v
+          mkdir -p evidence/qada205
+          python3 scripts/qada205_compression.py create evidence/qada205/receipt.json --observations evidence/qada205/observations.json
+          python3 scripts/qada205_compression.py verify evidence/qada205/receipt.json
+          sha256sum evidence/qada205/*.json
+      - name: Retain compression evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada205-compression-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada205/
+          if-no-files-found: error
+          retention-days: 30

@@ -362,3 +362,13 @@ No pairwise or parenthesization claim grants global route authority.
 Temporal reconstruction assumes the declared cyclic dynamics and checks
 all observations; it never authorizes correction. Keep prior receipts
 and provenance unchanged. Scoped scalar proofs are not full refinement.
+
+## QADA-205 compression and OPT boundaries
+
+Keep canonical byte encodings, coefficient ranges, mode-specific rejection,
+independent full roundtrip and multiplication parity before measurement.
+Report serialized bytes separately from fixed buffer layout and process RSS.
+Do not confuse signature packing or selected observations with full state
+compression. Native temporal consistency does not authorize correction.
+Preserve earlier experiment sources and receipts; no proof or speed promotion
+beyond the executed domain and measured workload.
