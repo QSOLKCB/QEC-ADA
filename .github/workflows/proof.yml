@@ -5,6 +5,8 @@ on:
     paths:
       - 'spark/**'
       - 'invariants/qec_trust_gate.*'
+      - 'invariants/qec_recovery_gate.*'
+      - 'src/qec_fault_lab.adb'
       - 'scripts/qada105_trust.py'
       - 'src/qec_trust_cli.adb'
       - 'codes/qec_gate_step.*'
@@ -106,5 +108,26 @@ jobs:
         with:
           name: qada105-proof-${{ github.sha }}
           path: evidence/qada105-proof/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing QADA-201 recovery transition gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada201-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada201-proof/source.txt
+          sha256sum invariants/qec_recovery_gate.ad[sb] spark/qec_recovery.gpr src/qec_fault_lab.adb >> evidence/qada201-proof/source.txt
+          gnatprove --version > evidence/qada201-proof/tool.txt
+          gnatprove -P spark/qec_recovery.gpr -u qec_recovery_gate.adb \
+            --mode=all --level=2 --report=all --checks-as-errors=on \
+            --warnings=error --output=oneline -f 2>&1 | tee evidence/qada201-proof/report.txt
+
+      - name: Retain QADA-201 proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada201-proof-${{ github.sha }}
+          path: evidence/qada201-proof/
           if-no-files-found: warn
           retention-days: 30
