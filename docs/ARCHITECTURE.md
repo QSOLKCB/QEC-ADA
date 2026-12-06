@@ -25,13 +25,18 @@ trust boundaries. No reference documentation implies feature completeness.
            +--- canonical future receipts <--+
 ~~~
 
-The current CLI performs a bounded three-term GF(3) syndrome demo, not
-general QEC. The GUI contains a separate JavaScript demonstration and
-documentation browser. Neither one assumes authority over the other.
+The diagram above describes the original bootstrap composition. Native
+CLIs now also expose bounded fixed/configurable qutrit and periodic toric
+decoders, binary CSS residual classification and separate Generation II
+research executables. See the [decoder capability index](../decode/README.md)
+for exact domains and [active roadmap](../ROADMAP-V2.md) for classical
+fault observation, recovery, algebraic addressing and guarded routing.
+The GUI remains a separate JavaScript demonstration and documentation
+browser; it is not a general native decoder interface.
 
 ## Intended layers
 
-1. `codes/` — exact algebraic types and field operations.
+1. `codes/` — exact algebraic types, field operations and bounded native decoder kernels.
 2. `decode/` — syndrome operators and future stable decoder contracts.
 3. `invariants/` — executable and formally dischargeable properties.
 4. `fixtures/` — immutable reference vectors and checked source identity.
@@ -43,7 +48,7 @@ Keep source metadata and baseline hashes immutable. No wall-clock or ambient
 randomness in mathematics. Optional benchmarks must identify hardware,
 compiler, and measurement limitations.
 
-## Bounded native decoder + immutable routing extension
+## Historical Phase 1A — bounded native decoder + immutable routing extension
 
 - `codes/qec_qutrit.*` contains the cyclic five-qutrit stabilizer checks,
   scalar and OPT-equivalent syndrome calculations, a fixed coset-leader
@@ -52,7 +57,7 @@ compiler, and measurement limitations.
   availability snapshots. It does not update state or create QEC receipts.
 - Scalar parity, exhaustive optimization equivalence and negative-case
   checks are part of CI; reference identity is tied to the pinned QEC donor.
-- The CLI is the only composition boundary. The offline GUI remains an
+- In Phase 1A the CLI was the composition boundary. The offline GUI remains an
   educational document and GF(3) demonstration, not a native Ada decoder UI.
 
 See [Phase 1A](PHASE1A_DECODER_ROUTING.md).

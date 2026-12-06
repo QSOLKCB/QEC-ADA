@@ -1,7 +1,9 @@
 # QADA-104 — The Correlated Decoder
 
-Candidate on merged PR #14, `8a54ec117cdb974285de29c4d390fc93f8a50ae6`. Phase 1I and all GF(3)
-source and prior proof gates are unchanged.
+Developed on merged PR #14, `8a54ec117cdb974285de29c4d390fc93f8a50ae6`,
+merged via PR #15 at `82c9d35079e27340f85e1d3e023ab75dc35a445b`, and
+released as experimental research in [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
+Phase 1I and all GF(3) source and prior proof gates remain unchanged.
 
 ## Fixed protocol before new evaluation
 
@@ -69,7 +71,13 @@ uv run --no-project python scripts/qada104_experiment.py verify /tmp/qada104.jso
   --baseline /tmp/qecada-phase1i.json --simula /path/to/nisqec --explicit /path/to/explicit
 ```
 
-Status: implementation candidate; exact-head native and replay CI pending.
-No formal proof, physical threshold, circuit-level fault tolerance,
-performance gain or decoder promotion claimed. A true dynamic repeated
-syndrome model and physical geometry-aware correlation remain future work.
+Status: released experimental research, not a promoted decoder. At the
+prespecified 8% held-out publisher endpoint (56 cases), baseline and
+candidate stabilizer-equivalent successes were 19 and 26, confirmed
+nontrivial logical failures 5 and 30, and unresolved cases 32 and 0.
+The increased logical-failure count violates the primary criterion.
+See the [release](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0)
+and [Generation I record](../ROADMAP.md). No whole-decoder formal proof,
+physical threshold, circuit-level fault tolerance, performance gain or
+decoder promotion is claimed. Dynamic repeated syndrome (Phase 1J) and
+physical geometry-aware correlation remain open.
