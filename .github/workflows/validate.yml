@@ -537,17 +537,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p evidence/qada202
+          { git rev-parse HEAD HEAD^{tree}; uname -a; python3 --version; gnat --version; gprbuild --version; } > evidence/qada202/environment.txt
           gprbuild -p -P qec_ada.gpr qec_dixon_cli.adb -cargs:Ada -O2
           test -x build/bin/qec_dixon_cli
-          python3 -m unittest discover -s tests -p test_qada202.py -v
-          mkdir -p evidence/qada202
+          python3 -m unittest discover -s tests -p test_qada202.py -v 2>&1 | tee evidence/qada202/tests.log
           python3 scripts/qada202_experiment.py create evidence/qada202/receipt.json --observations evidence/qada202/observations.json
           python3 scripts/qada202_experiment.py verify evidence/qada202/receipt.json
-          sha256sum evidence/qada202/*.json
+          test -s evidence/qada202/receipt.json
+          test -s evidence/qada202/observations.json
+          sha256sum evidence/qada202/*.json evidence/qada202/environment.txt evidence/qada202/tests.log
       - name: Retain Dixon and INV-TOMO receipts
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qada202-dixon-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada202/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30

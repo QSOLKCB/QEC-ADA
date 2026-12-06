@@ -3,11 +3,13 @@
 """Exact Dixon and bounded perturbation corpus; independently replayable."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 import hashlib
 import itertools
 import json
 import os
 from pathlib import Path
+import platform
 import subprocess
 import tempfile
 import time
@@ -17,6 +19,9 @@ import qada202_oracle as ref
 ROOT = Path(__file__).resolve().parents[1]
 BINARY = ROOT / "build/bin/qec_dixon_cli"
 PROTOCOL = ROOT / "fixtures/qada202_protocol.json"
+PROTOCOL_BLOB = "5c9acbf1fc762c9f9fe86f343fa72f47c2c3ae97"
+MIXED_SEED = "qada202-mixed-v1"
+SIGNATURE_SEED = "inv-tomo-001-qada202-v1"
 CLASSES = ("clean","single","pair","cancel","swap","sign_flip",
            "triple_kernel","random_three","periodic","burst","stale","dense")
 PATHS = ("scripts/qada202_oracle.py","scripts/qada202_experiment.py",
@@ -125,10 +130,10 @@ def fault_corpus():
     for cls in CLASSES:
         for n in range(100):
             ident = f"{cls}:{n}"
-            h = draw("inv-tomo-001-qada202-v1",ident,"fault")
+            h = draw(SIGNATURE_SEED,ident,"fault")
             before = [[b%3 for b in
-                       draw("inv-tomo-001-qada202-v1",ident,f,0)+
-                       draw("inv-tomo-001-qada202-v1",ident,f,1)]
+                       draw(SIGNATURE_SEED,ident,f,0)+
+                       draw(SIGNATURE_SEED,ident,f,1)]
                       for f in range(4)]
             after = [v[:] for v in before]
             i = h[0]%64
@@ -166,10 +171,19 @@ def fault_corpus():
             yield ident,cls,before,after
 
 
+def protocol():
+    raw = PROTOCOL.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+    require(blob == PROTOCOL_BLOB, "preregistered protocol identity mismatch")
+    p = json.loads(raw)
+    require(p["mixed_products"] == 1024 and p["signature_cases_per_class"] == 100
+            and tuple(p["classes"]) == CLASSES and p["seed"] == MIXED_SEED
+            and p["signature_seed"] == SIGNATURE_SEED, "protocol mismatch")
+    return p
+
+
 def experiment():
-    p=json.loads(PROTOCOL.read_bytes())
-    require(p["mixed_products"]==1024 and p["signature_cases_per_class"]==100
-            and tuple(p["classes"])==CLASSES,"protocol mismatch")
+    protocol()
     evidence={}
     evidence["basis"]=compare("basis",[(signed(i,j),) for i,j in
                                       itertools.product(range(64),repeat=2)])
@@ -237,7 +251,7 @@ def experiment():
     for n in range(1024):
         v=[]
         for side in (0,1):
-            raw=draw("qada202-mixed-v1",n,side,0)+draw("qada202-mixed-v1",n,side,1)
+            raw=draw(MIXED_SEED,n,side,0)+draw(MIXED_SEED,n,side,1)
             v.append([int(b%7)-3 for b in raw])
         mixed.append(tuple(v))
     # Bounded binomial family (1 +/- e_i), where e_i^2=1.
@@ -339,21 +353,56 @@ def receipt():
     s=source()
     result,times=experiment()
     require(s==source(),"source changed")
-    body={"schema":"qec-ada.qada202.v1","source":s,"evidence":result}
+    body={"schema":"qec-ada.qada202.v1","source":s,"evidence":result,
+          "validation":{"native_oracle_conformance":"passed",
+                        "unit_tests":"not certified by receipt",
+                        "spark_proof":"not certified by receipt"}}
+    times = {**times, "environment":{"platform":platform.platform(),
+                                    "python":platform.python_version(),
+                                    "python_implementation":platform.python_implementation()}}
     return {**body,"sha256":sha(canonical(body))},times
 
 
-def publish(path,raw):
-    require(len(raw)<=LIMIT,"receipt size limit")
-    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
-        name=Path(f.name)
+def publish_many(outputs):
+    """Stage all outputs; no overwrite; receipt last for a requested pair.
+
+    Roll back owned links on ordinary publication failure. Caller-controlled
+    destinations are assumed; arbitrary paths are not crash-atomic.
+    """
+    prepared = []
+    seen = set()
+    for path, raw in outputs:
+        require(len(raw) <= LIMIT, "receipt size limit")
+        path = Path(path)
+        path = path.parent.resolve(strict=True) / path.name
+        require(path not in seen, "duplicate evidence destination")
+        seen.add(path)
+        if os.path.lexists(path):
+            raise FileExistsError(str(path))
+        prepared.append((path, raw))
+
+    with ExitStack() as stack:
+        staged = []
+        for path, raw in prepared:
+            stream = stack.enter_context(tempfile.NamedTemporaryFile(dir=path.parent))
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+            staged.append((Path(stream.name), path))
+        linked = []
         try:
-            f.write(raw)
-            f.flush()
-            os.fsync(f.fileno())
-            os.link(name,path)
-        finally:
-            name.unlink()
+            for name, path in staged:
+                os.link(name, path)
+                linked.append((name, path))
+        except BaseException:
+            for name, path in reversed(linked):
+                if os.path.lexists(path) and os.path.samestat(name.stat(), path.lstat()):
+                    path.unlink()
+            raise
+
+
+def publish(path, raw):
+    publish_many([(path, raw)])
 
 
 def verify(path):
@@ -376,9 +425,11 @@ def main():
     try:
         if a.action=="create":
             r,t=receipt()
-            publish(a.path,canonical(r))
+            outputs = []
             if a.observations:
-                publish(a.observations,canonical({"receipt":r["sha256"],"observations":t}))
+                outputs.append((a.observations, canonical({"receipt":r["sha256"],"observations":t})))
+            outputs.append((a.path, canonical(r)))
+            publish_many(outputs)
         else:
             r=verify(a.path)
         e=r["evidence"]

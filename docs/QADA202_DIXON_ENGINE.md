@@ -56,7 +56,16 @@ hashes, full prospective input/output tapes, all comparison digests,
 collision counts and directed annihilator pairs. Replay reconstructs
 them using native execution and independent oracle, not rehash alone.
 Separate elapsed batch/oracle observations include startup/I/O and are
-not balanced performance measurements or authenticated by replay.
+not balanced performance measurements or authenticated by replay. Runtime
+Python/platform identity is in that linked observational record; CI retains
+native toolchain versions and unit-test output with the receipt, and the
+separate proof artifact contains the executing proof report and source
+identity. The deterministic receipt certifies native/oracle conformance,
+not the separately executed unit tests or SPARK proof. A false primary
+criterion remains valid negative research evidence, not qualification of
+the proposed diagnostic improvement. For paired outputs, stage both before
+publication, link the receipt last and roll back owned links on ordinary
+publication failure; this is not a crash-atomic multi-path transaction.
 
 ## LEAN-SPARK-001
 
