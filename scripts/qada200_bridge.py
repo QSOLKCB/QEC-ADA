@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import tempfile
 
-from verify_qada200_sources import MANIFEST_SHA256, inventory
+import verify_qada200_sources as sources
 
 MAX_BYTES = 262_144
 MAX_RECORDS = 64
@@ -201,13 +201,15 @@ def evaluate(context, request):
 
 
 def receipt(context, request):
-    inventory()  # Fail closed on modified local reference metadata.
+    sources.inventory()  # Fail closed on modified local reference metadata.
     result = evaluate(context, request)
     body = {
-        "schema": "qec-ada.qada200.receipt.v1",
+        "schema": "qec-ada.qada200.receipt.v2",
         "hash_algorithm": "sha512",
-        "source_manifest_sha256": MANIFEST_SHA256,
+        "source_manifest_sha256": sources.MANIFEST_SHA256,
         "implementation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "source_verifier_sha256": hashlib.sha256(
+            Path(sources.__file__).read_bytes()).hexdigest(),
         "context_sha512": hash512(context), "request_sha512": hash512(request),
         "request": request, "result": result,
         "source_execution": "NOT_RUN", "independent_donor_bytes": "NOT_CHECKED_BY_ADAPTER",

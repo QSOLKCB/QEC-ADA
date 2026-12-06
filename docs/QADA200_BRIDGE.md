@@ -19,7 +19,11 @@ uv run --no-project python scripts/qada200_bridge.py verify fixtures/qada200/con
 
 For independent byte verification, obtain the two exact, reviewed external
 checkouts outside QEC-ADA (see [source qualification](../research/QADA200_SOURCE_QUALIFICATION.md)).
-No donor imports or execution:
+No donor imports or execution. The verifier uses only fixed read-only Git
+operations with a locally resolved Git executable, validated SHA-1 operands,
+canonical paths, disabled shell and transport, and a 15-second timeout.
+The host Git installation, checkout metadata and filesystem are trusted;
+this is not a sandbox for malicious Git installations or concurrent writers.
 
 ```sh
 uv run --no-project python scripts/verify_qada200_sources.py --companion /path/to/QuantumSphere-Unfold --interface /path/to/qam-framework-interface
@@ -43,9 +47,13 @@ Strict ASCII JSON, 256 KiB input cap, maximum JSON nesting depth eight, 64 recor
 sets, identifiers at most 64 characters, bounded evidence text, no floats,
 duplicate keys/IDs rejected. Only canonical local serialization is claimed,
 not general RFC 8785 conformance. SHA-512 context/request/receipt hashes
-remain distinct from SHA-256 source identities. Receipt binds manifest and
-adapter bytes and is reconstructed from original inputs on verify; hashes
-are not authentication or proof. Atomic no-overwrite creation uses a
+remain distinct from SHA-256 source identities. Receipt schema v2 binds the
+manifest, bridge module and actual imported source-verifier module bytes;
+replay reconstructs all fields from original inputs. Earlier draft v1
+receipts lack the helper identity and are not accepted by v2 replay. Preserve
+old receipts; create a fresh v2 observation rather than rewriting them.
+These are source-file identities in a trusted, quiescent installation, not
+runtime attestation, authentication or proof. Atomic no-overwrite creation uses a
 same-directory hard link; no crash durability or hostile filesystem claim.
 A structurally rejected or guarded result is still a valid reproducible
 research observation; create/verify exit zero means receipt creation/replay

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import stat
 import subprocess
@@ -19,12 +20,21 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def regular(root, relative, limit=2_000_000):
-    if not isinstance(relative, str) or not relative or "\\" in relative:
+def source_parts(relative):
+    # The admitted reference inventory uses only these ASCII path components.
+    # Reject revision syntax, option-like components and noncanonical paths.
+    if type(relative) is not str or not relative or len(relative) > 512:
         raise ValueError("unsafe source path")
     parts = relative.split("/")
-    if any(p in ("", ".", "..") for p in parts) or PurePosixPath(relative).is_absolute():
+    if (PurePosixPath(relative).is_absolute() or any(
+            p in ("", ".", "..") or not re.fullmatch(r"[A-Za-z0-9_.][A-Za-z0-9_.-]*", p)
+            for p in parts)):
         raise ValueError("unsafe source path")
+    return parts
+
+
+def regular(root, relative, limit=2_000_000):
+    parts = source_parts(relative)
     root = Path(root).resolve(strict=True)
     path = root.joinpath(*parts)
     if path.resolve(strict=True) != path:
@@ -66,27 +76,73 @@ def inventory(root=ROOT):
     return data
 
 
-def git(root, *args):
+def sha1_id(value):
+    if type(value) is not str or not re.fullmatch(r"[0-9a-f]{40}", value):
+        raise ValueError("invalid Git SHA-1 identity")
+    return value
+
+
+def git_options(root):
+    # The local Git installation and PATH are trusted host configuration,
+    # never derived from donor content. Resolve once to an absolute binary.
     executable = shutil.which("git")
     if executable is None:
         raise ValueError("git unavailable")
+    executable = str(Path(executable).resolve(strict=True))
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
                GIT_TERMINAL_PROMPT="0", GIT_NO_REPLACE_OBJECTS="1",
                GIT_NO_LAZY_FETCH="1")
+    return dict(executable=executable, cwd=root, env=env, check=True,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=15, shell=False)
+
+
+def checkout_identity(root):
+    options = git_options(root)
+    top = subprocess.run(
+        ["git", "--no-replace-objects", "-c", "protocol.allow=never",
+         "rev-parse", "--show-toplevel"], **options).stdout.decode().strip()
+    head = subprocess.run(
+        ["git", "--no-replace-objects", "-c", "protocol.allow=never",
+         "rev-parse", "--verify", "--end-of-options", "HEAD"],
+        **options).stdout.decode().strip()
+    tree = subprocess.run(
+        ["git", "--no-replace-objects", "-c", "protocol.allow=never",
+         "rev-parse", "--verify", "--end-of-options", "HEAD^{tree}"],
+        **options).stdout.decode().strip()
+    return top, head, tree
+
+
+def committed_blob_id(root, commit, path):
+    # Only an exact commit and canonical manifest path can enter a
+    # revision operand. No caller-controlled command names or options.
+    sha1_id(commit)
+    source_parts(path)
+    spec = commit + ":" + path
     return subprocess.run(
-        [executable, "--no-replace-objects", "-C", str(root), *args],
-        env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        timeout=15).stdout
+        ["git", "--no-replace-objects", "-c", "protocol.allow=never",
+         "rev-parse", "--verify", "--end-of-options", spec],
+        **git_options(root)).stdout.decode().strip()
+
+
+def committed_blob_bytes(root, blob):
+    sha1_id(blob)
+    return subprocess.run(
+        ["git", "--no-replace-objects", "-c", "protocol.allow=never",
+         "cat-file", "blob", blob], **git_options(root)).stdout
 
 
 def verify_source(source, donor):
     root = Path(donor).resolve(strict=True)
-    if git(root, "rev-parse", "--show-toplevel").decode().strip() != str(root):
+    sha1_id(source["commit"])
+    sha1_id(source["tree"])
+    top, head, tree = checkout_identity(root)
+    if top != str(root):
         raise ValueError("donor is not checkout root")
-    if git(root, "rev-parse", "HEAD").decode().strip() != source["commit"]:
+    if head != source["commit"]:
         raise ValueError("donor HEAD mismatch")
-    if git(root, "rev-parse", "HEAD^{tree}").decode().strip() != source["tree"]:
+    if tree != source["tree"]:
         raise ValueError("donor tree mismatch")
     for entry in source["files"]:
         path = entry["path"]
@@ -95,10 +151,9 @@ def verify_source(source, donor):
         if (len(raw), blob, digest(raw)) != (
                 entry["size"], entry["git_blob_sha1"], entry["sha256"]):
             raise ValueError("donor checkout bytes mismatch: " + path)
-        spec = source["commit"] + ":" + path
-        if git(root, "rev-parse", spec).decode().strip() != blob:
+        if committed_blob_id(root, source["commit"], path) != blob:
             raise ValueError("donor committed blob mismatch: " + path)
-        if git(root, "cat-file", "blob", spec) != raw:
+        if committed_blob_bytes(root, blob) != raw:
             raise ValueError("donor committed bytes mismatch: " + path)
     return len(source["files"])
 
