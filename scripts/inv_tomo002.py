@@ -18,7 +18,14 @@ ROOT = Path(__file__).resolve().parents[1]
 BINARY = ROOT / "build/bin/qec_tomo_cli"
 MODES = ("scalar", "positional", "bucket", "combined", "quadratic")
 WIDTHS = (1, 5, 5, 9, 9)
-PINNED = {
+# The preregistered baseline remains immutable in Git history. The
+# approved QADA-202 evidence-hardening commit changed only two of these
+# ten pinned paths; the active checkout must match its exact new blobs.
+HISTORICAL_COMMIT = "43b17da6ea202283d6b5d6ed69d7d31b0f29ca9a"
+HISTORICAL_TREE = "598839a9b4b4b3a8b6097c5516941590f510e01f"
+CORRECTIVE_COMMIT = "ddd8decf1de181ad8e075fc921ed5cc26ffca9bd"
+CORRECTIVE_TREE = "c3cc8314143e1d81f7e975eb72ce3c2a89e2f013"
+HISTORICAL_PINNED = {
     "codes/qec_dixon.adb":"9118ea1a60aa19369521e113afc423a6852942cd",
     "codes/qec_dixon.ads":"a28315f7735518b6a822aebba8b882c8a09bf4bd",
     "codes/qec_dixon_primitives.adb":"ff52a1bdbc5052a9c792d54c64de9e99d7306567",
@@ -29,6 +36,11 @@ PINNED = {
     "spark/qec_dixon.gpr":"996b40546dbb6ab04b8d79bc9effb5010452c1b0",
     "src/qec_dixon_cli.adb":"4068e2014f297e511d90aed3bb2e8184178525e7",
     "tests/test_qada202.py":"6c22354fbbb46b6509e8cc16f6314dbf1ee30ff0",
+}
+PINNED = {
+    **HISTORICAL_PINNED,
+    "scripts/qada202_experiment.py":"78b3493ee580b135be30c0e2898c3d504ad608d0",
+    "tests/test_qada202.py":"212fcfb5d728233a612964ec6109c588326784ed",
 }
 PATHS = ("codes/qec_tomo.ads","codes/qec_tomo.adb","codes/qec_tomo_primitives.ads",
          "codes/qec_tomo_primitives.adb","src/qec_tomo_cli.adb","spark/qec_tomo.gpr",
@@ -324,7 +336,12 @@ def source():
     tree=subprocess.run(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,check=True,
                         capture_output=True,timeout=15).stdout.decode().strip()
     return {"commit":commit,"tree":tree,"binary_sha256":sha(BINARY.read_bytes()),
-            "files":{p:sha((ROOT/p).read_bytes()) for p in PATHS},"preserved":frozen()}
+            "files":{p:sha((ROOT/p).read_bytes()) for p in PATHS},"preserved":frozen(),
+            "qada202_lineage":{"historical_commit":HISTORICAL_COMMIT,
+                               "historical_tree":HISTORICAL_TREE,
+                               "historical_blobs":HISTORICAL_PINNED.copy(),
+                               "corrective_commit":CORRECTIVE_COMMIT,
+                               "corrective_tree":CORRECTIVE_TREE}}
 
 
 def receipt():

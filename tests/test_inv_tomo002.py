@@ -15,6 +15,44 @@ import qada202_oracle as old
 class KernelIntersectionTests(unittest.TestCase):
     def test_frozen_source(self):
         self.assertEqual(10,len(t.frozen()))
+        self.assertEqual(t.PINNED,t.frozen())
+        self.assertEqual(set(t.HISTORICAL_PINNED),set(t.PINNED))
+        changed={path for path in t.PINNED
+                 if t.PINNED[path]!=t.HISTORICAL_PINNED[path]}
+        self.assertEqual({"scripts/qada202_experiment.py","tests/test_qada202.py"},
+                         changed)
+        self.assertEqual("43b17da6ea202283d6b5d6ed69d7d31b0f29ca9a",
+                         t.HISTORICAL_COMMIT)
+        self.assertEqual("ddd8decf1de181ad8e075fc921ed5cc26ffca9bd",
+                         t.CORRECTIVE_COMMIT)
+        # A stale inventory cannot silently qualify the corrected checkout.
+        with patch.object(t,"PINNED",t.HISTORICAL_PINNED):
+            with self.assertRaisesRegex(ValueError,
+                                        "QADA-202 frozen blob changed: scripts/qada202_experiment.py"):
+                t.frozen()
+
+    def test_frozen_source_rejects_tampering_and_missing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for path in t.PINNED:
+                target=root/path
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes((ROOT/path).read_bytes())
+            with patch.object(t,"ROOT",root):
+                self.assertEqual(t.PINNED,t.frozen())
+                for path in t.PINNED:
+                    target=root/path
+                    raw=target.read_bytes()
+                    with self.subTest(path=path):
+                        target.write_bytes(raw+b"\n")
+                        with self.assertRaisesRegex(ValueError,
+                                                    "QADA-202 frozen blob changed:"):
+                            t.frozen()
+                        target.write_bytes(raw)
+                target=root/"scripts/qada202_experiment.py"
+                target.unlink()
+                with self.assertRaises(FileNotFoundError):
+                    t.frozen()
 
     def test_field(self):
         self.assertEqual(6561,len(t.field_control()))
