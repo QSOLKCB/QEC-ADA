@@ -6,6 +6,7 @@ import itertools
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 
@@ -118,6 +119,52 @@ class BridgeTests(unittest.TestCase):
         c["objects"] *= 17
         with self.assertRaises(ValueError):
             bridge.evaluate(c, fixture("continue"))
+
+    def test_explicit_json_depth_and_quoted_brackets(self):
+        n = bridge.MAX_DEPTH
+        self.assertEqual("[" * 40, bridge.parse(bridge.canonical("[" * 40)))
+        self.assertEqual('quoted " brackets [{}]', bridge.parse(
+            bridge.canonical('quoted " brackets [{}]')))
+        bridge.parse(b"[" * n + b"]" * n)
+        with self.assertRaises(ValueError):
+            bridge.parse(b"[" * (n + 1) + b"]" * (n + 1))
+
+    def test_independent_source_bytes_and_changed_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # A disposable, locally authored Git object database. Never
+            # execute any content from a donor repository.
+            def git(*args):
+                return subprocess.run(
+                    ["git", "-C", str(root), *args], check=True,
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    timeout=15).stdout.decode().strip()
+            git("init")
+            git("config", "user.name", "QADA test")
+            git("config", "user.email", "test@example.invalid")
+            git("config", "commit.gpgsign", "false")
+            raw = b"local synthetic source\n"
+            (root / "source.txt").write_bytes(raw)
+            git("add", "source.txt")
+            git("-c", "core.hooksPath=/dev/null", "commit", "-m", "synthetic")
+            pin = {"commit": git("rev-parse", "HEAD"),
+                   "tree": git("rev-parse", "HEAD^{tree}"),
+                   "files": [{"path": "source.txt", "size": len(raw),
+                              "git_blob_sha1": git("rev-parse", "HEAD:source.txt"),
+                              "sha256": hashlib.sha256(raw).hexdigest()}]}
+            self.assertEqual(1, sources.verify_source(pin, root))
+            (root / "source.txt").write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                sources.verify_source(pin, root)
+            (root / "source.txt").write_bytes(raw)
+            forged = copy.deepcopy(pin)
+            forged["commit"] = "0" * 40
+            with self.assertRaises(ValueError):
+                sources.verify_source(forged, root)
+            forged = copy.deepcopy(pin)
+            forged["tree"] = "0" * 40
+            with self.assertRaises(ValueError):
+                sources.verify_source(forged, root)
 
     def test_unknown_fields_duplicate_ids_and_invalid_request(self):
         c = fixture("context")

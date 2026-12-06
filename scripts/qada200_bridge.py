@@ -17,6 +17,7 @@ from verify_qada200_sources import MANIFEST_SHA256, inventory
 
 MAX_BYTES = 262_144
 MAX_RECORDS = 64
+MAX_DEPTH = 8
 KINDS = ("state", "layer", "op", "readout", "branch", "shell", "witness", "tensor")
 RELATIONS = {
     "QClEq": ("state", "state"),
@@ -47,6 +48,27 @@ def reject_number(_):
 
 def parse(raw):
     require(type(raw) is bytes and len(raw) <= MAX_BYTES, "JSON size limit")
+    # Bound structural nesting before calling the interpreter JSON parser.
+    # Brackets within quoted strings and escaped quotes are not structure.
+    depth = 0
+    quoted = False
+    escaped = False
+    for byte in raw:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                quoted = False
+        elif byte == 34:
+            quoted = True
+        elif byte in (91, 123):
+            depth += 1
+            require(depth <= MAX_DEPTH, "JSON depth limit")
+        elif byte in (93, 125):
+            depth -= 1
+            require(depth >= 0, "invalid JSON nesting")
     try:
         return json.loads(raw.decode("ascii"), object_pairs_hook=unique_pairs,
                           parse_float=reject_number, parse_constant=reject_number)

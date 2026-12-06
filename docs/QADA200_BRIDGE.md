@@ -39,7 +39,7 @@ payload hashes cannot imply mathematical equivalence. A declared_clear
 guard records an assumption, not a discharged proof. No actual numerical
 operation, transport, ledger mutation or automatic correction is executed.
 
-Strict ASCII JSON, 256 KiB input cap, 64 records per collection, exact field
+Strict ASCII JSON, 256 KiB input cap, maximum JSON nesting depth eight, 64 records per collection, exact field
 sets, identifiers at most 64 characters, bounded evidence text, no floats,
 duplicate keys/IDs rejected. Only canonical local serialization is claimed,
 not general RFC 8785 conformance. SHA-512 context/request/receipt hashes

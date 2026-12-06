@@ -49,9 +49,13 @@ HS(0) through HS(6) are seven indexed stages, six increments; C_n=2^n,
 selector count 2^(C_n), HS(6) has 64 channels, not arbitrary coefficients
 compressed into 64 bits. The Dixon tensor product is not the sixth
 Cayley–Dickson algebra. These are source-inspected distinctions, not a
-new physical theorem. The primary atlas, k71 executable and additional
-crypto modules are further read-only qualification inputs, not part of
-the selected 33-file manifest. No donor test counts are claimed as executed:
+new physical theorem. The primary atlas was also inspected directly at snapshot A, file
+sources/research/parts/v470/32_atlas_and_op_promotion.tex, lines 2355–2430:
+its two-clock definition explicitly separates carrier cardinality and mask
+cardinality and denies a 2^64-dimensional Dixon interpretation. The exact
+update scheduling is still open. The atlas, k71 executable and additional
+crypto modules are not part of the selected 33-file manifest; do not claim
+independent byte qualification of those files. No donor test counts are claimed as executed:
 the handoff reports 47 interface tests, the crypto README reports k419
 and k235 controls. The latter are future approved reference runs.
 
