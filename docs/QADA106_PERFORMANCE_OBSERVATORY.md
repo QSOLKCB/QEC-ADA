@@ -1,8 +1,13 @@
 # QADA-106 — The Performance Observatory
 
-Final roadmap implementation candidate on merged PR #16
-`619547a5964f8bc072a21b7518c415572b91024d`. All earlier evidence, trust contracts,
-decoder lookup/classification and formal targets remain intact.
+Generation I implementation completed in PR #17 and released as
+[v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0), commit
+`70ed93cc395be49de5d9f2fa729855e3cd98f7a2`. The implementation was developed
+on merged PR #16 (`619547a5964f8bc072a21b7518c415572b91024d`). All earlier
+evidence, trust contracts, decoder lookup/classification and formal targets
+remain intact. This page retains the original measurement protocol and limits;
+see the release for executed observations and [Generation II](../ROADMAP-V2.md)
+for active research.
 
 ## Invariant-based optimization
 
@@ -72,4 +77,6 @@ QADA-105 authorization. No performance number is claimed before CI or
 local execution. Existing correctness and strict SPARK gates are mandatory;
 the new sparse plan has executed differential coverage, not a full proof.
 
-v1.0.0 remains an owner-controlled candidate after qualification.
+v1.0.0 has been qualified and published by the owner. The original protocol
+and proof boundaries still apply to subsequent changes; the frozen tag and
+release evidence must not be altered.

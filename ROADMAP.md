@@ -1,8 +1,10 @@
 # QEC-ADA — Beyond Conformance
 
-Candidate destination: **v1.0.0 — The Verified Quantum Kernel** (not a release
-commitment). This is the active QEC-ADA roadmap; the historical QEC roadmap in
-the verbatim mirror is immutable. See [porting history](docs/PORTING.md).
+**Generation I — completed and released as [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).**
+This document records the original QADA-101–106 plan and its acceptance gates,
+not the active implementation roadmap. See [Generation II](ROADMAP-V2.md) for
+active research and [porting history](docs/PORTING.md). The historical QEC
+roadmap in the verbatim mirror and the v1.0.0 release tree remain immutable.
 
 ## Baselines
 
@@ -31,8 +33,15 @@ QADA-102 merged via PR #13 at `e8cc6d181c598ad62ac86989b32ea428ada70f55`.
 QADA-103 merged via PR #14 at `8a54ec117cdb974285de29c4d390fc93f8a50ae6`.
 QADA-104 merged via PR #15 at `82c9d35079e27340f85e1d3e023ab75dc35a445b`.
 QADA-105 merged via PR #16 at `619547a5964f8bc072a21b7518c415572b91024d`.
-QADA-106 is the final implementation candidate: [performance observatory](docs/QADA106_PERFORMANCE_OBSERVATORY.md).
-Release v1.0.0 remains subject to exact-head qualification and owner approval. Keep frozen source bytes, licences, deterministic
+QADA-106 merged via PR #17 at `70ed93cc395be49de5d9f2fa729855e3cd98f7a2`:
+[performance observatory](docs/QADA106_PERFORMANCE_OBSERVATORY.md).
+The v1.0.0 tag resolves to that commit and tree
+`975e0067edaf5590f3d424e0daad03eac77e3979`. Owner qualification and release
+are complete. See the release for local and CI evidence and scoped proof limits.
+QADA-104 shipped as experimental research, not a promoted decoder: its
+prespecified improvement criterion failed. Phase 1J remains open.
+The original acceptance criteria remain historical requirements and regression
+boundaries; they are not a pending release checklist. Keep frozen source bytes, licences, deterministic
 ordering, independent oracles, exact commit/tree identity, and separate
 build, runtime, proof, performance and hardware claims. Each PR requires
 full regression and independent review; no automatic merge/tag/deployment.

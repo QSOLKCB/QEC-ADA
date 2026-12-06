@@ -97,3 +97,10 @@
 /scripts/qada106_observatory.py @EmergentMonk
 /tests/test_qada106.py @EmergentMonk
 /docs/QADA106_PERFORMANCE_OBSERVATORY.md @EmergentMonk
+
+# Generation II research and admission policy.
+/ROADMAP-V2.md @EmergentMonk
+/AGENTS.md @EmergentMonk
+
+# Companion theorem registry and refinement proof sources (planned).
+/formal/ @EmergentMonk

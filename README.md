@@ -11,7 +11,8 @@ research implementations, not general QEC or full Strowger switching.
 
 - **Reference:** [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC) at pinned commit
   `27bbc798c4e38138ca5b0fff70b15c3271a1917d`.
-- **Active roadmap:** [Beyond Conformance](ROADMAP.md).
+- **Generation I (released):** [Beyond Conformance](ROADMAP.md) · [v1.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
+- **Active research roadmap:** [Mission QEC-ADA II — The Self-Correcting Machine](ROADMAP-V2.md).
 - **Documentation:** [docs/README.md](docs/README.md), including the verbatim
   mirror in [docs/reference/qec/](docs/reference/qec/).
 - **Source layout:** `codes/` finite fields and fixed qutrit code; `decode/`
@@ -378,7 +379,7 @@ threshold or independent hardware measurement. The existing
 native Ada GF(3) code and Phase 1E–H negative IPR evidence
 are left unchanged.
 
-## QADA-101 — Native algebraic foundation (candidate)
+## QADA-101 — Native algebraic foundation (v1.0.0)
 
 A separate native `qec_algebra` executable provides bounded exact GF(3)
 rank, row-space membership and finite periodic SUM/SWAP circuit actions.
@@ -386,35 +387,36 @@ Six QEC v177.2 fixtures are pinned as data, including the 17-gate toric
 case. The executing local gate unit has its own SPARK proof target;
 see [scope and reproduction](docs/QADA101_ALGEBRAIC_FOUNDATION.md).
 
-## QADA-102 — Native toric engine (candidate)
+## QADA-102 — Native toric engine (v1.0.0)
 
 A separate `qec_toric_cli` constructs periodic GF(3) CSS checks for
 2–6 cells per axis and performs syndrome-only radius-one lookup.
 Ambiguous keys fail closed; residual classification uses exact stabilizer
 membership. See [implementation and limits](docs/QADA102_TORIC_ENGINE.md).
 
-## QADA-103 — Production proof discipline (candidate)
+## QADA-103 — Production proof discipline (v1.0.0)
 
 The executing SPARK integer primitives for elimination, lattice indexing,
 toric contribution and admission have a separate strict proof target,
 source-bound receipts and native exhaustive domain tests.
 See [proof scope and open obligations](docs/QADA103_PROOF_DISCIPLINE.md).
 
-## QADA-104 — Correlated decoder (candidate)
+## QADA-104 — Correlated decoder (released experimental research)
 
 Native GF(2) CSS residual classification and deterministic paired
 joint-support candidate selection, with frozen Phase 1I comparison and
-separate static-readout and index-pair noise experiments.
+separate static-readout and index-pair noise experiments. The prespecified
+improvement criterion failed; the candidate is not a promoted decoder.
 See [protocol and limits](docs/QADA104_CORRELATED_DECODER.md).
 
-## QADA-105 — Trusted evidence kernel (candidate)
+## QADA-105 — Trusted evidence kernel (v1.0.0)
 
 An opt-in local observation gate composes real Ed25519 evidence and
 independently pinned grants, native SPARK admission decisions, and
 transactional SQLite replay/revocation history. No decoder or network
 service is connected to it. See [trust and storage boundaries](docs/QADA105_TRUSTED_EVIDENCE.md).
 
-## QADA-106 — Performance observatory (candidate)
+## QADA-106 — Performance observatory (v1.0.0)
 
 The native toric OPT path uses a validated sparse column plan (two terms
 per Pauli component), retaining scalar and previous cached-vector paths.
