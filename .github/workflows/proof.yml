@@ -10,6 +10,8 @@ on:
       - 'scripts/qada105_trust.py'
       - 'src/qec_trust_cli.adb'
       - 'codes/qec_dixon*'
+      - 'codes/qec_tomo*'
+      - 'src/qec_tomo_cli.adb'
       - 'src/qec_dixon_cli.adb'
       - 'codes/qec_gate_step.*'
       - 'codes/qec_proof_kernel.*'
@@ -152,5 +154,24 @@ jobs:
         with:
           name: qada202-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada202-proof/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing INV-TOMO scalar and packing primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/inv-tomo002-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/inv-tomo002-proof/source.txt
+          sha256sum codes/qec_tomo_primitives.ad[sb] spark/qec_tomo.gpr >> evidence/inv-tomo002-proof/source.txt
+          gnatprove --version > evidence/inv-tomo002-proof/tool.txt
+          gnatprove -P spark/qec_tomo.gpr -u qec_tomo_primitives.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f 2>&1 | tee evidence/inv-tomo002-proof/report.txt
+
+      - name: Retain INV-TOMO proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inv-tomo002-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/inv-tomo002-proof/
           if-no-files-found: warn
           retention-days: 30
