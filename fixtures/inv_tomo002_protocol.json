@@ -1,0 +1,24 @@
+{
+  "schema": "qec-ada.inv-tomo002.protocol.v1",
+  "baseline_commit": "43b17da6ea202283d6b5d6ed69d7d31b0f29ca9a",
+  "baseline_tree": "598839a9b4b4b3a8b6097c5516941590f510e01f",
+  "domain": "64 GF(3) channels; exact weight 0,1,2,3",
+  "field": "GF(3)[x]/(x^4+x+2), little-endian base-3 channel labels 0..63",
+  "methods": [
+    "scalar",
+    "positional",
+    "bucket",
+    "combined",
+    "quadratic"
+  ],
+  "combined": "positional five rows then first four bucket rows",
+  "quadratic": "sum d, sum a*d, sum a^2*d; extension-field components low degree first",
+  "primary": "quadratic injective on weight <=2 including identity, zero triple misses; compare detection and collisions at equal nine-trit width; no authority outside declared domain",
+  "benchmark": {
+    "seed": "inv-tomo002-cost-v1",
+    "frames": 1024,
+    "orders": "all five cyclic rotations and reversed rotations",
+    "metric": "native batch process elapsed including startup, input/output; separate Python lookup construction and verification costs; no speedup threshold"
+  },
+  "historical": "QADA-202 previously observed corpus retrospective only; original source and evidence untouched"
+}
