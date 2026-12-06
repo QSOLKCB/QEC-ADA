@@ -127,6 +127,8 @@ Deliverables:
   and reported outputs; distinguish independently executed, donor-reported,
   inferred, contradicted and open findings. Record the scope of each
   selected Lean theorem; a theorem declaration is not a proof run.
+  Complete the 16-module LEAN-SPARK-001 inventory and theorem-level
+  disposition/assumption registry before claiming a formal port.
 - Reconcile HS(0) counting with the seventh-stage colloquial description,
   and distinguish the clock/selector convention from standard Hilbert
   curves, Cayley–Dickson multiplication and quantum time evolution.
@@ -369,13 +371,133 @@ claims, CI and local SHA-256 inventory before creating v2.0.0. If an
 experimental capability fails qualification, leave it isolated/disabled,
 record why, and reassess the release scope rather than force promotion.
 
+## LEAN-SPARK-001 — THE EXECUTABLE THEOREM
+
+A cross-cutting programme across QADA-200–206. Retain Lean 4/Mathlib as a
+permanent mathematical companion; do not replace general theorems with
+bounded executable checks or force continuous mathematics into SPARK.
+
+### Theorem-level allocation
+
+The initial inventory covers all 16 substantive modules at snapshot A
+(`formal/QSFormal/*.lean`). The following is a proposed allocation based
+on source inspection, not a claim of an executed port or discharged proof.
+
+| Module | Native Ada/SPARK target | Retain in Lean 4 |
+| --- | --- | --- |
+| Dixon | Exact bounded signed quaternion/octonion operations, triality and masks | General integer identities and original theorems |
+| Ladungen | Signed basis permutations, bounded algebraic checks | General identities and conditional sector assumptions |
+| Sektoren | Scaled integer projectors, sector invariants | Abstract projector identities and remaining rank/trace reasoning |
+| Lesarten | Signed 2×2 transformations, finite symmetry checks | General integer identities and readout assumptions |
+| QAM | Typed bounded tags, round-trip addressing, explicit guard predicates | Parametric models, axioms and closure theorems |
+| Route | Finite route admission and path composition under a verified model | Abstract route theorem and its explicit composition assumption |
+| Models | Finite total/empty countermodels and regression controls | General model constructions and equivalence results |
+| Store | Bounded operational state machine, snapshot and atomicity contracts | Abstract list-based operational semantics |
+| StoreProgress | Bounded transition/status, progress, atomicity and lineage | General program-length/lineage induction |
+| ClockBound | Exact bounded rational formulas and denominator guards | Real-valued identities, uniqueness and stated assumptions |
+| Zaehlung | Exact integer/half-integer counting and saturation checks | Real inequalities and conditional boost relations |
+| Doublet | Exact rational matrices, projections and discrete symmetries | General trigonometric rotation results |
+| StateDisk | Gram matrices, determinants, dot/cross products, bounded rational cases | Real spectral, geometry and trigonometric theorems |
+| Boost | Bounded numerical transformations and invariant checks | General Lorentz and hyperbolic identities under hypotheses |
+| Frames | Discrete permutations, rational frame transforms | General real/complex analytical statements |
+| Entropy | Numerical evaluation only if required by a qualified workload | Entropy monotonicity, calculus, derivatives, integration and bounds |
+
+All original theorems stay available at the pinned external source even
+after a corresponding native port qualifies. The nine discrete/operational
+modules are strong initial candidates; six analytical modules are partial
+ports and Entropy is primarily Lean-only. These are planning categories,
+not promises that every theorem has a feasible SPARK refinement.
+
+### Refinement and evidence
+
+- QADA-200 inventories theorem identifiers, source blobs, exact assumptions,
+  quantifiers, domains and dependencies, including axioms, omissions and
+  unproved hypotheses. Pin Lean/toolchain and Mathlib revisions from the
+  admitted source; do not count declarations as verified results.
+- Map Lean mathematical integers/naturals to explicitly bounded native
+  types with overflow contracts or justified exact big-integer operations.
+  A bounded proof is not a proof over unbounded integers. Preserve
+  non-associative multiplication order, signs and independent oracles.
+- For continuous results use exact rational reductions when possible;
+  otherwise fixed-point/interval or bounded numerical algorithms with
+  separately justified error bounds, defined rounding, admissible domains,
+  singularities and failure modes. A tolerance test is conformance evidence,
+  not a formal error bound or a proof of refinement.
+- A Lean theorem is conditional on its premises; never promote an axiom,
+  supplied composition law, model assumption or physical interpretation to
+  a proven runtime property. SPARK proves contracts of the actual executing
+  units. Prove the abstraction/refinement relation separately before
+  describing the pair as dual-proved.
+- Store/StoreProgress transition accounting belongs to a bounded research
+  trace, not the QADA-105 security ledger. Do not persist every denial,
+  consume trust quota or claim crash durability from abstract atomicity.
+- Preserve a theorem registry with source commit/blob, qualified theorem
+  name, original domain and assumptions, native representation and
+  contract, Lean execution receipt, GNATprove receipt, refinement evidence,
+  independent oracle/test inventory, numerical bounds (if applicable),
+  open obligations and decision. Use independent evidence fields for
+  each proof/test status; a classification is not a substitute for evidence.
+
+| Classification | Meaning |
+| --- | --- |
+| DUAL_PROVED | Both relevant proofs and the correspondence/refinement are discharged |
+| SPARK_BOUNDED | Native property proved only for the specified bounded domain |
+| LEAN_ONLY | Deliberately retained as a mathematical theorem; record actual Lean verification status separately |
+| NUMERICAL_BOUNDED | Numerical implementation with separately established error bound |
+| CONFORMANCE_TESTED | Executed independent comparisons; no implied formal refinement |
+| CONDITIONAL | Explicit premises/assumptions remain necessary |
+| OPEN | Unproved, unavailable or unqualified obligation |
+
+Suggested future paths: `formal/lean/` (independently authored or explicitly
+licensed material), `formal/refinement/`, `formal/registry.json`, and existing
+`spark/`, `codes/`, `routing/`, `invariants/`, `fixtures/`, `tests/`.
+These are planned locations, not created modules. Keep donor source external
+until licensing is agreed; do not execute donor code without separate owner
+approval, review and isolation. Lean and Mathlib are proof-time only, not
+native runtime dependencies.
+
+### Verification lanes
+
+| Lane | Responsibility |
+| --- | --- |
+| Native | Existing GNAT/GPRbuild compilation, regression and bounded execution |
+| SPARK | Strict GNATprove on executing native units, with raw logs and open obligations |
+| Lean | Independently pinned Lean/Mathlib checks of admitted mathematical statements, actual results/axiom audit |
+| Conformance | Independent exact or bounded numerical oracle, refinement controls, canonical replay |
+
+Keep all four status reports distinct; a missing tool, skipped check,
+external-only proof or unproved refinement must be visible. Verify exact
+source and toolchain identity; no synthetic proof receipts, weakening proof
+flags or substituting tests for proofs. Add the Lean lane only when its
+sources, dependencies, execution approval and licence are qualified; keep
+the established native and SPARK lanes unchanged in the interim.
+
+| Milestone | LEAN-SPARK-001 deliverable |
+| --- | --- |
+| QADA-200 | All 16 module inventory, theorem registry, exact source/assumption mapping and proof-lane plan |
+| QADA-201 | Bounded Store/StoreProgress-inspired recovery transitions, atomicity and status contracts |
+| QADA-202 | Dixon, Ladungen, Sektoren and Lesarten exact algebraic subset with independent parity |
+| QADA-203 | QAM tag/shift, Models negative controls, Route finite refinement |
+| QADA-204 | Exact annihilation and route feasibility contracts, explicit composition hypotheses |
+| QADA-205 | Table/mask optimization refinement and lossless representation contracts |
+| QADA-206 | Dual verification audit, integrated native proof and conformance receipts; retain Lean-only mathematics |
+
+Acceptance: complete inventory and explicit disposition for every in-scope
+theorem, qualified native/Lean/SPARK checks on exact pinned sources as
+applicable, independent conformance and negative controls, no claim of
+DUAL_PROVED without a discharged bridge. A Lean-only result is a valid
+final disposition, not a failed port. Unqualified or unnecessary analytical
+implementations may remain deferred; preserve the theorem and its scope.
+
 ## 12. Common engineering and research rules
 
 - Native Ada/SPARK for authoritative bounded execution; Python stdlib and
   uv for independent oracles, experiments and receipts. No Docker,
   Kubernetes, Node/npm or cloud runtime dependencies by default.
-  Optional tools (Lean, Wolfram, NumPy) are reference-only, separately
-  authorized and versioned. No new runtime dependency without justification.
+  Lean 4/Mathlib are permanent companion proof-time tools under
+  LEAN-SPARK-001; Wolfram and NumPy remain optional reference tools.
+  Pin and separately authorize external execution. No new runtime
+  dependency without justification.
 - Keep structural checks, empirical diagnostics, proof, execution,
   mathematical equivalence, trust authorization and physical claims distinct.
   Statistical significance is not a correctness certificate.

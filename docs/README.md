@@ -6,7 +6,9 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | Start here | Purpose |
 | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Native design, execution and proof boundaries |
-| [PORTING.md](PORTING.md) | Incremental QEC-to-Ada migration sequence |
+| [PORTING.md](PORTING.md) | Historical QEC-to-Ada migration sequence |
+| [Generation I roadmap](../ROADMAP.md) | Completed v1.0.0 milestones and scope |
+| [Generation II roadmap](../ROADMAP-V2.md) | Active research, QADA-200–206 and Lean/SPARK |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |
@@ -38,9 +40,12 @@ them as stable IDs independently of working directory. No network required.
 
 ## Current scope
 
-Only the initial bounded GF(3) arithmetic and demo syndrome calculation are
-native implementation candidates. All other documentation is source context
-until separately ported, tested and verified.
+Generation I is released as [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
+The released native kernels and research lanes have separately documented
+execution, proof and experimental limits; the correlated decoder remains
+experimental. The archived QEC material is reference context, not a claim
+of complete native parity. New Generation II research is planned in
+[ROADMAP-V2.md](../ROADMAP-V2.md), not implemented by this documentation update.
 
 
 - [QADA-102 — Native toric engine](QADA102_TORIC_ENGINE.md)
