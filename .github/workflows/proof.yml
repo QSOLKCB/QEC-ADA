@@ -14,6 +14,8 @@ on:
       - 'routing/qec_hilbert*'
       - 'routing/qec_zero_router*'
       - 'codes/qec_codec*'
+      - 'invariants/qec_resilient_gate*'
+      - 'src/qec_resilient_cli.adb'
       - 'codes/qec_dixon_opt*'
       - 'codes/qec_temporal*'
       - 'src/qec_codec_cli.adb'
@@ -240,4 +242,23 @@ jobs:
           name: qada205-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada205-proof/
           if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing integrated release gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada206-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada206-proof/source.txt
+          sha256sum invariants/qec_resilient_gate.ad[sb] spark/qec_resilient.gpr >> evidence/qada206-proof/source.txt
+          gnatprove --version > evidence/qada206-proof/tool.txt
+          gnatprove -P spark/qec_resilient.gpr -u qec_resilient_gate.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f 2>&1 | tee evidence/qada206-proof/report.txt
+
+      - name: Retain integrated gate proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada206-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada206-proof/
+          if-no-files-found: error
           retention-days: 30

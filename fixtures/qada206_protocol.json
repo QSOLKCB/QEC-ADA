@@ -1,0 +1,27 @@
+{
+  "schema": "qec-ada.qada206.protocol.v1",
+  "baseline": "4e56f3d283bc5bbf7b358d57893d76f13079e5c4",
+  "tree": "34bc8fa693d6c4e432a5cd59a64ecd571c4fdb70",
+  "seed": "qada206-integrated-v1",
+  "classes": [
+    "clean",
+    "single",
+    "cancel",
+    "combined_kernel",
+    "quadratic_kernel",
+    "persistent",
+    "checkpoint",
+    "codec",
+    "temporal",
+    "blocked",
+    "guard",
+    "stale"
+  ],
+  "per_class": 100,
+  "workload": "3x3 toric syndrome (18 trits) plus first 46 residues mod3 of signed Dixon product; x and z embedded in channels 0..17 and 32..49; full 64-trit projected output checked independently",
+  "fault_boundary": "synthetic output, checkpoint, codec and observation mutations, not arbitrary internal faults or quantum noise",
+  "recovery": "one scalar retry from byte-equal independently checked snapshot; full expected output, codec and all temporal observations, route and structural guard required; no authority",
+  "timing": "four alternating matched protected scalar/OPT batches; compare separately with v1-compatible toric-only scalar/OPT workload; measure actual journal transactions separately",
+  "storage": "local trusted SQLite DELETE/FULL; immutable snapshot and result per monotone job ID, BEGIN IMMEDIATE, bounded 1200 jobs; exact replay, concurrent duplicate and rollback controls; not QADA105 authorization",
+  "gate": "zero incorrect accepted and exact expected dispositions; preserve negative results"
+}

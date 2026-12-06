@@ -1,0 +1,9 @@
+project QEC_Resilient is
+   for Languages use ("Ada");
+   for Source_Dirs use ("../invariants");
+   for Source_Files use ("qec_resilient_gate.ads", "qec_resilient_gate.adb");
+   for Object_Dir use "../build/spark-resilient";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022");
+   end Compiler;
+end QEC_Resilient;

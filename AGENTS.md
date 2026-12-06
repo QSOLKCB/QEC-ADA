@@ -372,3 +372,13 @@ Do not confuse signature packing or selected observations with full state
 compression. Native temporal consistency does not authorize correction.
 Preserve earlier experiment sources and receipts; no proof or speed promotion
 beyond the executed domain and measured workload.
+
+## QADA-206 integration and release boundary
+
+Keep the native integrated laboratory opt-in, with an independently
+computed complete declared projection and checked snapshot. Diagnostic
+agreement never authorizes release. Retain all refusal and negative
+controls, no QADA-105 trust effects. Local research journal transactions
+are not distributed exactly-once delivery or privileged rollback protection.
+Preserve v1.0.0, prior experiment bytes, scoped proof gates and unpromoted
+QADA-104/204 findings. Owner alone qualifies and tags v2.0.0.

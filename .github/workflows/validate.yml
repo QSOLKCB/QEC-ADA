@@ -681,3 +681,37 @@ jobs:
           path: evidence/qada205/
           if-no-files-found: error
           retention-days: 30
+
+  qada206-resilient-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Integrated native fault qualification and restart evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          gnat --version
+          gprbuild --version
+          gprbuild -p -P qec_ada.gpr qec_resilient_cli.adb qec_perf.adb -cargs:Ada -O2
+          test -x build/bin/qec_resilient_cli
+          test -x build/bin/qec_perf
+          python3 -m unittest discover -s tests -p test_qada206.py -v
+          mkdir -p evidence/qada206
+          python3 scripts/qada206_integrated.py create evidence/qada206/receipt.json --observations evidence/qada206/observations.json
+          python3 scripts/qada206_integrated.py verify evidence/qada206/receipt.json
+          (cd evidence/qada206 && sha256sum receipt.json observations.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain integrated research evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada206-resilient-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada206/
+          if-no-files-found: error
+          retention-days: 30
