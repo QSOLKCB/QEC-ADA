@@ -428,3 +428,9 @@ VmHWM. See [protocol and limitations](docs/QADA106_PERFORMANCE_OBSERVATORY.md).
 
 Read-only structural QAM-inspired adapter, pinned source metadata and
 Lean theorem inventory. See [scope, reproduction and limitations](docs/QADA200_BRIDGE.md).
+
+## QADA-201 — The Self-Correcting Kernel (implementation candidate)
+
+Isolated native result-boundary fault laboratory, independent exact oracle,
+cryptanalysis-inspired diagnostics and bounded recovery gate. See
+[protocol and limits](docs/QADA201_SELF_CORRECTING_KERNEL.md).

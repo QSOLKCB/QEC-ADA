@@ -486,3 +486,34 @@ jobs:
             python3 scripts/qada200_bridge.py create fixtures/qada200/context.json "fixtures/qada200/$mode.json" "$out/$mode.json"
             python3 scripts/qada200_bridge.py verify fixtures/qada200/context.json "fixtures/qada200/$mode.json" "$out/$mode.json"
           done
+
+  qada201-fault-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Build and execute bounded fault laboratory
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qec_ada.gpr qec_fault_lab.adb -cargs:Ada -O2
+          test -x build/bin/qec_fault_lab
+          python3 -m unittest discover -s tests -p test_qada201.py -v
+          mkdir -p evidence/qada201
+          python3 scripts/qada201_fault_lab.py create evidence/qada201/receipt.json --observations evidence/qada201/observations.json
+          python3 scripts/qada201_fault_lab.py verify evidence/qada201/receipt.json
+          sha256sum evidence/qada201/*.json
+      - name: Retain fault experiment and observational timing
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada201-fault-lab-${{ github.sha }}
+          path: evidence/qada201/
+          if-no-files-found: error
+          retention-days: 30

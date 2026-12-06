@@ -316,3 +316,13 @@ a discharged correspondence. Numerical tolerances are not proven error
 bounds. Do not vendor or execute donor Lean sources without the documented
 licence and approval boundary. No new Lean runtime dependency, no weakened
 existing proof gates. See ROADMAP-V2.md for the allocation and lane plan.
+
+## QADA-201 bounded classical fault laboratory
+
+Preserve the preregistered protocol and separate fault evaluator from
+recovery admission. No production decoder mutation or trust-ledger
+side effects. Diagnostic scores only rank checks; exact independent
+full-result comparison gates native recovery publication. One bounded
+retry from verified checkpoint, persistent-fault and damaged-checkpoint
+negative controls, separate timing observations and semantic replay.
+Store/StoreProgress-inspired contracts are not a proved Lean refinement.

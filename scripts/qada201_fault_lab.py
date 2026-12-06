@@ -34,6 +34,7 @@ MAX_RECEIPT = 32_000_000
 SOURCE_PATHS = (
     "fixtures/qada201_protocol.json", "research/QADA201_PROTOCOL.md",
     "scripts/qada201_fault_lab.py", "scripts/qada201_diagnostics.py",
+    "tests/test_qada201.py",
     "src/qec_fault_lab.adb", "invariants/qec_recovery_gate.ads",
     "invariants/qec_recovery_gate.adb", "spark/qec_recovery.gpr",
     "codes/qec_proof_kernel.ads", "codes/qec_proof_kernel.adb",
@@ -118,20 +119,18 @@ def native(mode, rows):
     rows = tuple(rows)
     demand(len(rows) <= 20_000, "native batch exceeds bound")
     executable = str(BINARY.resolve(strict=True))
-    if mode == "initial":
-        argv = ["qec_fault_lab", "initial"]
-    elif mode == "retry":
-        argv = ["qec_fault_lab", "retry"]
-    elif mode == "gate":
-        argv = ["qec_fault_lab", "gate"]
-    else:
-        raise ValueError("unsupported native mode")
+    demand(mode in ("initial", "retry", "gate"), "unsupported native mode")
     width, alphabet = (3, "01") if mode == "gate" else (16, "012")
     demand(all(type(row) is str and len(row) == width
                and set(row) <= set(alphabet) for row in rows), "invalid native tape")
-    result = subprocess.run(argv, executable=executable, cwd=ROOT,
-                            input=line_bytes(rows), capture_output=True,
-                            check=True, shell=False, timeout=60)
+    options = dict(executable=executable, cwd=ROOT, input=line_bytes(rows),
+                   capture_output=True, check=True, shell=False, timeout=60)
+    if mode == "initial":
+        result = subprocess.run(["qec_fault_lab", "initial"], **options)
+    elif mode == "retry":
+        result = subprocess.run(["qec_fault_lab", "retry"], **options)
+    else:
+        result = subprocess.run(["qec_fault_lab", "gate"], **options)
     lines = result.stdout.decode("ascii").splitlines()
     demand(len(lines) == len(rows), "native row count mismatch")
     if mode != "gate":
@@ -305,9 +304,14 @@ def experiment():
                                 "accepted":accepted,
                                 "incorrect_acceptance":accepted and not record["candidate_matches"]})
     summary = summarize(records)
-    demand(summary["heldout"]["incorrect_acceptance"] == 0 and
-           summary["exhaustive"]["incorrect_acceptance"] == 0,
-           "incorrect result admitted")
+    for group in ("heldout", "exhaustive"):
+        demand(all(summary[group][key] == 0 for key in
+                   ("incorrect_acceptance", "ranked_incorrect_acceptance",
+                    "missed_exact", "false_refusal", "policy_disagreement")),
+               "exact recovery admission/control failed")
+    for cls in ("persistent", "checkpoint"):
+        demand(summary["by_class"][cls]["refused"] == PER_CLASS,
+               "unrecoverable negative control failed")
     demand(summary["exhaustive"]["detected"] == 396 and
            summary["exhaustive"]["recovered"] == 396, "exhaustive gate failed")
     observations = {"initial_native_ns":initial_ns,"oracle_ns":oracle_ns,
@@ -338,16 +342,26 @@ def summarize(records):
             out["false_alarms"] += suspect and not bad
             out["recovered"] += bad and accepted
             out["refused"] += not accepted
+            out["false_refusal"] += not bad and not accepted
+            out["ineffective_fault"] += r["class"] != "clean" and not bad
             out["incorrect_acceptance"] += fixed["incorrect_acceptance"]
+            out["ranked_incorrect_acceptance"] += ranked["incorrect_acceptance"]
             out["policy_disagreement"] += (accepted != ranked["accepted"])
             out["fixed_full_checks"] += fixed["full_lane_checks"]
             out["ranked_full_checks"] += ranked["full_lane_checks"]
             if bad:
                 out["fixed_first_checks"] += fixed["checks_to_first"]
                 out["ranked_first_checks"] += ranked["checks_to_first"]
+                out["ranked_improved"] += ranked["checks_to_first"] < fixed["checks_to_first"]
+                out["ranked_tied"] += ranked["checks_to_first"] == fixed["checks_to_first"]
+                out["ranked_worse"] += ranked["checks_to_first"] > fixed["checks_to_first"]
                 out["ranked_top_lane_hit"] += r["ranked_order"][0] in fixed["bad_lanes"]
                 out["fixed_top_lane_hit"] += 0 in fixed["bad_lanes"]
             out["significant_trials"] += any(x["significant"] for x in r["diagnostics"])
+        for metric in ("fixed_first_checks", "ranked_first_checks",
+                       "ranked_top_lane_hit", "fixed_top_lane_hit",
+                       "ranked_improved", "ranked_tied", "ranked_worse"):
+            out.setdefault(metric, 0)
         return dict(out)
     held = [r for r in records if r["class"] != "exhaustive"]
     result = {"heldout":count(held),"exhaustive":count(
@@ -356,7 +370,8 @@ def summarize(records):
     h = result["heldout"]
     result["primary_criterion_met"] = (
         h["ranked_first_checks"] < h["fixed_first_checks"]
-        and h["policy_disagreement"] == h["incorrect_acceptance"] == 0)
+        and h["policy_disagreement"] == h["incorrect_acceptance"]
+        == h["ranked_incorrect_acceptance"] == 0)
     return result
 
 
