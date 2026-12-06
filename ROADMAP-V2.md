@@ -492,6 +492,39 @@ DUAL_PROVED without a discharged bridge. A Lean-only result is a valid
 final disposition, not a failed port. Unqualified or unnecessary analytical
 implementations may remain deferred; preserve the theorem and its scope.
 
+## INV-TOMO-001 — THE ALGEBRAIC FAULT OBSERVATORY
+
+Cross-cutting research programme, additive to QADA-202–206 and
+LEAN-SPARK-001. See [research specification](research/INV-TOMO-001.md).
+Study persistent perturbations as diagnostic signals, not as evidence of
+self-stabilization. Compare conventional residual checks against independent
+positional, quadratic, projector, annihilation and temporal signatures.
+Detection, localization, recovery and convergence are separate claims.
+Preserve the original QADA-201 protocol and results; retrospective analysis
+and independently seeded prospective evaluation must be labelled separately.
+
+| Milestone | Additional research deliverable |
+| --- | --- |
+| QADA-202 | Exact signed perturbation invariants, finite-field parity/check signatures, triality/projector controls; Lean/SPARK scope mapping |
+| QADA-203 | Local route coverage, typed leakage and debt registers, unreachable and incomplete-topology witnesses |
+| QADA-204 | Bounded fault-signature collision and observability analysis, compare annihilation with conventional conflict checks |
+| QADA-205 | Compact signature representations, collision/coverage tradeoffs, equivalent-workload cost including verification |
+| QADA-206 | Integrate only qualified diagnostic paths, persistent perturbation counterexamples and exact-versus-bounded termination contracts |
+
+New reference snapshot: Quantum Sphaera source-only v5-r30, commit
+`83cf83c7033da8624f91e15d656455264ded70fe`, supplementary to (not replacing)
+QADA-200. H496 is conditional on its stated matrix premises; H416 rejects
+the tested self-stabilization hypothesis. OP1–OP5, C5 and C6/T2 remain open
+in the donor project. No physical interpretation is required for the
+computational experiments; do not infer closure or recovery from a zero
+signature or norm preservation. No donor source copied or executed.
+
+Acceptance is defined by the research specification: prespecified matched
+fault tapes and baselines, detection/localization denominators, signature
+collision inventory, explicit observability and stability counterexamples,
+exact admission maintained and measured costs. Negative findings are valid
+research dispositions; no promotion based on a smaller residual alone.
+
 ## 12. Common engineering and research rules
 
 - Native Ada/SPARK for authoritative bounded execution; Python stdlib and
