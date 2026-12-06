@@ -1,6 +1,6 @@
 # QADA-102 — The Toric Engine
 
-Candidate native GF(3) radius-one decoder, separate from existing decoders.
+Native GF(3) radius-one decoder released in [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0), separate from the earlier fixed and configurable decoders.
 QADA-101 algebra is reused. Source pins and attribution remain in
 [the QADA-101 manifest](../fixtures/qada101_sources.json); no new donor
 code or data is imported.
@@ -69,6 +69,10 @@ classify collisions, exercise all 144 nonidentity single-site errors plus
 identity on 3×3, all represented 2×2 keys, an inconsistent syndrome,
 scalar/OPT comparisons, and stabilizer/logical/unresolved residuals.
 
-Status: implementation candidate; exact-head native build and independent
-conformance CI required. No formal proof of this decoder, performance
-claim, hardware or threshold claim. QADA-103 addresses formal obligations.
+Status: merged via PR #13 and released in v1.0.0. The release records
+executed native and independent conformance evidence, including the 144
+nonidentity single-site errors on 3×3. [QADA-103](QADA103_PROOF_DISCIPLINE.md)
+documents separately discharged production primitive obligations; it is
+not a formal proof of the whole decoder. [QADA-106](QADA106_PERFORMANCE_OBSERVATORY.md)
+records scoped matched syndrome measurements. No general decoding,
+hardware or threshold claim.

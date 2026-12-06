@@ -23,7 +23,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [reference/qec/](reference/qec/) | Verbatim QEC documentation and labs |
 | [../research/](../research/) | New research proposals |
 | [../codes/](../codes/) | GF(3) finite-field source |
-| [../decode/](../decode/) | Native decoder boundary |
+| [Decoder capability index](../decode/README.md) | Current native/experimental decoders, domains and outstanding work |
 | [../invariants/](../invariants/) | SPARK-oriented invariant contracts |
 | [../fixtures/](../fixtures/) | Manifest and reference vectors |
 
@@ -44,8 +44,11 @@ Generation I is released as [v1.0.0 — The Verified Quantum Kernel](https://git
 The released native kernels and research lanes have separately documented
 execution, proof and experimental limits; the correlated decoder remains
 experimental. The archived QEC material is reference context, not a claim
-of complete native parity. New Generation II research is planned in
-[ROADMAP-V2.md](../ROADMAP-V2.md), not implemented by this documentation update.
+of complete native parity. Generation II is active on main through merged
+QADA-204 and INV-TOMO-002, with QADA-205 and QADA-206 still planned.
+See the [decoder capability index](../decode/README.md) and
+[active roadmap](../ROADMAP-V2.md). The resilience programme does not
+establish new general quantum decoding capabilities.
 
 
 - [QADA-102 — Native toric engine](QADA102_TORIC_ENGINE.md)

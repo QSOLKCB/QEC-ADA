@@ -2,12 +2,19 @@
 
 **Independent native Ada/SPARK implementation of selected, deterministic QEC kernels.**
 
-QEC-ADA is a new project, not a fork of QSOLKCB/QEC and not a declaration that the
-Python research programme has been ported. The initial deliverable contains a GF(3) mathematical kernel, a three-term
-syndrome demo, frozen reference documents, and a local browser UI. The next
-native phase adds a **fixed cyclic [[5,1,3]]₃ bounded coset-leader decoder**
-and an immutable-snapshot classical first-free routing pilot. These are bounded
-research implementations, not general QEC or full Strowger switching.
+QEC-ADA is an independent implementation, not a fork of QSOLKCB/QEC or a
+complete port of its Python research programme. Generation I delivered
+bounded native GF(3) qutrit decoding, configurable stabilizer and periodic
+toric code kernels, GF(2) CSS residual classification, exact algebra,
+scoped SPARK verification and reproducible evidence. Generation II extends
+these foundations with classical computational fault observation and
+recovery, Dixon algebra, finite-field tomography and guarded routing.
+
+The native decoder capabilities and their limits are indexed in
+[decode/README.md](decode/README.md). Classical computation faults and
+quantum error models remain separate: the new resilience experiments do
+not establish general quantum decoding, hardware fault tolerance or
+complete historical Python decoder equivalence.
 
 - **Reference:** [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC) at pinned commit
   `27bbc798c4e38138ca5b0fff70b15c3271a1917d`.
@@ -15,9 +22,13 @@ research implementations, not general QEC or full Strowger switching.
 - **Active research roadmap:** [Mission QEC-ADA II — The Self-Correcting Machine](ROADMAP-V2.md).
 - **Documentation:** [docs/README.md](docs/README.md), including the verbatim
   mirror in [docs/reference/qec/](docs/reference/qec/).
-- **Source layout:** `codes/` finite fields and fixed qutrit code; `decode/`
-  syndrome boundary; `routing/` deterministic selection; `invariants/`
-  verification contracts; `research/` proposed experiments.
+- **Source layout:** `codes/` exact algebra and bounded native decoders;
+  `decode/` single-check primitive and decoder capability index;
+  `routing/` classical selection, reservation and scheduling;
+  `invariants/` verification contracts; `spectral/` graph diagnostics;
+  `formal/` theorem traceability; `spark/` scoped proof targets;
+  `scripts/` independent oracles, research decoders and evidence tools;
+  `research/` research protocols and investigations.
 - **Fixtures:** `fixtures/qec_reference_manifest.json` records Git blob
   hashes of 103 preserved reference files; two support assets are explicitly
   excluded (see [reference note](docs/REFERENCE.md)).
@@ -403,8 +414,8 @@ See [proof scope and open obligations](docs/QADA103_PROOF_DISCIPLINE.md).
 
 ## QADA-104 — Correlated decoder (released experimental research)
 
-Native GF(2) CSS residual classification and deterministic paired
-joint-support candidate selection, with frozen Phase 1I comparison and
+Native GF(2) CSS residual classification with Python deterministic paired
+joint-support candidate selection, a frozen Phase 1I comparison and
 separate static-readout and index-pair noise experiments. The prespecified
 improvement criterion failed; the candidate is not a promoted decoder.
 See [protocol and limits](docs/QADA104_CORRELATED_DECODER.md).
@@ -424,35 +435,51 @@ The Linux observatory measures identical batches with full-output oracle
 parity, balanced trial order, kernel/prepare/process latency and post-exec
 VmHWM. See [protocol and limitations](docs/QADA106_PERFORMANCE_OBSERVATORY.md).
 
-## QADA-200 — The Bridge (implementation candidate)
+## QADA-200 — The Bridge (merged research milestone)
 
 Read-only structural QAM-inspired adapter, pinned source metadata and
 Lean theorem inventory. See [scope, reproduction and limitations](docs/QADA200_BRIDGE.md).
 
-## QADA-201 — The Self-Correcting Kernel (implementation candidate)
+## QADA-201 — The Self-Correcting Kernel (merged research milestone)
 
 Isolated native result-boundary fault laboratory, independent exact oracle,
 cryptanalysis-inspired diagnostics and bounded recovery gate. See
 [protocol and limits](docs/QADA201_SELF_CORRECTING_KERNEL.md).
 
-## QADA-202 — The Dixon Engine (implementation candidate)
+## QADA-202 — The Dixon Engine (merged research milestone)
 
 Native bounded signed tensor-product algebra, channel masks, scaled projectors
 and INV-TOMO-001 perturbation signatures. See [scope and reproduction](docs/QADA202_DIXON_ENGINE.md).
 
-## INV-TOMO-002 — The Kernel Intersection (candidate)
+## INV-TOMO-002 — The Kernel Intersection (merged research checkpoint)
 
 Standalone nine-trit signature research checkpoint before QADA-203. See
 [scope, evidence and reproduction](docs/INV-TOMO-002.md).
 
-## QADA-203 — The Hilbert Network (implementation candidate)
+## QADA-203 — The Hilbert Network (merged research milestone)
 
 Bounded two-clock channel addressing, deterministic graph routing, independent
 admission/release and INV-TOMO observability controls. See
 [scope and reproduction](docs/QADA203_HILBERT_NETWORK.md).
 
-## QADA-204 — The Zero-Divisor Router (implementation candidate)
+## QADA-204 — The Zero-Divisor Router (merged research milestone)
 
 Directed annihilation inventory, independently guarded scheduling, matched
-five-policy evaluation and exact bounded temporal reconstruction. See
-[scope and reproduction](docs/QADA204_ZERO_DIVISOR_ROUTER.md).
+five-policy evaluation and exact bounded temporal reconstruction. The
+preregistered annihilation-guided scheduling advantage criterion failed;
+ordinary load balancing remains the comparator, not an inferior policy.
+The temporal reconstruction experiment is a separate positive result for
+the specified cyclic GF(3) dynamics, not quantum logical-error recovery.
+See [scope and reproduction](docs/QADA204_ZERO_DIVISOR_ROUTER.md).
+
+## Development sequence
+
+Generation II remains active: QADA-205 (lossless representation and
+measured optimization) and QADA-206 (integrated resilient kernel and
+release qualification) are next. v2.0.0 is a candidate destination,
+not a published release. A later proposed Generation III will focus on
+native decoder unification, beyond-radius-one decoding, belief propagation,
+dynamic repeated-syndrome models and independently evaluated integration
+of the resilience machinery. It is not an active implementation roadmap.
+Finish and qualify Generation II first; Phase 1J and general decoder
+equivalence remain open. See [ROADMAP-V2.md](ROADMAP-V2.md).

@@ -2,7 +2,7 @@
 
 **Candidate destination: v2.0.0 — THE RESILIENT QUANTUM KERNEL**
 
-Status: proposed research programme, 2026-12-06. Seven scoped milestones,
+Status: active research programme, initiated 2026-12-06. Seven scoped milestones,
 QADA-200 through QADA-206. Version targets are proposals, not release
 commitments. No experiment or theorem is deemed established by this roadmap.
 
@@ -115,7 +115,13 @@ release or promotion. QADA-200 merged via PR #19 at `2db4e1fc894fd8410b7830288f1
 QADA-201 merged via PR #20 at `3293c264afb1903a5cc1c1f3d0aad7fd087f3339` ([fault laboratory](docs/QADA201_SELF_CORRECTING_KERNEL.md)).
 QADA-202 merged via PR #22 at `3e7ab9e5f4bfe5841b7fdb1e9d22d823f7302647` ([Dixon engine](docs/QADA202_DIXON_ENGINE.md)); INV-TOMO-002 merged via #23 at `2fac2fdc463a6f8295d6ab22dffc53edf1462f91`, with approved provenance correction #24 at `35ae5e12ef6c112035156040e9b7dde78442275e`.
 QADA-203 merged via PR #25 at `922890b989aa893cfce9c85fef1aa6f853c1f59a` ([Hilbert network](docs/QADA203_HILBERT_NETWORK.md)).
-QADA-204 is an implementation candidate ([zero-divisor router](docs/QADA204_ZERO_DIVISOR_ROUTER.md)); QADA-205–206 remain PLANNED. Donor execution, software reuse and theorem
+QADA-204 merged via PR #26 at `5ff2e684b2a6f68ee8893304204c0c10a235e817`
+([zero-divisor router](docs/QADA204_ZERO_DIVISOR_ROUTER.md)); QADA-205–206
+remain PLANNED. The annihilation-guided scheduling superiority criterion
+failed; retain the graph and experimental policy without promotion.
+Complete QADA-205, QADA-206 and owner-controlled v2.0.0 qualification
+before a proposed Generation III decoder programme. Phase 1J remains open;
+Generation II resilience is not general quantum decoding. Donor execution, software reuse and theorem
 refinement remain separately gated.
 
 ## 5. QADA-200 — THE BRIDGE
