@@ -166,3 +166,11 @@
 /tests/test_qada205.py @EmergentMonk
 /fixtures/qada205_protocol.json @EmergentMonk
 /docs/QADA205_COMPRESSION_DISCIPLINE.md @EmergentMonk
+
+# Integrated release candidate.
+/src/qec_resilient_cli.adb @EmergentMonk
+/invariants/qec_resilient_gate* @EmergentMonk
+/scripts/qada206* @EmergentMonk
+/tests/test_qada206.py @EmergentMonk
+/fixtures/qada206_protocol.json @EmergentMonk
+/docs/QADA206* @EmergentMonk

@@ -474,9 +474,9 @@ See [scope and reproduction](docs/QADA204_ZERO_DIVISOR_ROUTER.md).
 
 ## Development sequence
 
-Generation II remains active: QADA-205 (lossless representation and
-measured optimization) and QADA-206 (integrated resilient kernel and
-release qualification) are next. v2.0.0 is a candidate destination,
+Generation II remains active: QADA-205 is merged, and QADA-206 (integrated
+resilient kernel and release qualification) is the final implementation
+candidate. v2.0.0 is a candidate destination,
 not a published release. A later proposed Generation III will focus on
 native decoder unification, beyond-radius-one decoding, belief propagation,
 dynamic repeated-syndrome models and independently evaluated integration
@@ -484,8 +484,16 @@ of the resilience machinery. It is not an active implementation roadmap.
 Finish and qualify Generation II first; Phase 1J and general decoder
 equivalence remain open. See [ROADMAP-V2.md](ROADMAP-V2.md).
 
-## QADA-205 — The Compression Discipline (implementation candidate)
+## QADA-205 — The Compression Discipline (merged research milestone)
 
 Canonical lossless coefficient codecs, packed ternary observations, sparse
 Dixon multiplication and native temporal reconstruction with measured
 mixed-density costs. See [scope and reproduction](docs/QADA205_COMPRESSION_DISCIPLINE.md).
+
+## QADA-206 — The Resilient Quantum Kernel (v2.0.0 candidate)
+
+Opt-in integrated classical QEC execution, exact independent verification,
+bounded recovery, guarded routing and local transactional research replay.
+See [scope and reproduction](docs/QADA206_RESILIENT_QUANTUM_KERNEL.md) and
+[owner release qualification](docs/QADA206_RELEASE_AUDIT.md). No general
+quantum decoder or trusted-evidence authority is conferred.
