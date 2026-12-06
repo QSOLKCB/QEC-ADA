@@ -1,0 +1,61 @@
+{
+  "schema": "qec-ada.qada201.protocol.v1",
+  "seed": "qada201-heldout-v1",
+  "frames": 8,
+  "per_class": 100,
+  "classes": [
+    "clean",
+    "single",
+    "stale",
+    "wrong_index",
+    "drop",
+    "duplicate",
+    "periodic",
+    "burst",
+    "cancellation",
+    "persistent",
+    "checkpoint",
+    "serialization"
+  ],
+  "lanes": [
+    "arithmetic",
+    "gate",
+    "syndrome",
+    "routing",
+    "evidence"
+  ],
+  "widths": [
+    2,
+    4,
+    8,
+    4,
+    4
+  ],
+  "exhaustive": "9 inputs with first two trits varying, remaining 14 zero; every one of 22 output positions, both nonzero GF(3) deltas, one frame",
+  "diagnostics": {
+    "symbol": "per-lane GF(3) checksum delta nonzero -> 1",
+    "null": "exact permutations of the eight binary symbols preserving frequency; supplementary conditioning on number of transitions for spectral score",
+    "lags": [
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      "frequency",
+      "IC",
+      "Kasiski",
+      "Friedman",
+      "runs",
+      "Markov",
+      "spectral"
+    ],
+    "family_tests": 35,
+    "alpha": "1/20",
+    "rank": "ascending minimum exact permutation p, descending nonzero count, ascending lane id; ranking exploratory irrespective of significance",
+    "threshold": "Bonferroni over 35 metrics; no statistical authority",
+    "windows": 8
+  },
+  "primary": "strict reduction in sum of lane checks through first exact mismatch over heldout detected corrupted initial outputs, with identical final acceptance and no increase in incorrect acceptance; no claim of end-to-end speedup",
+  "max_retries": 1,
+  "scope": "synthetic result-boundary faults in native GF3, SUM, cached/OPT syndrome, first-free selection and serialized metadata; not arbitrary internal faults, decoder recovery, hardware or security ledger"
+}
