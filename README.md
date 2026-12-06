@@ -423,3 +423,8 @@ per Pauli component), retaining scalar and previous cached-vector paths.
 The Linux observatory measures identical batches with full-output oracle
 parity, balanced trial order, kernel/prepare/process latency and post-exec
 VmHWM. See [protocol and limitations](docs/QADA106_PERFORMANCE_OBSERVATORY.md).
+
+## QADA-200 — The Bridge (implementation candidate)
+
+Read-only structural QAM-inspired adapter, pinned source metadata and
+Lean theorem inventory. See [scope, reproduction and limitations](docs/QADA200_BRIDGE.md).
