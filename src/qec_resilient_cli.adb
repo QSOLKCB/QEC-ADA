@@ -93,8 +93,8 @@ procedure QEC_Resilient_CLI is
          V : T.Vector;
       begin
          for I in X'Range loop
-            X (I) := Trit (Data (I));
-            Z (I) := Trit (Data (18 + I));
+            X (I) := QEC_Toric.Trit (Trit (Data (I)));
+            Z (I) := QEC_Toric.Trit (Trit (Data (18 + I)));
             A (I - 1) := Long_Long_Integer (X (I));
             B (31 + I) := Long_Long_Integer (Z (I));
          end loop;
@@ -106,7 +106,7 @@ procedure QEC_Resilient_CLI is
             Product := D.Multiply (A, B);
          end if;
          for I in S'Range loop
-            V (I - 1) := S (I);
+            V (I - 1) := T.P.Trit (S (I));
          end loop;
          for I in 0 .. 45 loop
             V (18 + I) := T.P.Trit (Product (I) mod 3);
