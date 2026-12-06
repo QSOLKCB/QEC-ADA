@@ -130,3 +130,12 @@
 /tests/test_qada202.py @EmergentMonk
 /fixtures/qada202_protocol.json @EmergentMonk
 /docs/QADA202_DIXON_ENGINE.md @EmergentMonk
+
+# Kernel intersection and bounded tomography.
+/codes/qec_tomo* @EmergentMonk
+/src/qec_tomo_cli.adb @EmergentMonk
+/scripts/inv_tomo002.py @EmergentMonk
+/tests/test_inv_tomo002.py @EmergentMonk
+/fixtures/inv_tomo002_protocol.json @EmergentMonk
+/research/INV-TOMO-002.md @EmergentMonk
+/docs/INV-TOMO-002.md @EmergentMonk

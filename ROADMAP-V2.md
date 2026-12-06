@@ -238,6 +238,17 @@ zero-divisor and nonassociativity witnesses; at least 1,000 seeded mixed
 products; reject out-of-range coefficients/overflow and invalid dimensions.
 No claim of associativity, division algebra or general lossless compression.
 
+## INV-TOMO-002 — THE KERNEL INTERSECTION
+
+Owner-directed standalone implementation checkpoint after QADA-202 and
+before QADA-203. See [protocol](research/INV-TOMO-002.md) and
+[implementation](docs/INV-TOMO-002.md). Preserve QADA-202's original
+experiment, oracle, sources and receipts. Compare the nine-row reduced
+legacy stack with the nine-trit GF(81) quadratic signature, exact
+rank/nullity, complete weight-one/two/three fault catalog, collision and
+alias witnesses, conditional localization and matched costs. No
+signature may confer recovery authority. Hilbert network remains planned.
+
 ## 8. QADA-203 — THE HILBERT NETWORK
 
 **Question:** Is the donor's two-clock/selector addressing useful as a

@@ -551,3 +551,34 @@ jobs:
           path: evidence/qada202/
           if-no-files-found: error
           retention-days: 30
+
+  inv-tomo002-kernel-intersection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Verify native field, fault catalogs and matched costs
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qec_ada.gpr qec_tomo_cli.adb -cargs:Ada -O2
+          test -x build/bin/qec_tomo_cli
+          python3 -m unittest discover -s tests -p test_inv_tomo002.py -v
+          mkdir -p evidence/inv-tomo002
+          python3 scripts/inv_tomo002.py create evidence/inv-tomo002/receipt.json --observations evidence/inv-tomo002/observations.json
+          python3 scripts/inv_tomo002.py verify evidence/inv-tomo002/receipt.json
+          sha256sum evidence/inv-tomo002/*.json
+      - name: Retain kernel-intersection evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inv-tomo002-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/inv-tomo002/
+          if-no-files-found: error
+          retention-days: 30

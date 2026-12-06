@@ -1,9 +1,9 @@
 -- SPDX-License-Identifier: MPL-2.0
 package body QEC_Tomo is
    subtype Digit_Index is Natural range 0 .. 8;
-   type Digits is array (Digit_Index) of P.Trit;
+   type Trit_Row is array (Digit_Index) of P.Trit;
    type Field_Digits is array (Natural range 0 .. 3) of P.Trit;
-   type Columns is array (Method, Channel) of Digits;
+   type Columns is array (Method, Channel) of Trit_Row;
 
    function Expand (A : Field_Element) return Field_Digits is
       R : Field_Digits;
@@ -72,14 +72,14 @@ package body QEC_Tomo is
 
    Table : constant Columns := Prepare;
 
-   procedure Add (S : in out Digits; I : Channel; D : P.Trit; M : Method) is
+   procedure Add (S : in out Trit_Row; I : Channel; D : P.Trit; M : Method) is
    begin
       for R in 0 .. Width (M) - 1 loop
          S (R) := P.Accumulate (S (R), Table (M, I) (R), D);
       end loop;
    end Add;
 
-   function Pack (S : Digits; M : Method) return Key is
+   function Pack (S : Trit_Row; M : Method) return Key is
       V : Key := 0;
    begin
       for R in reverse 0 .. Width (M) - 1 loop
@@ -89,7 +89,7 @@ package body QEC_Tomo is
    end Pack;
 
    function Signature (X : Vector; M : Method) return Key is
-      S : Digits := (others => 0);
+      S : Trit_Row := (others => 0);
    begin
       for I in Channel loop
          if X (I) /= 0 then
@@ -100,7 +100,7 @@ package body QEC_Tomo is
    end Signature;
 
    function Sparse (F : Fault_List; M : Method) return Key is
-      S : Digits := (others => 0);
+      S : Trit_Row := (others => 0);
    begin
       if F'Length > 3 then
          raise Constraint_Error with "bounded sparse probe";
