@@ -113,3 +113,12 @@
 /tests/test_qada200.py @EmergentMonk
 /docs/QADA200_BRIDGE.md @EmergentMonk
 /research/QADA200_SOURCE_QUALIFICATION.md @EmergentMonk
+
+# QADA-201 fault research and recovery admission.
+/fixtures/qada201_protocol.json @EmergentMonk
+/research/QADA201_PROTOCOL.md @EmergentMonk
+/src/qec_fault_lab.adb @EmergentMonk
+/invariants/qec_recovery_gate.* @EmergentMonk
+/scripts/qada201* @EmergentMonk
+/tests/test_qada201.py @EmergentMonk
+/docs/QADA201_SELF_CORRECTING_KERNEL.md @EmergentMonk
