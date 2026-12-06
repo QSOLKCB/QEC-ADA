@@ -9,6 +9,8 @@ on:
       - 'src/qec_fault_lab.adb'
       - 'scripts/qada105_trust.py'
       - 'src/qec_trust_cli.adb'
+      - 'codes/qec_dixon*'
+      - 'src/qec_dixon_cli.adb'
       - 'codes/qec_gate_step.*'
       - 'codes/qec_proof_kernel.*'
       - 'codes/qec_linear_gf3.*'
@@ -129,5 +131,26 @@ jobs:
         with:
           name: qada201-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada201-proof/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing Dixon scalar primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada202-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada202-proof/source.txt
+          sha256sum codes/qec_dixon_primitives.ad[sb] spark/qec_dixon.gpr >> evidence/qada202-proof/source.txt
+          gnatprove --version > evidence/qada202-proof/tool.txt
+          gnatprove -P spark/qec_dixon.gpr -u qec_dixon_primitives.adb \
+            --mode=all --level=2 --report=all --checks-as-errors=on \
+            --warnings=error --output=oneline -f 2>&1 | tee evidence/qada202-proof/report.txt
+
+      - name: Retain Dixon proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada202-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada202-proof/
           if-no-files-found: warn
           retention-days: 30
