@@ -147,3 +147,12 @@
 /tests/test_qada203.py @EmergentMonk
 /fixtures/qada203_protocol.json @EmergentMonk
 /docs/QADA203_HILBERT_NETWORK.md @EmergentMonk
+
+# Zero-divisor router and temporal reconstruction.
+/routing/qec_zero_router* @EmergentMonk
+/src/qec_zero_router_cli.adb @EmergentMonk
+/scripts/qada204_router.py @EmergentMonk
+/tests/test_qada204.py @EmergentMonk
+/fixtures/qada204_protocol.json @EmergentMonk
+/research/QADA204_PROTOCOL.md @EmergentMonk
+/docs/QADA204_ZERO_DIVISOR_ROUTER.md @EmergentMonk

@@ -450,3 +450,9 @@ Standalone nine-trit signature research checkpoint before QADA-203. See
 Bounded two-clock channel addressing, deterministic graph routing, independent
 admission/release and INV-TOMO observability controls. See
 [scope and reproduction](docs/QADA203_HILBERT_NETWORK.md).
+
+## QADA-204 — The Zero-Divisor Router (implementation candidate)
+
+Directed annihilation inventory, independently guarded scheduling, matched
+five-policy evaluation and exact bounded temporal reconstruction. See
+[scope and reproduction](docs/QADA204_ZERO_DIVISOR_ROUTER.md).
