@@ -1,0 +1,9 @@
+project QEC_Tomo is
+   for Languages use ("Ada");
+   for Source_Dirs use ("../codes");
+   for Source_Files use ("qec_tomo_primitives.ads", "qec_tomo_primitives.adb");
+   for Object_Dir use "../build/spark-tomo";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022");
+   end Compiler;
+end QEC_Tomo;

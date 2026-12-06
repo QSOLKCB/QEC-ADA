@@ -336,3 +336,10 @@ higher-weight kernel controls remain mandatory; no zero signature or
 annihilation relation confers correction or routing authority. Preserve
 QADA-201 evidence and sealed QADA-200 theorem registry. Scoped scalar
 proofs do not establish a full multiplication or refinement theorem.
+
+## INV-TOMO-002
+
+Preserve QADA-202 original blobs and evidence. Distinguish detection,
+uniqueness within a declared fault catalog, higher-weight aliases and
+independent admission. No signature or lookup alone authorizes recovery.
+Report actual rank, collisions and measured equivalent-workload costs.

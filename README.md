@@ -439,3 +439,8 @@ cryptanalysis-inspired diagnostics and bounded recovery gate. See
 
 Native bounded signed tensor-product algebra, channel masks, scaled projectors
 and INV-TOMO-001 perturbation signatures. See [scope and reproduction](docs/QADA202_DIXON_ENGINE.md).
+
+## INV-TOMO-002 — The Kernel Intersection (candidate)
+
+Standalone nine-trit signature research checkpoint before QADA-203. See
+[scope, evidence and reproduction](docs/INV-TOMO-002.md).
