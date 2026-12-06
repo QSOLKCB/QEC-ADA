@@ -96,7 +96,34 @@ def native(mode,rows):
     n=str(len(rows))
     # Closed mode allowlist, count is derived solely from bounded batch size.
     start=time.perf_counter_ns()
-    p=subprocess.run(["qec_codec_cli",mode,n],**opts)
+    if mode=="dense":
+        p=subprocess.run(["qec_codec_cli","dense",n],**opts)
+    elif mode=="sparse":
+        p=subprocess.run(["qec_codec_cli","sparse",n],**opts)
+    elif mode=="masked":
+        p=subprocess.run(["qec_codec_cli","masked",n],**opts)
+    elif mode=="adaptive":
+        p=subprocess.run(["qec_codec_cli","adaptive",n],**opts)
+    elif mode=="decode_dense":
+        p=subprocess.run(["qec_codec_cli","decode_dense",n],**opts)
+    elif mode=="decode_sparse":
+        p=subprocess.run(["qec_codec_cli","decode_sparse",n],**opts)
+    elif mode=="decode_masked":
+        p=subprocess.run(["qec_codec_cli","decode_masked",n],**opts)
+    elif mode=="decode_adaptive":
+        p=subprocess.run(["qec_codec_cli","decode_adaptive",n],**opts)
+    elif mode=="scalar":
+        p=subprocess.run(["qec_codec_cli","scalar",n],**opts)
+    elif mode=="opt":
+        p=subprocess.run(["qec_codec_cli","opt",n],**opts)
+    elif mode=="packed":
+        p=subprocess.run(["qec_codec_cli","packed",n],**opts)
+    elif mode=="reconstruct":
+        p=subprocess.run(["qec_codec_cli","reconstruct",n],**opts)
+    elif mode=="decode_trits":
+        p=subprocess.run(["qec_codec_cli","decode_trits",n],**opts)
+    else:
+        p=subprocess.run(["qec_codec_cli","decode_key",n],**opts)
     elapsed=time.perf_counter_ns()-start
     lines=p.stdout.decode("ascii").splitlines()
     fields={}
