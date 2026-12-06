@@ -64,7 +64,7 @@ procedure QEC_Resilient_CLI is
       end Change;
    begin
       case F is
-         when Single | Persistent | Checkpoint | Stale => Change (0, 1);
+         when Single | Persistent | Checkpoint => Change (0, 1);
          when Cancellation =>
             Change (0, 1); Change (1, 2);
          when Combined_Kernel =>
@@ -84,6 +84,7 @@ procedure QEC_Resilient_CLI is
       N : H.Network;
       Line : String (1 .. 140);
       Last, Count : Natural := 0;
+      Previous : T.Vector := [others => 0];
 
       function Compute (Data : Input; Use_OPT : Boolean) return T.Vector is
          X, Z : QEC_Toric.Vector (1 .. 18);
@@ -188,7 +189,16 @@ procedure QEC_Resilient_CLI is
                   raise Constraint_Error;
                end if;
             end loop;
-            Mutate (V, F);
+            declare
+               Original : constant T.Vector := V;
+            begin
+               if F = Stale then
+                  V := Previous;
+               else
+                  Mutate (V, F);
+               end if;
+               Previous := Original;
+            end;
             Scalar_Miss := T.Signature (V, T.Scalar) = T.Signature (Expected, T.Scalar);
             Combined_Miss := T.Signature (V, T.Combined) = T.Signature (Expected, T.Combined);
             Quadratic_Miss := T.Signature (V, T.Quadratic) = T.Signature (Expected, T.Quadratic);
