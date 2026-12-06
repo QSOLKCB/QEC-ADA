@@ -30,7 +30,7 @@ procedure QEC_Hilbert_CLI is
          end loop;
          New_Line;
       end loop;
-      Put_Line (Integer'Image (Back_Mask (0)) & Integer'Image (Back_Mask (3)));
+      Put_Line (Integer'Image (Back_Mask (0)) & " " & Integer'Image (Back_Mask (3)));
    end Clocks;
 
    procedure Run is
