@@ -5,7 +5,7 @@ package QEC_Codec_Primitives with SPARK_Mode => On is
    subtype Occupancy is Natural range 0 .. 64;
    subtype Byte_Count is Positive range 4 .. 260;
    function Bias (V : Coefficient) return Encoded
-     with Global => null, Post => Bias'Result = V + 1_000_000;
+     with Global => null, Post => Long_Long_Integer (Bias'Result) = V + 1_000_000;
    function Unbias (V : Encoded) return Coefficient
      with Global => null, Post => Unbias'Result = Long_Long_Integer (V) - 1_000_000;
    function Dense_Size return Byte_Count is (196);

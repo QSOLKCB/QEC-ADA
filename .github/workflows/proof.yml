@@ -13,6 +13,10 @@ on:
       - 'codes/qec_tomo*'
       - 'routing/qec_hilbert*'
       - 'routing/qec_zero_router*'
+      - 'codes/qec_codec*'
+      - 'codes/qec_dixon_opt*'
+      - 'codes/qec_temporal*'
+      - 'src/qec_codec_cli.adb'
       - 'src/qec_zero_router_cli.adb'
       - 'src/qec_hilbert_cli.adb'
       - 'src/qec_tomo_cli.adb'
@@ -214,5 +218,26 @@ jobs:
         with:
           name: qada204-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada204-proof/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Prove executing codec scalar primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada205-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada205-proof/source.txt
+          sha256sum codes/qec_codec_primitives.ad[sb] spark/qec_codec.gpr >> evidence/qada205-proof/source.txt
+          gnatprove --version > evidence/qada205-proof/tool.txt
+          gnatprove -P spark/qec_codec.gpr -u qec_codec_primitives.adb \
+            --mode=all --level=2 --report=all --checks-as-errors=on \
+            --warnings=error --output=oneline -f 2>&1 | tee evidence/qada205-proof/report.txt
+
+      - name: Retain codec proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada205-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada205-proof/
           if-no-files-found: warn
           retention-days: 30
