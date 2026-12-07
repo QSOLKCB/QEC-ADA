@@ -1,0 +1,76 @@
+{
+  "schema": "qada307-protocol-v1",
+  "baseline": "d5a4a9bf5c9c0baad5face72075f162a65714f8f",
+  "baseline_tree": "a42dfc97ebfbcf7d16d743cf9eff2b739be2f7dd",
+  "seed": "qada307-qualification-v1",
+  "per_class": 100,
+  "classes": [
+    "clean",
+    "single",
+    "cancel",
+    "combined_kernel",
+    "quadratic_kernel",
+    "persistent",
+    "checkpoint",
+    "codec",
+    "temporal",
+    "blocked",
+    "guard",
+    "stale"
+  ],
+  "groups": [
+    "clean",
+    "recurring",
+    "correlated",
+    "unseen",
+    "ambiguous",
+    "stale",
+    "corrupt",
+    "poisoned",
+    "missing",
+    "noisy"
+  ],
+  "policies": [
+    "fixed",
+    "recurrence",
+    "history",
+    "markov",
+    "hmm",
+    "raw",
+    "structural_commuting",
+    "structural"
+  ],
+  "candidate": "raw",
+  "passes": 4,
+  "bootstrap": {
+    "unit": "fault_class",
+    "replicates": 512,
+    "seed": "qada307-bootstrap-v1"
+  },
+  "expected": {
+    "cases": 1200,
+    "accepted_per_policy": 800,
+    "refused_per_policy": 400,
+    "wrong_accepted": 0
+  },
+  "promotion": {
+    "candidate_work": "strictly lower aggregate and positive lower paired class-bootstrap 95% bound",
+    "timing": "report four alternating passes and shared overhead; no automatic performance promotion",
+    "authority": "NONE"
+  },
+  "frozen_blobs": {
+    "scripts/qada300_persistence.py": "ca8bb37a0903d1cba2586fcde0581a6c42ed53a3",
+    "scripts/qada301_compensator.py": "df43c898c9928358dc40fcbd1245f2d46b6aa1d5",
+    "scripts/qada302_dirac_bridge.py": "c33635a0d3ff1bc702d9f27f8963668021f5dc1c",
+    "scripts/qada303_archive.py": "a8c2a0e03032f806fb9ebdf0911b8477a303c5a2",
+    "scripts/qada304_hidden_state.py": "e13ad27739042d6d5df8b15ec91dd32cd3e5a420",
+    "scripts/qada305_newton.py": "e75455698d2aac42b1d2497871b0b1d06b60458a",
+    "scripts/qada306_adaptive.py": "b0000ab10e79c4ea21adc60f8d12f5dad88529f9",
+    "scripts/qada206_integrated.py": "594919499b07920c07b3b9a0acbf76e3239546b5",
+    "invariants/qec_adaptive_gate.ads": "664d4d32f0b909bf7518a723bbff0f1ac6da01ee",
+    "invariants/qec_adaptive_gate.adb": "78a8fb06737dee3141d86e0a1ff9ffa86ba3855f",
+    "src/qec_adaptive_cli.adb": "88c71bd8e360b5b9a19e56fe691f5571815738ce",
+    "src/qec_resilient_cli.adb": "b72b1e47ccddd5ec44843b3cdef704d5bb76ce61",
+    "fixtures/qada206_protocol.json": "b2f6cb936a9ab9fe5c83563c60ecea88e3f0830e"
+  }
+}
