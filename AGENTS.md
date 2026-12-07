@@ -497,3 +497,12 @@ Compare actual native and unskipped traces, independent logical outcomes,
 work counters and measured resource observations separately. Preserve
 negative results; defer joint priors, OSD and adaptive schedules. No
 new formal proof or speedup claim without independent evidence.
+
+## QADA-402 joint decoder boundary
+
+Keep QADA-400/401 and excavation sources unchanged. Joint Pauli cost
+vectors, exact additive syndrome checks, bounded affine search and
+stabilizer-coset ambiguity/refusal. Independent weighted small oracle,
+logical evaluator and full native/reference message parity. Never infer
+global optimality or logical success from bounded candidate search.
+Preserve negative owner results, report missed ambiguity and no promotion.
