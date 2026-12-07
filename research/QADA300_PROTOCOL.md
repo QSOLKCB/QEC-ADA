@@ -39,8 +39,20 @@ periodic processes; period 7 is out of range. Cohort results are conditional
 on the specified generator and deterministic sample, not population estimates.
 No diagnostic authority, no decoder, native Ada, formal proof, donor code
 execution, persistence database or continuous refinement in this milestone.
-Receipts bind local source bytes, protocol, release baseline and complete
-tapes/results; verify regenerates all bytes. This is semantic replay of
-the implementation, not independent proof of the generator or algorithm.
+Receipt schema v2 (unchanged v1 experiment) binds the exact Git commit/tree,
+committed source bytes, protocol, release baseline, input identity, workload
+and full results. A clean match of the listed source files is required, not
+of unrelated working-tree paths. The executing module is checked against its
+compiled source at load, and identities are checked before and after
+computation and immediately before linking. This assumes an ordinary trusted
+local checkout and interpreter, not protection from hostile concurrent
+processes or transient changes restored between checks.
+Semantic replay requires the recorded checkout and identical canonical
+results. Historical environment metadata is descriptive, not independently
+authenticated; test and proof status do not claim execution by the receipt.
 Independent brute-force tests check small hand fixtures and selected null
-counts. Owner qualification and exact CI head are external receipt context.
+counts. Owner qualification and CI remain separate evidence. Publication
+uses a synchronized temporary file, no-overwrite link and parent-directory
+fsync; directory-sync failure after linking explicitly reports publication
+with unconfirmed durability, and temporary cleanup failure is a warning.
+Use a local filesystem supporting hard links and directory fsync.

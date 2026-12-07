@@ -1,6 +1,6 @@
 # MISSION QEC-ADA II — THE SELF-CORRECTING MACHINE
 
-**Candidate destination: v2.0.0 — THE RESILIENT QUANTUM KERNEL**
+**Released: v2.0.0 — THE RESILIENT QUANTUM KERNEL**
 
 Status: completed and released as [v2.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0), 2026-12-06. Historical research programme. See [Generation III](ROADMAP-V3.md) and [deferred Generation IV](ROADMAP-V4.md). Seven scoped milestones,
 QADA-200 through QADA-206. Version targets are proposals, not release

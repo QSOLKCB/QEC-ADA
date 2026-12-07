@@ -29,8 +29,10 @@ The diagram above describes the original bootstrap composition. Native
 CLIs now also expose bounded fixed/configurable qutrit and periodic toric
 decoders, binary CSS residual classification and separate Generation II
 research executables. See the [decoder capability index](../decode/README.md)
-for exact domains and [active roadmap](../ROADMAP-V2.md) for classical
-fault observation, recovery, algebraic addressing and guarded routing.
+for exact domains, the [completed Generation II roadmap](../ROADMAP-V2.md)
+for classical fault observation, recovery, algebraic addressing and guarded
+routing, and the [active Generation III roadmap](../ROADMAP-V3.md) for
+persistence research. Advanced decoding is deferred to [Generation IV](../ROADMAP-V4.md).
 The GUI remains a separate JavaScript demonstration and documentation
 browser; it is not a general native decoder interface.
 
