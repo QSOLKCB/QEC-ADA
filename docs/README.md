@@ -71,3 +71,5 @@ establish new general quantum decoding capabilities.
 - [QADA-105 — Trusted evidence kernel](QADA105_TRUSTED_EVIDENCE.md)
 
 - [QADA-106 — Performance observatory](QADA106_PERFORMANCE_OBSERVATORY.md)
+
+- [QADA-402 — The Joint Decoder](QADA402_JOINT_DECODER.md)

@@ -52,3 +52,8 @@ Do not claim that the excavation itself implements or qualifies native BP.
 QADA-401 v3.2.0 implementation candidate: [protocol](research/QADA401_PROTOCOL.md)
 and [guide](docs/QADA401_BELIEF_PROPAGATION.md). Fixed sparse split-CSS
 flooding and separate exact-dependency reuse; qualification pending.
+
+QADA-402 v3.3.0 candidate: [joint Pauli protocol](research/QADA402_PROTOCOL.md)
+and [implementation guide](docs/QADA402_JOINT_DECODER.md). Preserve
+[QADA-401 owner results](research/QADA401_OWNER_RESULTS.md); qualify
+bounded search and ambiguity independently. No promotion.
