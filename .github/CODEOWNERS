@@ -290,3 +290,12 @@
 /research/QADA405_PROTOCOL.md @EmergentMonk
 /docs/QADA405_PERSISTENT_DECODER.md @EmergentMonk
 /.github/workflows/qada405.yml @EmergentMonk
+
+/scripts/qada406_qualify.py @EmergentMonk
+/tests/test_qada406.py @EmergentMonk
+/fixtures/qada406_protocol.json @EmergentMonk
+/research/QADA406_PROTOCOL.md @EmergentMonk
+/research/QADA405_OWNER_RESULTS.md @EmergentMonk
+/docs/QADA406_ADAPTIVE_DECODER.md @EmergentMonk
+/qec_release.gpr @EmergentMonk
+/.github/workflows/qada406.yml @EmergentMonk

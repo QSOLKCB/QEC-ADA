@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'spark/**'
+      - 'dec/qec_history_cost.*'
+      - 'dec/qec_history_cost_probe.adb'
+      - 'qec_release.gpr'
       - 'scripts/qada307_qualify.py'
       - 'fixtures/qada307_protocol.json'
       - 'tests/test_qada307.py'
@@ -285,5 +288,25 @@ jobs:
         with:
           name: qada306-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada306-proof/
+          if-no-files-found: error
+          retention-days: 30
+
+
+      - name: Prove QADA-406 history block cost primitives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada406-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada406-proof/source.txt
+          sha256sum dec/qec_history_cost.ad[sb] spark/qec_history_cost.gpr >> evidence/qada406-proof/source.txt
+          gnatprove --version > evidence/qada406-proof/tool.txt
+          gnatprove -P spark/qec_history_cost.gpr -u qec_history_cost.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f 2>&1 | tee evidence/qada406-proof/report.txt
+
+      - name: Retain scoped history cost proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada406-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada406-proof/
           if-no-files-found: error
           retention-days: 30

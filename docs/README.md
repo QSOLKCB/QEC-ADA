@@ -79,3 +79,5 @@ establish new general quantum decoding capabilities.
 - [QADA-404 — The Correlation Engine](QADA404_CORRELATION_ENGINE.md)
 
 - [QADA-405 — The Persistent Decoder](QADA405_PERSISTENT_DECODER.md)
+
+- [QADA-406 — The Adaptive Quantum Decoder](QADA406_ADAPTIVE_DECODER.md)

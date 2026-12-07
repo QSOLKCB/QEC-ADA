@@ -1,0 +1,58 @@
+name: QADA-406 adaptive qualification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  adaptive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Install native tools (CI only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild time
+      - name: Build frozen joint workers and run adaptive controls
+        run: |
+          set -euo pipefail
+          python3 scripts/qada_opt_workers.py
+          gprbuild -p -f -P qec_ada.gpr qec_joint_cli.adb -cargs:Ada -O2 -gnata
+          gprbuild -p -f -P qec_opt.gpr qec_joint_batch.adb -cargs:Ada -O2 -gnata
+          gprbuild -p -f -P qec_release.gpr -cargs:Ada -O2 -gnata
+          test -x build/bin/qec_history_cost_probe
+          test -x build/bin/qec_joint_cli
+          test -x build/bin/qec_joint_batch
+          test "$(bun --version)" = "1.4.5"
+          python3 -m unittest discover -s tests -p test_qada406.py -v
+      - name: Execute and replay adaptive qualification
+        run: |
+          set -euo pipefail
+          mkdir -m 700 -p evidence/qada406
+          python3 scripts/qada406_qualify.py create evidence/qada406/receipt.json
+          python3 scripts/qada406_qualify.py verify evidence/qada406/receipt.json
+          git rev-parse HEAD HEAD^{tree} > evidence/qada406/environment.txt
+          bun --version >> evidence/qada406/environment.txt
+          gnat --version >> evidence/qada406/environment.txt
+          gprbuild --version >> evidence/qada406/environment.txt
+          sha256sum build/bin/qec_joint_cli build/bin/qec_joint_batch build/bin/qec_history_cost_probe >> evidence/qada406/environment.txt
+          (cd evidence/qada406 && sha256sum receipt.json environment.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain adaptive evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada406-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada406/
+          if-no-files-found: error
+          retention-days: 30
