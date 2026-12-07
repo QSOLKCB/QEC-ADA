@@ -102,7 +102,17 @@ class Decoder:
         require(policy in POLICIES,"geometry policy")
         pairs=(() if policy=="pool_independent" else self.geometry.pairs
                if policy=="pool_geometry" else self.geometry.scrambled())
-        require(type(pool) is tuple and pool==tuple(sorted(set(pool))),"canonical candidate pool")
+        p,n,m,t=st.admit(self.code,obs)
+        width=t*(n+m)
+        # Fixed bounded search: event lane + seven BP proposals +
+        # zero/single-event temporal lane + at most 33 affine proposals.
+        limit=1+t*(n+n*(n-1)//2)*(p*p-1)+7+1+t*(n*(p*p-1)+m*(p-1))+33
+        require(type(pool) is tuple and len(pool)<=limit and
+                all(type(v) is tuple and len(v)==width for v in pool),
+                "candidate pool capacity or shape")
+        for v in pool:
+            digits(v,width,p*p)
+        require(pool==tuple(sorted(set(pool))),"canonical candidate pool")
         ranked=[]
         for states in pool:
             value,correction=cost(self.code,obs,states,pairs)

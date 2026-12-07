@@ -122,8 +122,11 @@ class GeometryTests(unittest.TestCase):
         for policy in geo.POLICIES:
             r,_=decoder.select(obs,pool,policy)
             self.assertEqual((r.status,r.correction),("UNRESOLVED",None))
-        with self.assertRaises(ValueError):
-            decoder.select(obs,((0,)*4+(3,)+(0,)*7,),"pool_geometry")
+        valid=st.Observation(((0,0),(0,0)),(0,0))
+        with self.assertRaisesRegex(ValueError,"infeasible history"):
+            decoder.select(valid,((0,)*4+(3,)+(0,)*3,),"pool_geometry")
+        with self.assertRaisesRegex(ValueError,"capacity"):
+            decoder.select(valid,((0,)*8,)*10000,"pool_geometry")
 
     def test_invariant_falsification_controls(self):
         r=ev.finite_controls()

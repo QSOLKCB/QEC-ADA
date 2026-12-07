@@ -79,6 +79,7 @@ def analyze():
         invalid=previous.impossible_terminal(code)
         contradiction=(st.Observation(((0,)*len(code.rows),)*horizon,invalid)
                        if invalid is not None else None)
+        require(contradiction not in keys,"impossible terminal in physical cohort")
         requested=keys+((contradiction,) if contradiction is not None else ())
         work=Counter()
         time_record={"prepare_ns":time.perf_counter_ns()-start,

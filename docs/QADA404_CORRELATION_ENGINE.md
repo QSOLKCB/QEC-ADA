@@ -92,3 +92,7 @@ uv run --no-project python -m unittest discover -s tests -p test_qada404.py -v
 No new Ada kernel, circuit faults, temporal correlation calibration,
 arbitrary overlapping graph model, hardware threshold, formal proof,
 or generalization beyond these fixed families is claimed.
+
+The shared pool is bounded by the declared event inventory plus the
+frozen temporal candidate budget; invalid histories, spectator states,
+noncanonical ordering and oversized candidate pools fail closed.
