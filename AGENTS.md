@@ -427,3 +427,13 @@ common-Git-directory qada303-source.lock advisory flock. Never claim that
 ordinary noncooperating Git commands or editors are intercepted. Preserve
 committed artifacts and report observed postcommit drift explicitly.
 Keep the independent logical-tape reference matcher separate from describe.
+
+## QADA-304 hidden-state boundary
+
+Use only replay-admitted historical training groups, never evaluation labels.
+Distinguish supervised synthetic latent symbols from physical faults, and
+UNKNOWN abstention from a fitted latent state. Retain exact rational forward
+likelihoods, independent path enumeration, matched baselines, grouped metrics,
+negative outcomes and source-bound receipts. No correction authority. The
+QADA-303 test-only SQLite close correction does not change archive semantics;
+preserve all previous receipts against their original revision.

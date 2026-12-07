@@ -198,3 +198,9 @@
 /tests/test_qada303.py @EmergentMonk
 /research/QADA303_PROTOCOL.md @EmergentMonk
 /docs/QADA303_RAINBOW_ARCHIVE.md @EmergentMonk
+
+# QADA-304 inference and evidence.
+/scripts/qada304_hidden_state.py @EmergentMonk
+/tests/test_qada304.py @EmergentMonk
+/research/QADA304_PROTOCOL.md @EmergentMonk
+/docs/QADA304_HIDDEN_STATE.md @EmergentMonk
