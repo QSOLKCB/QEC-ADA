@@ -94,3 +94,11 @@ v4.0.0 release candidate: [frozen protocol](research/QADA406_PROTOCOL.md),
 geometry-equivalent zero-history routing and separate consensus refusal,
 final matched logical outcomes, paired native timing, cost probe and
 scoped SPARK proof gate. Owner qualification and release pending.
+
+## QADA-OPT-002 — Qualification Acceleration
+
+Pre-release tooling companion: [protocol](research/QADA_OPT002_PROTOCOL.md)
+and [guide](docs/QADA_OPT002_QUALIFICATION.md). Exact seven-policy
+materialization, archive indexes, complete original/optimized comparison,
+progress and separate receipt replay. No change to the released decoder
+semantics or proof scope; owner qualification pending.
