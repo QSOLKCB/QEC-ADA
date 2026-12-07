@@ -446,3 +446,13 @@ singular/stalled/limit/incorrect-basin controls, actual cost and exact
 source-bound replay. Never treat convergence or a posterior as recovery
 authority; no approximate GF(3) correction. Preserve QADA-304 negative
 unseen-family outcomes and earlier evidence. Integration remains QADA-306.
+
+## QADA-306 adaptive boundary
+
+All diagnostic ordering is untrusted. Retain every attempted candidate,
+mandatory independent QADA-206 full transcript and native exact gate,
+scalar/prepared parity, actual resource observations and negative results.
+No shortcut around checkpoints, codec, temporal, route or guard. Keep
+synthetic side-channel assumptions explicit; no physical fault claims.
+Proof applies only to executing adaptive arithmetic/equality declarations.
+Do not promote before QADA-307 qualification and owner approval.
