@@ -211,3 +211,13 @@
 /research/QADA305_PROTOCOL.md @EmergentMonk
 /research/QADA304_OWNER_RESULTS.md @EmergentMonk
 /docs/QADA305_NEWTON_ENGINE.md @EmergentMonk
+
+# QADA-306 adaptive candidate and native proof evidence.
+/scripts/qada306_adaptive.py @EmergentMonk
+/tests/test_qada306.py @EmergentMonk
+/invariants/qec_adaptive_gate.* @EmergentMonk
+/src/qec_adaptive_cli.adb @EmergentMonk
+/spark/qec_adaptive.gpr @EmergentMonk
+/research/QADA306_PROTOCOL.md @EmergentMonk
+/research/QADA305_OWNER_RESULTS.md @EmergentMonk
+/docs/QADA306_ADAPTIVE_KERNEL.md @EmergentMonk

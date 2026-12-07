@@ -1,0 +1,9 @@
+project QEC_Adaptive is
+   for Languages use ("Ada");
+   for Source_Dirs use ("../invariants");
+   for Source_Files use ("qec_adaptive_gate.ads", "qec_adaptive_gate.adb");
+   for Object_Dir use "../build/spark-adaptive";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata");
+   end Compiler;
+end QEC_Adaptive;

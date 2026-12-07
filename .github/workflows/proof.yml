@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'spark/**'
+      - 'invariants/qec_adaptive_gate.*'
+      - 'src/qec_adaptive_cli.adb'
       - 'invariants/qec_trust_gate.*'
       - 'invariants/qec_recovery_gate.*'
       - 'src/qec_fault_lab.adb'
@@ -260,5 +262,25 @@ jobs:
         with:
           name: qada206-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada206-proof/
+          if-no-files-found: error
+          retention-days: 30
+
+
+      - name: Prove executing adaptive candidate arithmetic and equality gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada306-proof
+          git rev-parse HEAD HEAD^{tree} > evidence/qada306-proof/source.txt
+          sha256sum invariants/qec_adaptive_gate.ad[sb] spark/qec_adaptive.gpr >> evidence/qada306-proof/source.txt
+          gnatprove --version > evidence/qada306-proof/tool.txt
+          gnatprove -P spark/qec_adaptive.gpr -u qec_adaptive_gate.adb --mode=all --level=2 --report=all --checks-as-errors=on --warnings=error --output=oneline -f 2>&1 | tee evidence/qada306-proof/report.txt
+
+      - name: Retain adaptive arithmetic proof report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada306-proof-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada306-proof/
           if-no-files-found: error
           retention-days: 30

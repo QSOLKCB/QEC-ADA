@@ -715,3 +715,40 @@ jobs:
           path: evidence/qada206/
           if-no-files-found: error
           retention-days: 30
+
+
+  qada306-adaptive-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Adaptive candidate differential and full-result replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gnat --version
+          gprbuild --version
+          gprbuild -p -P qec_ada.gpr qec_adaptive_cli.adb qec_resilient_cli.adb -cargs:Ada -O2 -gnata
+          test -x build/bin/qec_adaptive_cli
+          test -x build/bin/qec_resilient_cli
+          python3 -m unittest discover -s tests -p test_qada306.py -v
+          mkdir -m 700 -p evidence/qada306
+          python3 scripts/qada306_adaptive.py create evidence/qada306/receipt.json
+          python3 scripts/qada306_adaptive.py verify evidence/qada306/receipt.json
+          git rev-parse HEAD HEAD^{tree} > evidence/qada306/source.txt
+          sha256sum build/bin/qec_adaptive_cli build/bin/qec_resilient_cli >> evidence/qada306/source.txt
+          (cd evidence/qada306 && sha256sum receipt.json source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain adaptive diagnostic evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada306-adaptive-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada306/
+          if-no-files-found: error
+          retention-days: 30
