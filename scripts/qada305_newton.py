@@ -385,8 +385,8 @@ def analyze():
                        "cohort_sha256":sha(canonical(encode([r["case"] for r in rows]))),
                        "hypothesis_status":HYPOTHESIS_STATUS,
                        "evaluation_error_bounds":{
-                           "production_waveform_jacobian_objective":"1e-24",
-                           "reference_objective":"1e-49",
+                           "production_waveform_jacobian_objective":str(PRODUCTION_ERROR_BOUND).lower(),
+                           "reference_objective":str(REFERENCE_ERROR_BOUND).lower(),
                            "serialized_objective":"5.001e-13"},
                        "authority":"NONE"})
     return result,timings
@@ -472,24 +472,33 @@ def publish(path, data, snapshot):
                "receipt output directory must be owner-controlled and not group/world writable")
         require_destination(path,directory)
         fd,name=open_temp(directory)
-        linked=False
         try:
-            with os.fdopen(fd,"wb",closefd=False) as stream:
-                stream.write(data)
-                stream.flush()
-                os.fsync(stream.fileno())
-            require_snapshot(snapshot)
-            require_destination(path,directory)
-            # src_dir_fd forces linkat, whose AT_SYMLINK_FOLLOW resolves the
-            # procfs descriptor symlink; keep fd open until all checks finish.
-            os.link(f"/proc/self/fd/{fd}",path.name,src_dir_fd=directory,
-                    dst_dir_fd=directory,follow_symlinks=True)
-            linked=True
             try:
-                os.fsync(directory)
-            except OSError as exc:
-                raise OSError("receipt published in opened directory; "
-                              "directory durability unconfirmed: "+path.name) from exc
+                with os.fdopen(fd,"wb",closefd=False) as stream:
+                    stream.write(data)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                require_snapshot(snapshot)
+                require_destination(path,directory)
+                # src_dir_fd forces linkat with AT_SYMLINK_FOLLOW; the
+                # descriptor stays open through final destination validation.
+                os.link(f"/proc/self/fd/{fd}",path.name,src_dir_fd=directory,
+                        dst_dir_fd=directory,follow_symlinks=True)
+                try:
+                    os.fsync(directory)
+                except OSError as exc:
+                    raise OSError("receipt published in opened directory; "
+                                  "directory durability unconfirmed: "+path.name) from exc
+            finally:
+                try:
+                    # Do not unlink a replacement entry that is not our inode.
+                    if identity(os.stat(name,dir_fd=directory,follow_symlinks=False))==identity(os.fstat(fd)):
+                        os.unlink(name,dir_fd=directory)
+                except FileNotFoundError:
+                    pass
+                except OSError as exc:
+                    print(f"QADA-305: warning: temporary cleanup failed: {name}: {exc}",
+                          file=sys.stderr)
             try:
                 require_snapshot(snapshot)
                 require_destination(path,directory,fd)
@@ -498,23 +507,7 @@ def publish(path, data, snapshot):
                                  "directory; requested path or source changed; "
                                  f"preserve inode {identity(os.fstat(fd))}") from exc
         finally:
-            try:
-                # Do not unlink a replacement entry that is not our own inode.
-                if identity(os.stat(name,dir_fd=directory,follow_symlinks=False))==identity(os.fstat(fd)):
-                    os.unlink(name,dir_fd=directory)
-            except FileNotFoundError:
-                pass
-            except OSError as exc:
-                print(f"QADA-305: warning: temporary cleanup failed: {name}: {exc}",
-                      file=sys.stderr)
-            finally:
-                os.close(fd)
-        # The cleanup itself must not turn a renamed directory into success.
-        if linked:
-            try:
-                require_destination(path,directory)
-            except ValueError as exc:
-                raise ValueError("receipt published in opened directory; requested path changed") from exc
+            os.close(fd)
     finally:
         os.close(directory)
     return sha(data)

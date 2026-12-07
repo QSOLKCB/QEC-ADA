@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 from decimal import Decimal as D, localcontext
+from fractions import Fraction as F
 import json
 import math
 import os
@@ -250,6 +251,51 @@ class NewtonTests(unittest.TestCase):
                     lab.publish(original/"receipt.json",b"intended",None)
             self.assertFalse((original/"receipt.json").exists())
             self.assertEqual((moved/"receipt.json").read_bytes(),b"intended")
+
+    def test_analytic_bound_constants(self):
+        # Exact rational checks of the domain-wide Taylor tail estimates,
+        # including the pi constant used for independent angle reduction.
+        for x,n,limit in ((F(12,5),72,F(4,10**77)),
+                          (F(12,5),73,F(2,10**78)),
+                          (F(8,25),36,F(5,10**60)),
+                          (F(22,7),90,F(4,10**94))):
+            self.assertLess(x**n/math.factorial(n),limit)
+
+        def atan_bounds(q,n):
+            partial=sum((F((-1)**k,(2*k+1)*q**(2*k+1))
+                         for k in range(n)),F(0))
+            next_term=F((-1)**n,(2*n+1)*q**(2*n+1))
+            return min(partial,partial+next_term),max(partial,partial+next_term)
+
+        lo5,hi5=atan_bounds(5,64)
+        lo239,hi239=atan_bounds(239,24)
+        lo,hi=16*lo5-4*hi239,16*hi5-4*lo239
+        self.assertLess(max(abs(F(lab.PI)-lo),abs(F(lab.PI)-hi)),F(1,10**72))
+        # Bound exp(x) above by a positive series plus a geometric tail.
+        for x,limit in ((F(12,5),12),(F(22,7),24)):
+            partial=sum((x**k/math.factorial(k) for k in range(32)),F(0))
+            tail=(x**32/math.factorial(32))/(1-x/33)
+            self.assertLess(partial+tail,limit)
+        component=(2**15-1)*F(1,10**30)
+        self.assertLess(15*component+F(1,10**36),F(lab.PRODUCTION_ERROR_BOUND))
+        self.assertLess(11*component+F(1,10**33),F(lab.PRODUCTION_ERROR_BOUND))
+
+    def test_publication_checks_inode_after_cleanup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"receipt.json"
+            real_unlink=os.unlink
+            def replace_after_cleanup(name,*args,**kwargs):
+                real_unlink(name,*args,**kwargs)
+                path.rename(path.with_name("original"))
+                path.write_bytes(b"replacement")
+            with (
+                patch.object(lab,"require_snapshot"),
+                patch.object(lab.os,"unlink",side_effect=replace_after_cleanup),
+            ):
+                with self.assertRaisesRegex(ValueError,"receipt published.*requested path"):
+                    lab.publish(path,b"intended",None)
+            self.assertEqual(path.with_name("original").read_bytes(),b"intended")
+            self.assertEqual(path.read_bytes(),b"replacement")
 
 
 if __name__=="__main__":
