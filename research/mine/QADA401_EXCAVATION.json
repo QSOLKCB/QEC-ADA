@@ -140,8 +140,8 @@
         {
           "path": "pass1-invariants-hardening/qldpc/invariants.py",
           "blob": "c924ceabc57635a9ffde5c33c5e7922aed48c70c",
-          "line": 29,
-          "anchor": "if product.nnz != 0:"
+          "line": 36,
+          "anchor": "def binary_rank(mat: sp.spmatrix) -> int:"
         }
       ]
     },

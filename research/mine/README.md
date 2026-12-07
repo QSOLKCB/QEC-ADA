@@ -103,3 +103,10 @@ License: donor LICENSE_POLICY.md states MPL-2.0 for QSOLKCB-authored
 material with third-party exceptions. Preserve exact attribution and
 notices; owner approval remains required for execution/reuse. Nothing here
 changes prior kernels, releases, or the QADA-104/307 negative findings.
+
+## Pre-QADA-401 excavation supplement
+
+See [QADA-MINE-002 — The Five Excavations](QADA401_EXCAVATION.md) and
+[versioned source anchors](QADA401_EXCAVATION.json). The original MINE-001
+receipt remains replayable; use scripts/qada_mine401.py for the combined
+dossier, independent mathematical controls and supplemental audit/replay.
