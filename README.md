@@ -533,3 +533,10 @@ geometry/independent/scrambled ablations with family holdouts.
 [QADA-405 — The Persistent Decoder](docs/QADA405_PERSISTENT_DECODER.md)
 adds a bounded archived-observation ranking experiment and guarded
 logical-coset comparator; no production promotion.
+
+## Generation IV — v4.0.0 release candidate
+
+[QADA-406 — The Adaptive Quantum Decoder](docs/QADA406_ADAPTIVE_DECODER.md)
+adds the integrated adaptive API, exact zero-history route and separate
+experimental consensus policy, with final logical/performance/proof
+qualification. This is a candidate, not a published v4.0.0 release.

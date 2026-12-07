@@ -546,3 +546,11 @@ correction or overrides an existing baseline refusal. Guarded policy may
 only retain an equivalent baseline coset or refuse. Independently verify
 history/class/cost/coset, preserve complete archive replay and negative
 results. No online adaptation, threshold, proof transfer or promotion.
+
+## QADA-406 release-candidate boundary
+
+Preserve historical sources and negative outcomes. Validate the whole graph
+before exact zero-history routing; zero observation is not zero true error.
+Require full geometry equivalence, independent consensus coset checks,
+matched family holdouts, actual native timing and separate scoped proof
+report. No automatic promotion, merge, tag or publication.

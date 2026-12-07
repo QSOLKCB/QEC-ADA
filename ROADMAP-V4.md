@@ -85,3 +85,12 @@ v3.6.0 candidate: [protocol](research/QADA405_PROTOCOL.md) and
 [guide](docs/QADA405_PERSISTENT_DECODER.md). Frozen observation archive,
 conditional and shuffled ranking ablations, guarded coset preservation,
 family holdouts and independent native batch qualification. No promotion.
+
+## QADA-406 — The Adaptive Quantum Decoder
+
+v4.0.0 release candidate: [frozen protocol](research/QADA406_PROTOCOL.md),
+[guide and release checklist](docs/QADA406_ADAPTIVE_DECODER.md), and
+[QADA-405 owner results](research/QADA405_OWNER_RESULTS.md). Exact
+geometry-equivalent zero-history routing and separate consensus refusal,
+final matched logical outcomes, paired native timing, cost probe and
+scoped SPARK proof gate. Owner qualification and release pending.
