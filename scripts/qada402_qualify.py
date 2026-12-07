@@ -33,6 +33,7 @@ MAX_RECEIPT=4_000_000
 SOURCES=("scripts/qada402_qualify.py","tests/test_qada402.py",
          "fixtures/qada402_protocol.json","research/QADA402_PROTOCOL.md",
          "research/QADA401_OWNER_RESULTS.md","docs/QADA402_JOINT_DECODER.md",
+         "research/QADA402_AMENDMENT_A.md",
          "dec/joint.py","dec/joint_search.py","dec/qec_joint_cli.adb",
          "qec_ada.gpr",".github/workflows/validate.yml")
 git,git_id=previous.git,previous.git_id

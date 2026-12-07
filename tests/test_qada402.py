@@ -90,6 +90,17 @@ class JointTests(unittest.TestCase):
         self.assertEqual(r.status,"FOUND")
         self.assertEqual(len(detail["search"]["best_cosets"]),1)
 
+    def test_radius_ambiguity_not_hidden(self):
+        code=Code("paired-check",2,2,((0,0,1,1),))
+        decoder=Decoder(code)
+        self.assertEqual(decoder.radius.decode((1,)).status,"AMBIGUOUS")
+        r,detail=decoder.decode((1,),backend="reference")
+        self.assertEqual(r.status,"AMBIGUOUS")
+        offered={v for name,v,ok in detail["search"]["attempts"]
+                 if name.startswith("radius_one:") and ok}
+        self.assertEqual(offered,{(1,0,0,0),(1,0,1,0),
+                                  (0,1,0,0),(0,1,0,1)})
+
     def test_mixed_code_and_exact_weighted(self):
         code=fixed()
         r,_=Decoder(code).decode((0,0,0,0),backend="reference")

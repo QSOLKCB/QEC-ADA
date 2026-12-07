@@ -1,6 +1,7 @@
 # QADA-402 — THE JOINT DECODER
 
 v3.3.0 candidate. [Frozen protocol](../research/QADA402_PROTOCOL.md),
+[amendment A](../research/QADA402_AMENDMENT_A.md),
 [excavation](../research/mine/QADA401_EXCAVATION.md),
 [owner QADA-401 evidence](../research/QADA401_OWNER_RESULTS.md).
 
@@ -17,7 +18,8 @@ gathers. Both execute six fixed rounds by default, normalize and cap
 messages, and retain all round hard decisions. The raw trace status
 describes the final hard state only. The search layer in
 dec/joint_search.py collects feasible proposals across rounds and,
-for joint_osd, adds an admitted radius-one candidate and reliability-
+for joint_osd, adds all feasible radius-one vectors (including ambiguous alternatives)
+and reliability-
 ordered affine candidates. The bounded order-2 lane varies up to four
 free coordinates (at most 11 GF(2) or 33 GF(3) affine proposals).
 Original joint prior scores decide among feasible vectors, not BP

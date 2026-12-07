@@ -91,12 +91,26 @@ class Decoder:
     code: Code
     radius: object
     pivots: object
+    radius_vectors: object
 
     def __init__(self,code):
         require(type(code) is Code,"expected admitted code")
         object.__setattr__(self,"code",code)
         object.__setattr__(self,"radius",PreparedDecoder(code,"radius_one"))
         object.__setattr__(self,"pivots",MappingProxyType(basis(code)))
+        p,n=code.p,code.n
+        catalogue={(0,)*len(code.rows):[(0,)*(2*n)]}
+        for i in range(n):
+            for x,z in product(range(p),repeat=2):
+                if not (x or z):
+                    continue
+                v=[0]*(2*n)
+                v[i],v[n+i]=x,z
+                # Measured syndrome is the negative correction syndrome.
+                target=tuple((row[n+i]*x-row[i]*z)%p for row in code.rows)
+                catalogue.setdefault(target,[]).append(tuple(v))
+        object.__setattr__(self,"radius_vectors",MappingProxyType(
+            {s:tuple(vectors) for s,vectors in catalogue.items()}))
 
     def select(self,target,req,trace,policy):
         require(policy in ("joint_bp","joint_osd"),"candidate policy")
@@ -120,9 +134,9 @@ class Decoder:
             offer("bp:"+str(i),unpack(p,hard))
         plan=None
         if policy=="joint_osd":
-            r=self.radius.decode(target)
-            if r.status=="FOUND":
-                offer("radius_one",r.correction)
+            for i,v in enumerate(self.radius_vectors.get(target,())):
+                require(syndrome(code,v)==wanted,"radius candidate failed exact check")
+                offer("radius_one:"+str(i),v)
             total=beliefs(req,messages(req,trace["trace"][-1]))
             gaps=reliability(p,total)
             order=tuple(sorted(range(2*n),key=lambda j:(gaps[j],j)))
