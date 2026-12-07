@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import qada_mine as mine
@@ -92,6 +93,20 @@ class MineTests(unittest.TestCase):
             (root/"source.py").symlink_to(root/"elsewhere.py")
             with self.assertRaisesRegex(ValueError,"symlink"):
                 mine.audit_checkout(root,c,i,entries)
+
+    def test_actual_receipt_replay_and_rehashed_forgery(self):
+        result={"schema":"qada-mine-audit-v1","result":{"authority":"NONE",
+                "execution":"DONOR_NOT_EXECUTED"}}
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"receipt.json"
+            with patch.object(mine,"audit",return_value=result):
+                path.write_bytes(mine.canonical(result))
+                self.assertEqual(mine.verify_receipt(Path(directory),path),
+                    {"status":"PASS","receipt_sha256":mine.sha(path.read_bytes())})
+                path.write_bytes(mine.canonical({"schema":"qada-mine-audit-v1",
+                    "result":{"authority":"PROMOTED","execution":"DONOR_NOT_EXECUTED"}}))
+                with self.assertRaisesRegex(ValueError,"replay differs"):
+                    mine.verify_receipt(Path(directory),path)
 
     def test_receipt_canonical_replay_shape(self):
         c,_,_,_=mine.load()

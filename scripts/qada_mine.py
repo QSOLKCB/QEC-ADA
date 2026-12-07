@@ -218,6 +218,12 @@ def audit(root):
             "result":audit_checkout(root,c,i,entries)}
 
 
+def verify_receipt(root,path):
+    replay=canonical(audit(root))
+    require(bounded_read(path)==replay,"audit receipt replay differs")
+    return {"status":"PASS","receipt_sha256":sha(replay)}
+
+
 def discover(entries,query,limit):
     terms=query.casefold().split()
     require(0<len(terms)<=12 and len(query)<=256 and 1<=limit<=200,"invalid discovery query")
@@ -284,11 +290,10 @@ def main():
             result=discover(entries,args.query,args.limit)
         elif args.command=="symbols":
             result=symbols(args.donor,args.path,c,entries)
+        elif args.command=="verify":
+            result=verify_receipt(args.donor,args.receipt)
         else:
             result=audit(args.donor)
-            if args.command=="verify":
-                require(bounded_read(args.receipt)==canonical(result),"audit receipt replay differs")
-                result={"status":"PASS","receipt_sha256":sha(canonical(result))}
         sys.stdout.buffer.write(canonical(result))
     except (ValueError,OSError,TypeError,KeyError,RecursionError,SyntaxError,
             subprocess.SubprocessError) as exc:
