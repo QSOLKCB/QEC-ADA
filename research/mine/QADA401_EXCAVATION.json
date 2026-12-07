@@ -1,0 +1,559 @@
+{
+  "schema": "qada-mine-supplement-v1",
+  "repository": "QSOLKCB/QEC",
+  "commit": "27bbc798c4e38138ca5b0fff70b15c3271a1917d",
+  "tree": "256aa5a6bc60105ff5bd634ba3ecc6c0947262d9",
+  "authority": "NONE",
+  "claims": [
+    {
+      "id": "MINE-017",
+      "kind": "IMPLEMENTATION",
+      "title": "Extension-field polynomial basis and multiplication",
+      "milestones": [
+        "QADA-401"
+      ],
+      "claim": "GF(4), GF(8), GF(16) use binary polynomial coefficients, XOR addition and reduction by 7, 11, 19; companion columns represent multiplication of basis elements.",
+      "limit": "GF(2^e) is not GF(3); field tables require validated element bounds, inverse of zero refusal and exact basis identity.",
+      "next_gate": "Compare carry-less reduction to independent multiplication and exhaust all companion addition/multiplication pairs.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 58,
+          "anchor": "IRREDUCIBLE_POLY = {"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 90,
+          "anchor": "def _poly_mul(self, a: int, b: int) -> int:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 116,
+          "anchor": "def companion_matrix(self, element: int) -> np.ndarray:"
+        }
+      ]
+    },
+    {
+      "id": "MINE-018",
+      "kind": "NEGATIVE_CONTROL",
+      "title": "Companion transpose is not a field homomorphism",
+      "milestones": [
+        "QADA-401",
+        "QADA-404"
+      ],
+      "claim": "Shared per-column circulants cancel the permutation term. General field orthogonality does not imply orthogonality of same-basis C(a)C(b)^T blocks.",
+      "limit": "GF(8) a=(1,2), b=(1,5) has dot=0 but binary product nonzero; this is an independent algebraic witness, not a claim that the duplicated-column generated codes fail.",
+      "next_gate": "Require exact expanded binary orthogonality; use paired-column construction or dual-basis adjoint and separately qualify lift.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 124,
+          "anchor": "The companion matrix representation preserves field operations:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 363,
+          "anchor": "CRITICAL INVARIANT (Komoto-Kasai 2025, Section III):"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 405,
+          "anchor": "if proto.B_X[i, j] != 0:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 416,
+          "anchor": "def verify_css_orthogonality(self) -> bool:"
+        }
+      ]
+    },
+    {
+      "id": "MINE-019",
+      "kind": "IMPLEMENTATION",
+      "title": "Duplicated-column protograph and additive lifting",
+      "milestones": [
+        "QADA-401",
+        "QADA-404"
+      ],
+      "claim": "Canonical builder uses equal column pairs, BX=BZ and a zero odd leftover; duplicated terms cancel in characteristic two. Historical binary lift uses additive row+column shifts.",
+      "limit": "Seeded construction is reproducible only under declared RNG/environment. Zero columns, rank deficiency and distance need separate checks. Additive structure is sufficient, not necessary for a particular pair.",
+      "next_gate": "Use fixed immutable fixtures; exact rank, nonzero support, binary CSS check and independent lift construction.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 209,
+          "anchor": "rng = np.random.default_rng(seed)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 274,
+          "anchor": "# Set identical values in paired columns → self-orthogonal"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 279,
+          "anchor": "# Handle odd leftover column (if any)"
+        },
+        {
+          "path": "pass1-invariants-hardening/qldpc/lift.py",
+          "blob": "56fdd64fa1cfa5a9e641a2aaf6136181ddd1a4ca",
+          "line": 7,
+          "anchor": "s(i, j) = (row_shift[i] + col_shift[j]) mod L"
+        }
+      ]
+    },
+    {
+      "id": "MINE-020",
+      "kind": "NEGATIVE_CONTROL",
+      "title": "Exact rank instead of real rank",
+      "milestones": [
+        "QADA-400",
+        "QADA-401",
+        "QADA-404"
+      ],
+      "claim": "Canonical constructor computes moderate-size ranks through np.linalg.matrix_rank on float64; older hardening includes exact sparse GF(2) rank.",
+      "limit": "Matrix rows 110,011,101 have real determinant 2 and GF(2) rank 2. Real rank is not a logical dimension oracle; n-mX-mZ is only a lower bound before admission.",
+      "next_gate": "Use exact GF(p) elimination and independent small span enumeration; preserve rank-deficiency controls.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 348,
+          "anchor": "# Rank computation (for moderate sizes)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 350,
+          "anchor": "rx = np.linalg.matrix_rank(self.H_X.astype(np.float64))"
+        },
+        {
+          "path": "pass1-invariants-hardening/qldpc/invariants.py",
+          "blob": "c924ceabc57635a9ffde5c33c5e7922aed48c70c",
+          "line": 29,
+          "anchor": "if product.nnz != 0:"
+        }
+      ]
+    },
+    {
+      "id": "MINE-021",
+      "kind": "IMPLEMENTATION",
+      "title": "Canonical flooding binary min-sum",
+      "milestones": [
+        "QADA-401"
+      ],
+      "claim": "Check update uses syndrome sign, zero sign +1 and first/second minima; flooding then computes prior plus check messages and extrinsic subtraction.",
+      "limit": "Plain min-sum ties are harmless for magnitude; improved alpha1/alpha2 index-specific scaling needs a frozen deterministic tie policy. Donor uses dense arrays; no sparse memory claim.",
+      "next_gate": "Exact integer min-sum scalar oracle and stable two-minimum comparator; test zeros/ties, signs, bound and degree.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1503,
+          "anchor": "# Variable-to-check LLR messages (initialised to channel LLR per variable)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1542,
+          "anchor": "if schedule == \"flooding\":"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1565,
+          "anchor": "incoming = np.array([v2c_msg[v, c] for v in nbrs])"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1589,
+          "anchor": "if mode == \"min_sum\":"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1623,
+          "anchor": "# ── variable → check + hard decision ──"
+        }
+      ]
+    },
+    {
+      "id": "MINE-022",
+      "kind": "NEGATIVE_CONTROL",
+      "title": "Degree-one and zero-factor check rules",
+      "milestones": [
+        "QADA-401"
+      ],
+      "claim": "Donor returns zero for degree-one check and uses total tanh product divided by the excluded factor plus epsilon.",
+      "limit": "A singleton H=[1], s=1 forces bit1 but zero message leaves positive-prior hard0; a zero excluded tanh factor loses nonzero product. These are isolated mathematical counterexamples, not execution of donor code.",
+      "next_gate": "Use singleton hard-constraint or explicit saturated approximation; direct exclusion or prefix/suffix for sum-product; verify every final syndrome.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1557,
+          "anchor": "if len(nbrs) == 1:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1609,
+          "anchor": "prod_all = np.prod(tanhs)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1611,
+          "anchor": "prod_excl = prod_all / (tanhs[idx] + eps)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 539,
+          "anchor": "# Degree-1 check node provides no extrinsic information."
+        }
+      ]
+    },
+    {
+      "id": "MINE-023",
+      "kind": "IMPLEMENTATION",
+      "title": "Layered totals and residual schedule",
+      "milestones": [
+        "QADA-401",
+        "QADA-405"
+      ],
+      "claim": "Layered code maintains total = prior + sum of incoming check messages; update subtracts old and adds new. Residual schedule orders descending residual, index tie; hybrid splits even/odd checks.",
+      "limit": "Float addition order can drift; integer accumulation needs proven wider bound. Schedule and checkpoint restarts change semantics.",
+      "next_gate": "Compare full state at same schedule boundary; exact incremental totals, stable tie and counter controls.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1826,
+          "anchor": "#     Invariant: L_total[v] = llr[v] + sum_c c2v_msg[c, v]"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1834,
+          "anchor": "#   5. L_total[v] += c2v_new - c2v_msg[c,v]    (remove old, add new)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1853,
+          "anchor": "check_order = np.lexsort((check_indices, -residuals))"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1847,
+          "anchor": "# Deterministic even/odd partition by check index."
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1959,
+          "anchor": "L_total[v] += c2v_new_val - old_val"
+        }
+      ]
+    },
+    {
+      "id": "MINE-024",
+      "kind": "IMPLEMENTATION",
+      "title": "Damping, clipping and termination",
+      "milestones": [
+        "QADA-401",
+        "QADA-403"
+      ],
+      "claim": "Flooding saves previous check messages, applies damping then clipping, computes hard bits with zero tie to 0 and stops on syndrome agreement.",
+      "limit": "Damping depends on old output; an unchanged raw input is insufficient for output reuse. Clipping after damping changes behavior; zero syndrome does not certify logical success.",
+      "next_gate": "Freeze rounding and order, cap all messages and wider accumulators, return explicit unresolved, report full trace.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1549,
+          "anchor": "if damping > 0.0:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1617,
+          "anchor": "c2v_msg = (1 - damping) * c2v_msg + damping * c2v_msg_old"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1621,
+          "anchor": "c2v_msg = np.clip(c2v_msg, -clip, clip)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1629,
+          "anchor": "hard[v] = 0 if total >= 0.0 else 1"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 1648,
+          "anchor": "if np.array_equal("
+        }
+      ]
+    },
+    {
+      "id": "MINE-025",
+      "kind": "GAP",
+      "title": "JointSPDecoder is marginal component BP",
+      "milestones": [
+        "QADA-401",
+        "QADA-402"
+      ],
+      "claim": "Decode computes equal marginal 2p/3 and calls separate X/Z component decoders with HZ/sz and HX/sx; verifies both syndromes.",
+      "limit": "There is no iterative X/Z message exchange in this method. The class description claims joint decoding but implementation uses independent marginals.",
+      "next_gate": "Retain split BP as conventional baseline. Joint four-state GF(2) or nine-state GF(3) Pauli factor prior and exchange belong to QADA-402.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 442,
+          "anchor": "class JointSPDecoder:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 482,
+          "anchor": "p_x_or_y = 2.0 * p_phys / 3.0"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 486,
+          "anchor": "x_hat = self._bp_component("
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 493,
+          "anchor": "z_hat = self._bp_component("
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 502,
+          "anchor": "converged = ("
+        }
+      ]
+    },
+    {
+      "id": "MINE-026",
+      "kind": "IMPLEMENTATION",
+      "title": "Depolarizing prior and Pauli-frame composition",
+      "milestones": [
+        "QADA-401",
+        "QADA-402"
+      ],
+      "claim": "IID depolarizing generator uses I:1-p, each nonidentity:p/3; X/Z overlap from Y; binary frame XOR is pure.",
+      "limit": "The marginal product does not equal true joint probability except special p. GF(3) correction has opposite syndrome, not XOR.",
+      "next_gate": "Use evaluator-only generated errors; pin prior independent from truth; check exact rational priors and additive GF(3) correction sign.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 594,
+          "anchor": "Each qubit independently receives:"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 605,
+          "anchor": "probs = np.array([1.0 - p, p / 3.0, p / 3.0, p / 3.0])"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 608,
+          "anchor": "x_error = np.isin(choices, [1, 3]).astype(np.uint8)   # X or Y"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 648,
+          "anchor": "return (frame ^ correction).astype(np.uint8)"
+        }
+      ]
+    },
+    {
+      "id": "MINE-027",
+      "kind": "OBSERVATIONAL",
+      "title": "Sign/CRC reuse is not BP state equality",
+      "milestones": [
+        "QADA-401",
+        "QADA-405"
+      ],
+      "claim": "BP dynamics precomputes sign vectors and CRC32 for post-decode metrics; freeze detection observes trajectories only.",
+      "limit": "Same signs or CRC do not imply equal magnitudes or full directed-edge state; diagnostic cache is not a safe BP skip contract.",
+      "next_gate": "Compare full normalized dependency tuples, not digest only; invalidate on prior, check target, schedule/context, coefficients, rounding and old output changes.",
+      "sources": [
+        {
+          "path": "src/qec/diagnostics/bp_dynamics.py",
+          "blob": "f5e89eb53b4662606d3fc2442459ab3fb0df2649",
+          "line": 92,
+          "anchor": "def _precompute_signs_and_sigs("
+        },
+        {
+          "path": "src/qec/diagnostics/bp_dynamics.py",
+          "blob": "f5e89eb53b4662606d3fc2442459ab3fb0df2649",
+          "line": 115,
+          "anchor": "crc_sigs.append(zlib.crc32(s.astype(np.int8).tobytes()) & 0xFFFFFFFF)"
+        },
+        {
+          "path": "src/qec/diagnostics/bp_freeze_detection.py",
+          "blob": "5e5a830aa20340e4dc35f82b5743789067e89676",
+          "line": 7,
+          "anchor": "Operates post-decode only.  Does not modify BP decoder internals."
+        }
+      ]
+    },
+    {
+      "id": "MINE-028",
+      "kind": "ADVISORY",
+      "title": "Skip-safety recommendations",
+      "milestones": [
+        "QADA-401",
+        "QADA-405"
+      ],
+      "claim": "Dark-state runtime and idempotence/skip-safety receipts declare advisory-only and no decoder-core modification.",
+      "limit": "No operational skip authorization; complete deterministic input equality is sufficient only for same pure function; side effects and trace/accounting must be preserved.",
+      "next_gate": "Bound per-edge cache and verify every skipped update against unskipped scalar path. Compare full round state and stop outcomes.",
+      "sources": [
+        {
+          "path": "src/qec/runtime/runtime_skip_safety_validator.py",
+          "blob": "f0823da738b9512c2384d1b0712eee73c9ba7ab9",
+          "line": 763,
+          "anchor": "advisory_only=True,"
+        },
+        {
+          "path": "src/qec/runtime/idempotence_class_detector.py",
+          "blob": "80b1e1162a117711da0d39b47d23674653ac85f0",
+          "line": 889,
+          "anchor": "advisory_only=True,"
+        }
+      ]
+    },
+    {
+      "id": "MINE-029",
+      "kind": "NEGATIVE_CONTROL",
+      "title": "Frame-error routine measures syndrome residual",
+      "milestones": [
+        "QADA-400",
+        "QADA-401",
+        "QADA-406"
+      ],
+      "claim": "simulate_frame_error_rate docstring defines stabilizer membership, but actual failure counters check only HX/HZ residual parity.",
+      "limit": "Nontrivial zero-syndrome logical residual is missed. Its reported FER must not be treated as logical FER.",
+      "next_gate": "Use QADA-400 evaluator and independent rank/span test; distinguish refusal, logical failure, success, aggregate frame failure.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2303,
+          "anchor": "A frame error occurs when the residual error after decoding is"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2333,
+          "anchor": "res_x = (x_err ^ x_hat).astype(np.int32)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2336,
+          "anchor": "xf = np.any((code.H_Z.astype(np.int32) @ res_x) % 2 != 0)"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2337,
+          "anchor": "zf = np.any((code.H_X.astype(np.int32) @ res_z) % 2 != 0)"
+        }
+      ]
+    },
+    {
+      "id": "MINE-030",
+      "kind": "DECLARED_TRANSCRIPT",
+      "title": "Replay, contracts and resource ladder",
+      "milestones": [
+        "QADA-401",
+        "QADA-406"
+      ],
+      "claim": "Donor replay equivalence is declared transcript-only; optimization contract explicitly grants no execution authority; benchmark ladder lists declared resource metrics.",
+      "limit": "No measured speedup, executing proof or native parity follows from metadata.",
+      "next_gate": "Run exact reference/native/cache paths on matched frozen cohorts, retain all outputs, semantic replay, preparation and resource costs separately.",
+      "sources": [
+        {
+          "path": "src/qec/analysis/decoder_replay_equivalence_receipts.py",
+          "blob": "b89f484527872ad39621960957988e0d3c2e3467",
+          "line": 22,
+          "anchor": "_EXECUTION_BOUNDARY_MODE = \"DECLARED_REPLAY_TRANSCRIPT_ONLY\""
+        },
+        {
+          "path": "src/qec/analysis/decoder_optimization_contracts.py",
+          "blob": "5a6f274f27ec4e1ce311425a1d023fdcac31da03",
+          "line": 83,
+          "anchor": "_AUTHORITY_MODE = \"NO_EXECUTION_AUTHORITY_FROM_OPTIMIZATION_CONTRACT\""
+        },
+        {
+          "path": "src/qec/analysis/decoder_benchmark_ladder_receipts.py",
+          "blob": "047d0229fb4c0203c50e8558bfb4752cd086cd56",
+          "line": 52,
+          "anchor": "METRIC_NAMES = frozenset({"
+        }
+      ]
+    },
+    {
+      "id": "MINE-031",
+      "kind": "IMPLEMENTATION",
+      "title": "Postprocessing never-degrade boundary",
+      "milestones": [
+        "QADA-402"
+      ],
+      "claim": "Postprocess retains syndrome-consistent BP result, otherwise accepts OSD candidate only after exact syndrome check.",
+      "limit": "No guarantee of improved logical class or likelihood. Higher-weight ambiguity/OSD is not QADA-401 core scope.",
+      "next_gate": "Keep OSD separate with fixed search budget and independent logical classification.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2059,
+          "anchor": "def _bp_postprocess(H, llr, hard, iters, syndrome_vec, postprocess, **pp_kwargs):"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2068,
+          "anchor": "if np.array_equal(bp_syn, syndrome_vec):"
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 2087,
+          "anchor": "if np.array_equal(pp_syn, syndrome_vec):"
+        }
+      ]
+    }
+  ]
+}
