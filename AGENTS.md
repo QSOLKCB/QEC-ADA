@@ -403,3 +403,11 @@ invertible recoding; separate additional observations from relabelling.
 Keep explicit aliases, nonorthogonal witnesses, source pins, independent
 coordinate oracle, deterministic replay and publication discipline. No
 recovery authority, donor execution or native/proof promotion.
+
+## QADA-302 structural compression boundary
+
+Keep H270 donor claims separate from finite-field models. Verify D=ALA,
+K=ALCLA, D²=AL²A−K; scalar-square reduction needs an explicit hypothesis.
+Preserve one-way, non-scalar and alias controls, independent GF(3)/GF(81)
+oracles and source-bound durable evidence. No physical or recovery authority.
+Do not alter QADA-300/301 source or receipts.

@@ -53,7 +53,7 @@ pipeline, not a proof that such a pipeline improves QEC-ADA.
 | QADA-306 — THE ADAPTIVE KERNEL | v2.7.0 | Integrated candidate ranking, OPT and native Ada/SPARK |
 | QADA-307 — THE PERSISTENCE ENGINE | v3.0.0 | Independent qualification, adversarial trials, release audit |
 
-QADA-300 merged via [PR #30](https://github.com/QSOLKCB/QEC-ADA/pull/30) at `4e3e4aafda5e3b8ae0b5ae61e59e0801926c110f`; final PR correctness [run 47792857518](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47792857518) passed. QADA-301 is the next implementation candidate, not a release.
+QADA-300 merged via [PR #30](https://github.com/QSOLKCB/QEC-ADA/pull/30) at `4e3e4aafda5e3b8ae0b5ae61e59e0801926c110f`; final PR correctness [run 47792857518](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47792857518) passed. QADA-301 merged via [PR #31](https://github.com/QSOLKCB/QEC-ADA/pull/31) at b8f7838634fe4ead9c32fdee92d3539ec738ef73; final PR correctness [run 47799696197](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47799696197) passed. QADA-302 is the next implementation candidate, not a release.
 
 ### QADA-300 — THE PERSISTENCE LAB
 
@@ -92,6 +92,7 @@ Dirac equation. Compare rank, nullity, kernels, collisions and operation
 counts with raw/compensator-only baselines and exact GF(3)/GF(81) oracles.
 Preserve counterexamples and never infer extra independent observations
 from deterministic transforms of the same data.
+See [protocol](research/QADA302_PROTOCOL.md), [source inventory](fixtures/qada302_sources.json) and [implementation guide](docs/QADA302_DIRAC_BRIDGE.md).
 
 ### QADA-303 — THE RAINBOW ARCHIVE
 

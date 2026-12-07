@@ -185,3 +185,10 @@
 /research/QADA301_PROTOCOL.md @EmergentMonk
 /fixtures/qada301_sources.json @EmergentMonk
 /docs/QADA301_COMPENSATOR.md @EmergentMonk
+
+# QADA-302 structural operator evidence.
+/scripts/qada302_dirac_bridge.py @EmergentMonk
+/tests/test_qada302.py @EmergentMonk
+/fixtures/qada302_sources.json @EmergentMonk
+/research/QADA302_PROTOCOL.md @EmergentMonk
+/docs/QADA302_DIRAC_BRIDGE.md @EmergentMonk
