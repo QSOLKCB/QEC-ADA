@@ -521,3 +521,7 @@ See [scope and reproduction](docs/QADA400_DECODER_INTERFACE.md).
 provides a pinned, zero-package Bun orchestration experiment and bounded
 Ada batch workers. Python/uv and the original native qualification remain
 independent and unchanged. No production promotion is implied.
+
+[QADA-403 — The Spacetime Decoder](docs/QADA403_SPACETIME_DECODER.md)
+adds bounded phenomenological repeated-syndrome inference with perfect
+initial and terminal boundaries, retaining independent history evaluation.
