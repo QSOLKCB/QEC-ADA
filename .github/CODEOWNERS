@@ -192,3 +192,9 @@
 /fixtures/qada302_sources.json @EmergentMonk
 /research/QADA302_PROTOCOL.md @EmergentMonk
 /docs/QADA302_DIRAC_BRIDGE.md @EmergentMonk
+
+# QADA-303 diagnostic catalogue and evidence.
+/scripts/qada303_archive.py @EmergentMonk
+/tests/test_qada303.py @EmergentMonk
+/research/QADA303_PROTOCOL.md @EmergentMonk
+/docs/QADA303_RAINBOW_ARCHIVE.md @EmergentMonk

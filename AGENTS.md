@@ -411,3 +411,19 @@ K=ALCLA, D²=AL²A−K; scalar-square reduction needs an explicit hypothesis.
 Preserve one-way, non-scalar and alias controls, independent GF(3)/GF(81)
 oracles and source-bound durable evidence. No physical or recovery authority.
 Do not alter QADA-300/301 source or receipts.
+
+## QADA-303 archive boundary
+
+Keep the local diagnostic catalogue distinct from QADA-105 and decoder
+admission. Exact source/model/project binding, full observation bytes and
+replayed historical records are mandatory. Operator notes are unverified;
+no label or digest authorizes correction. Preserve ambiguity, negative
+history, capacity, atomic rollback, external anchors and stale refusal.
+Never silently migrate, recreate or overwrite evidence. No speed claim
+without matched measured work. Freeze QADA-300/301/302 source and receipts.
+
+Coordinate QADA-303 checkout/source changes with archive writes using the
+common-Git-directory qada303-source.lock advisory flock. Never claim that
+ordinary noncooperating Git commands or editors are intercepted. Preserve
+committed artifacts and report observed postcommit drift explicitly.
+Keep the independent logical-tape reference matcher separate from describe.
