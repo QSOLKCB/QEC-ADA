@@ -179,6 +179,9 @@
 /.github/CODEOWNERS @EmergentMonk
 /ROADMAP-V3.md @EmergentMonk
 /ROADMAP-V4.md @EmergentMonk
+/research/mine/ @EmergentMonk
+/scripts/qada_mine.py @EmergentMonk
+/tests/test_qada_mine.py @EmergentMonk
 /scripts/qada300_persistence.py @EmergentMonk
 /scripts/qada301_compensator.py @EmergentMonk
 /tests/test_qada301.py @EmergentMonk

@@ -6,6 +6,16 @@ This is a new Ada/SPARK project, not the Python QEC repository. Make scoped
 changes on a branch and draft PR; do not merge, tag, publish or deploy without
 owner approval. Prefer local/offline execution, no Docker, npm or cloud runtime.
 
+## QADA-MINE-001 research companion
+
+Before designing each Generation IV decoder milestone, consult the pinned
+[excavation catalogue](research/mine/README.md) and produce its milestone
+dossier. Treat source discovery, advisory scores, declared transcripts and
+executed equivalence as distinct evidence. No donor execution or code reuse
+without the existing approval/licence boundary. New decoder code belongs
+in dec/; do not change historical source or promote without independent
+execution and owner approval. Preserve negative findings and old receipts.
+
 ## Source of truth
 
 - `codes/`, `decode/`, `invariants/`: authoritative native source.

@@ -14,6 +14,57 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  qada-mine-001:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout only reviewed source anchors from pinned donor
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/QEC
+          ref: 27bbc798c4e38138ca5b0fff70b15c3271a1917d
+          path: .donor-qec-mine
+          sparse-checkout: |
+            /LICENSE_POLICY.md
+            /docs/architecture/INVARIANTS.md
+            /docs/architecture/THEORY.md
+            /docs/reports/v5.7_bp_phase_space_and_ternary_topology.md
+            /docs/reports/v6_bp_stability_spectra.md
+            /src/decoder/osd.py
+            /src/qec/analysis/correlated_noise_simulator.py
+            /src/qec/analysis/decoder_fast_path_equivalence_receipts.py
+            /src/qec/analysis/decoder_promotion_receipts.py
+            /src/qec/analysis/early_termination_via_dark_state_proofs.py
+            /src/qec/decoder/qutrit/exact.py
+            /src/qec/diagnostics/bp_freeze_detection.py
+            /src/qec/runtime/dark_state_mask_runtime_engine.py
+            /src/qec/runtime/idempotence_class_detector.py
+            /src/qec/runtime/runtime_skip_safety_validator.py
+            /src/qec_qldpc_codes.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify catalogue, independently pinned donor and audit replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_qada_mine.py -v
+          mkdir -p evidence/qada-mine
+          python3 scripts/qada_mine.py audit --donor .donor-qec-mine > evidence/qada-mine/audit.json
+          python3 scripts/qada_mine.py verify --donor .donor-qec-mine evidence/qada-mine/audit.json
+          (cd evidence/qada-mine && sha256sum audit.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain excavation provenance evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada-mine-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada-mine/
+          if-no-files-found: error
+          retention-days: 30
+
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
