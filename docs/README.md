@@ -13,6 +13,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [Generation IV roadmap](../ROADMAP-V4.md) | Deferred quantum decoder research |
 | [QADA-300 Persistence Lab](QADA300_PERSISTENCE_LAB.md) | Bounded recurrence and exact null models |
 | [QADA-301 Compensator](QADA301_COMPENSATOR.md) | Exact GF(3) symmetry sectors and observation partitions |
+| [QADA-302 Dirac Bridge](QADA302_DIRAC_BRIDGE.md) | Finite-field compressed square and coupling controls |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |
