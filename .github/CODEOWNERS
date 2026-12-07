@@ -229,3 +229,11 @@
 /research/QADA307_PROTOCOL.md @EmergentMonk
 /research/QADA306_OWNER_RESULTS.md @EmergentMonk
 /docs/QADA307_RELEASE_AUDIT.md @EmergentMonk
+
+# Generation IV decoder interface and frozen qualification.
+/dec/ @EmergentMonk
+/scripts/qada400_qualify.py @EmergentMonk
+/tests/test_qada400.py @EmergentMonk
+/fixtures/qada400_protocol.json @EmergentMonk
+/research/QADA400_PROTOCOL.md @EmergentMonk
+/docs/QADA400_DECODER_INTERFACE.md @EmergentMonk

@@ -20,8 +20,8 @@ complete historical Python decoder equivalence.
   `27bbc798c4e38138ca5b0fff70b15c3271a1917d`.
 - **Generation I (released):** [Beyond Conformance](ROADMAP.md) · [v1.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
 - **Generation II (released):** [The Self-Correcting Machine](ROADMAP-V2.md) · [v2.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0).
-- **Active research roadmap:** [Generation III — The Persistence Engine](ROADMAP-V3.md).
-- **Deferred research:** [Generation IV — The Adaptive Quantum Decoder](ROADMAP-V4.md).
+- **Generation III (released):** [The Persistence Engine](ROADMAP-V3.md) · [v3.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0).
+- **Active research roadmap:** [Generation IV — The Adaptive Quantum Decoder](ROADMAP-V4.md).
 - **Documentation:** [docs/README.md](docs/README.md), including the verbatim
   mirror in [docs/reference/qec/](docs/reference/qec/).
 - **Source layout:** `codes/` exact algebra and bounded native decoders;
@@ -506,3 +506,11 @@ The [QADA-307 release audit](docs/QADA307_RELEASE_AUDIT.md) defines the
 1200-case qualification and owner release gate. Negative results remain
 part of the research record; no production decoder promotion or physical
 fault-tolerance claim. Generation IV remains deferred.
+
+## Generation IV — The Adaptive Quantum Decoder
+
+The owner has released [v3.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0).
+[Generation IV](ROADMAP-V4.md) begins with QADA-400, a syndrome-only
+common interface in [dec/](dec/), independent bounded small-code oracles
+and frozen native adapters. Historical decode/ and codes/ remain intact.
+See [scope and reproduction](docs/QADA400_DECODER_INTERFACE.md).

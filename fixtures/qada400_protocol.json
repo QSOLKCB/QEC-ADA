@@ -1,0 +1,46 @@
+{
+  "schema": "qada400-protocol-v1",
+  "baseline": "8aa48f823e0f17e09e420c822f228213495bc657",
+  "baseline_tree": "abba1e9dc650dfdde9cad2a1204b3e2af887e08c",
+  "seed": "qada400-evaluation-v1",
+  "convention": "X then Z; syndrome row_X*z-row_Z*x; additive correction",
+  "exact_bounds": {
+    "gf2_sites": 7,
+    "gf3_sites": 5
+  },
+  "prior": "minimum joint Pauli weight; no degenerate maximum likelihood claim",
+  "models": [
+    "fixed5",
+    "config-fixed5",
+    "config-ambiguous2",
+    "css4",
+    "steane7",
+    "toric22",
+    "toric23",
+    "toric33"
+  ],
+  "toric_samples": 64,
+  "frozen_blobs": {
+    "codes/qec_binary_css.adb": "1b82073c86508a8a311b1913f87b6ee097ebe4be",
+    "codes/qec_binary_css.ads": "1920b81d07dca6fc55d8899365fcd3b02410d918",
+    "codes/qec_configurable.adb": "0532f13cb1c65a90995f2fa394335a05de554ab6",
+    "codes/qec_configurable.ads": "7080f1271c5c7cf5e85746752bcca0574bfa66e3",
+    "codes/qec_gf3.adb": "44ce2271098a548c7fd0e90cd3591c90eda237cd",
+    "codes/qec_gf3.ads": "da6e46ee546865ea789555110b0176a708be791a",
+    "codes/qec_linear_gf3.adb": "6f06596b258313413855e2031d85b54fbb62918a",
+    "codes/qec_linear_gf3.ads": "cf56756df585d91c5d34f568ad24ca5990002386",
+    "codes/qec_proof_kernel.adb": "b475577cb4a79a6f8fae05d5c7507261f6abb900",
+    "codes/qec_proof_kernel.ads": "9743b20b459bdcb58f6d1954f55b5d25bfd8f938",
+    "codes/qec_qutrit.adb": "bbb5910a51f16667651a47c6d824ca099b0b4698",
+    "codes/qec_qutrit.ads": "dd5f906d4801cd44ead649aa7dc54844fc571e7e",
+    "codes/qec_toric.adb": "6f6404a9a1e024e864b7d2ac1603991087057d02",
+    "codes/qec_toric.ads": "ee75417e3dc65da1e30870e9a26ca69fc688816b",
+    "fixtures/qada307_protocol.json": "cf1fc4cbc84712b2fcabf594a6e1b9561b92b465",
+    "scripts/phase1e_reference.py": "e80eff4387ad43b11da4ba72b4ba5140222433be",
+    "scripts/phase1i_css_pauli.py": "9d8906ca0e26f08adbfe31d57445aed2b37395c4",
+    "scripts/qada104_decoder.py": "425136ef5f85e3d4ed2a11047f4c9df9fba1066f",
+    "scripts/qada104_experiment.py": "ead7fb6c57f4d372e32fb9140cc8a9d68c837628",
+    "scripts/qada307_qualify.py": "05a42ebc739edecb5b17f12560399b68c6ad12f3",
+    "src/qec_binary_cli.adb": "81a600c0cee717c0cfc59e5192e49595951b3e9f"
+  }
+}
