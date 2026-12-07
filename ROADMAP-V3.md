@@ -53,7 +53,7 @@ pipeline, not a proof that such a pipeline improves QEC-ADA.
 | QADA-306 — THE ADAPTIVE KERNEL | v2.7.0 | Integrated candidate ranking, OPT and native Ada/SPARK |
 | QADA-307 — THE PERSISTENCE ENGINE | v3.0.0 | Independent qualification, adversarial trials, release audit |
 
-QADA-300 merged via [PR #30](https://github.com/QSOLKCB/QEC-ADA/pull/30) at `4e3e4aafda5e3b8ae0b5ae61e59e0801926c110f`; final PR correctness [run 47792857518](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47792857518) passed. QADA-301 merged via [PR #31](https://github.com/QSOLKCB/QEC-ADA/pull/31) at b8f7838634fe4ead9c32fdee92d3539ec738ef73; final PR correctness [run 47799696197](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47799696197) passed. QADA-302 is the next implementation candidate, not a release.
+QADA-300 merged via [PR #30](https://github.com/QSOLKCB/QEC-ADA/pull/30) at `4e3e4aafda5e3b8ae0b5ae61e59e0801926c110f`; final PR correctness [run 47792857518](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47792857518) passed. QADA-301 merged via [PR #31](https://github.com/QSOLKCB/QEC-ADA/pull/31) at b8f7838634fe4ead9c32fdee92d3539ec738ef73; final PR correctness [run 47799696197](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47799696197) passed. QADA-302 merged via [PR #32](https://github.com/QSOLKCB/QEC-ADA/pull/32) at 5afc39c459bda894c11ed57b85fea9480ddaa92d; final PR correctness [run 47806778577](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47806778577) passed. QADA-303 is the next implementation candidate, not a release.
 
 ### QADA-300 — THE PERSISTENCE LAB
 
@@ -106,6 +106,7 @@ rows/bytes/queries, parameterized SQL, atomic transactions, deterministic tie
 ordering, no overwrite of evidence, explicit schema migration and stale/model
 mismatch refusal. Test restart, duplicates, collisions, corrupted/stale data,
 capacity, rollback, and cold/warm cost against exact lookup.
+See [QADA-303 protocol](research/QADA303_PROTOCOL.md) and [implementation guide](docs/QADA303_RAINBOW_ARCHIVE.md).
 
 ### QADA-304 — THE HIDDEN STATE
 
