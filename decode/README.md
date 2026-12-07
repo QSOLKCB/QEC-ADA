@@ -51,13 +51,13 @@ the syndrome-only lookup must not receive planted errors.
 
 ## Outstanding decoding work
 
-The [active Generation II roadmap](../ROADMAP-V2.md) investigates
+The [released Generation II roadmap](../ROADMAP-V2.md) investigates
 classical computational resilience. INV-TOMO signatures, temporal
 observability and algebraic routing are not new quantum logical decoders.
 No signature, observed zero or successful route independently authorizes
 recovery. The QADA-104 negative logical-error result remains unpromoted.
 
-Finish QADA-205 and QADA-206 before opening a new decoder generation.
+Generation II is released. [Generation III](../ROADMAP-V3.md) investigates persistence; advanced decoding is deferred to [Generation IV](../ROADMAP-V4.md).
 A common decoder interface, scalable native GF(2)/GF(3) BP, beyond-radius-one
 decoding, dynamic repeated-syndrome decoding (Phase 1J), geometry-aware
 correlation and independently evaluated INV-TOMO integration remain

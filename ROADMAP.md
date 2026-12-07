@@ -2,7 +2,7 @@
 
 **Generation I — completed and released as [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).**
 This document records the original QADA-101–106 plan and its acceptance gates,
-not the active implementation roadmap. See [Generation II](ROADMAP-V2.md) for
+not the active implementation roadmap. See [Generation II](ROADMAP-V2.md) for the completed resilience programme and [Generation III](ROADMAP-V3.md) for
 active research and [porting history](docs/PORTING.md). The historical QEC
 roadmap in the verbatim mirror and the v1.0.0 release tree remain immutable.
 

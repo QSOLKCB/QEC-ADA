@@ -1,0 +1,32 @@
+# MISSION QEC-ADA IV — THE ADAPTIVE QUANTUM DECODER
+
+**Deferred programme; target v4.0.0.** No implementation or release claim.
+Open after the owner-controlled Generation III decision. If persistence
+hypotheses fail, retain conventional decoder research and negative evidence.
+
+| Milestone | Candidate | Scope |
+| --- | --- | --- |
+| QADA-400 | v3.1.0 | Common syndrome-only decoder interface; exact small-code oracle and frozen baselines |
+| QADA-401 | v3.2.0 | Scalable native GF(2)/GF(3) BP, bounded iterations, degeneracy and exact classification |
+| QADA-402 | v3.3.0 | Beyond-radius-one candidate search, ambiguity/refusal, CSS Pauli X/Z/Y joint priors |
+| QADA-403 | v3.4.0 | Phase 1J repeated/noisy syndrome decoding with explicit spacetime error model |
+| QADA-404 | v3.5.0 | Geometry-aware correlations, independent code-family holdouts and source-pinned comparisons |
+| QADA-405 | v3.6.0 | Qualified persistence-assisted inference as a separate experimental comparator |
+| QADA-406 | v4.0.0 | Logical-outcome, performance, proof and release qualification |
+
+Preserve the [decoder inventory](decode/README.md), all native radius-one
+kernels, the v1.0.0 and v2.0.0 baselines, and the unpromoted QADA-104 finding.
+Before each trial freeze code, syndrome/noise model, prior, training/held-out
+families, logical outcome definitions and improvement criterion. Decoders
+receive only admitted code, measured syndromes and allowed priors, never
+planted error or evaluator logical labels. Classify residuals independently
+against stabilizer row spaces and distinguish logical failure from unresolved
+syndrome. A zero syndrome does not establish correct logical recovery.
+Report logical error rates, unresolved rates, coverage, latency, memory,
+and matched uncertainty; no tuning against holdouts. Compare classical
+computational faults separately from quantum error models. Distinguish
+ideal syndrome, phenomenological repeated measurement and circuit-level
+models; no threshold or hardware claim without separately qualified evidence.
+Persistence may rank proposals, never grant correctness. Do not hide
+negative results or promote a candidate just because it reduces refusals.
+No automatic merge, tag or publication.

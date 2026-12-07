@@ -2,7 +2,7 @@
 
 **Candidate destination: v2.0.0 — THE RESILIENT QUANTUM KERNEL**
 
-Status: active research programme, initiated 2026-12-06. Seven scoped milestones,
+Status: completed and released as [v2.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0), 2026-12-06. Historical research programme. See [Generation III](ROADMAP-V3.md) and [deferred Generation IV](ROADMAP-V4.md). Seven scoped milestones,
 QADA-200 through QADA-206. Version targets are proposals, not release
 commitments. No experiment or theorem is deemed established by this roadmap.
 
@@ -117,12 +117,10 @@ QADA-202 merged via PR #22 at `3e7ab9e5f4bfe5841b7fdb1e9d22d823f7302647` ([Dixon
 QADA-203 merged via PR #25 at `922890b989aa893cfce9c85fef1aa6f853c1f59a` ([Hilbert network](docs/QADA203_HILBERT_NETWORK.md)).
 QADA-204 merged via PR #26 at `5ff2e684b2a6f68ee8893304204c0c10a235e817`
 ([zero-divisor router](docs/QADA204_ZERO_DIVISOR_ROUTER.md)). QADA-205 merged via PR #28 at `4e56f3d283bc5bbf7b358d57893d76f13079e5c4`
-([compression discipline](docs/QADA205_COMPRESSION_DISCIPLINE.md)). QADA-206 is an
-implementation candidate ([resilient kernel](docs/QADA206_RESILIENT_QUANTUM_KERNEL.md),
-[release qualification](docs/QADA206_RELEASE_AUDIT.md)); v2.0.0 remains unreleased. The annihilation-guided scheduling superiority criterion
+([compression discipline](docs/QADA205_COMPRESSION_DISCIPLINE.md)). QADA-206 is released at v2.0.0 (commit `2186e43ba9f320b73ea00bfb7bbf96da5800a952`, tree `6001b8d5e064a7da548b6130c82e04109eab0bc8`) ([resilient kernel](docs/QADA206_RESILIENT_QUANTUM_KERNEL.md),
+[release qualification](docs/QADA206_RELEASE_AUDIT.md)); v2.0.0 is released. The annihilation-guided scheduling superiority criterion
 failed; retain the graph and experimental policy without promotion.
-Complete QADA-205, QADA-206 and owner-controlled v2.0.0 qualification
-before a proposed Generation III decoder programme. Phase 1J remains open;
+Generation II is complete. Generation III investigates persistence; the decoder programme and Phase 1J are deferred to Generation IV. Phase 1J remains open;
 Generation II resilience is not general quantum decoding. Donor execution, software reuse and theorem
 refinement remain separately gated.
 

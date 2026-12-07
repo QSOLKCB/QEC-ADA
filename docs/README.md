@@ -8,7 +8,10 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Native design, execution and proof boundaries |
 | [PORTING.md](PORTING.md) | Historical QEC-to-Ada migration sequence |
 | [Generation I roadmap](../ROADMAP.md) | Completed v1.0.0 milestones and scope |
-| [Generation II roadmap](../ROADMAP-V2.md) | Active research, QADA-200–206 and Lean/SPARK |
+| [Generation II roadmap](../ROADMAP-V2.md) | Released resilience research, QADA-200–206 and Lean/SPARK |
+| [Generation III roadmap](../ROADMAP-V3.md) | Active persistence research |
+| [Generation IV roadmap](../ROADMAP-V4.md) | Deferred quantum decoder research |
+| [QADA-300 Persistence Lab](QADA300_PERSISTENCE_LAB.md) | Bounded recurrence and exact null models |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |
@@ -44,10 +47,9 @@ Generation I is released as [v1.0.0 — The Verified Quantum Kernel](https://git
 The released native kernels and research lanes have separately documented
 execution, proof and experimental limits; the correlated decoder remains
 experimental. The archived QEC material is reference context, not a claim
-of complete native parity. Generation II is active on main through merged
-QADA-204 and INV-TOMO-002, with QADA-205 and QADA-206 still planned.
+of complete native parity. Generation II is released as v2.0.0. Generation III begins with QADA-300.
 See the [decoder capability index](../decode/README.md) and
-[active roadmap](../ROADMAP-V2.md). The resilience programme does not
+[active roadmap](../ROADMAP-V3.md). The resilience programme does not
 establish new general quantum decoding capabilities.
 
 
