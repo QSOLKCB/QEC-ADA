@@ -536,3 +536,13 @@ logical coset verification. Freeze development, independent family and
 size holdouts; no fitting or tuning on them. INVARIANT/QEC donor pins are
 static references, not executing dependencies or proof transfer. Preserve
 negative results; no promotion.
+
+## QADA-405 persistence boundary
+
+Freeze history-only training and distinct evaluation seed namespaces. Keep
+family holdouts outside training; report observation overlaps and aliasing.
+Persistence ranks the identical feasible geometry pool, never authorizes
+correction or overrides an existing baseline refusal. Guarded policy may
+only retain an equivalent baseline coset or refuse. Independently verify
+history/class/cost/coset, preserve complete archive replay and negative
+results. No online adaptation, threshold, proof transfer or promotion.

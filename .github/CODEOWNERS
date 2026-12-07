@@ -283,3 +283,10 @@
 /research/QADA403_OWNER_RESULTS.md @EmergentMonk
 /docs/QADA404_CORRELATION_ENGINE.md @EmergentMonk
 /.github/workflows/qada404.yml @EmergentMonk
+
+/scripts/qada405_qualify.py @EmergentMonk
+/tests/test_qada405.py @EmergentMonk
+/fixtures/qada405_protocol.json @EmergentMonk
+/research/QADA405_PROTOCOL.md @EmergentMonk
+/docs/QADA405_PERSISTENT_DECODER.md @EmergentMonk
+/.github/workflows/qada405.yml @EmergentMonk

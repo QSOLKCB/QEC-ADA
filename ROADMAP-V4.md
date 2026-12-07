@@ -78,3 +78,10 @@ v3.5.0 candidate: [protocol](research/QADA404_PROTOCOL.md),
 [QADA-403 owner results](research/QADA403_OWNER_RESULTS.md).
 Geometry-aware candidate cost ablations, independent code-family holdouts,
 QEC/INVARIANT source pins and native batch parity. Qualification pending.
+
+## QADA-405 — The Persistent Decoder
+
+v3.6.0 candidate: [protocol](research/QADA405_PROTOCOL.md) and
+[guide](docs/QADA405_PERSISTENT_DECODER.md). Frozen observation archive,
+conditional and shuffled ranking ablations, guarded coset preservation,
+family holdouts and independent native batch qualification. No promotion.
