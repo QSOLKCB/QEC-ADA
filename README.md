@@ -496,3 +496,13 @@ bounded recovery, guarded routing and local transactional research replay.
 See [scope and reproduction](docs/QADA206_RESILIENT_QUANTUM_KERNEL.md) and
 [owner release qualification](docs/QADA206_RELEASE_AUDIT.md). No general
 quantum decoder or trusted-evidence authority is conferred.
+
+## Generation III — The Persistence Engine (v3.0.0 candidate)
+
+Bounded recurrence, symmetry sectors, finite-field compression, audited
+historical lookup, probabilistic inference, continuous refinement and
+adaptive candidate ordering behind independent complete-result verification.
+The [QADA-307 release audit](docs/QADA307_RELEASE_AUDIT.md) defines the
+1200-case qualification and owner release gate. Negative results remain
+part of the research record; no production decoder promotion or physical
+fault-tolerance claim. Generation IV remains deferred.

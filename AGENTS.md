@@ -456,3 +456,11 @@ No shortcut around checkpoints, codec, temporal, route or guard. Keep
 synthetic side-channel assumptions explicit; no physical fault claims.
 Proof applies only to executing adaptive arithmetic/equality declarations.
 Do not promote before QADA-307 qualification and owner approval.
+
+## QADA-307 release boundary
+
+Freeze the committed protocol and previous implementation blobs. Require
+full legacy and independent candidate transcripts, actual archive refusal
+controls and native differential before correctness PASS. Retain negative
+work results, paired class uncertainty, and separately scoped proof evidence.
+Owner alone releases v3.0.0; no production promotion or Generation IV work.

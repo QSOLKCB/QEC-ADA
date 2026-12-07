@@ -18,6 +18,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [QADA-304 Hidden State](QADA304_HIDDEN_STATE.md) | Exact rational supervised HMM and grouped diagnostic evaluation |
 | [QADA-305 Newton Engine](QADA305_NEWTON_ENGINE.md) | Bounded continuous refinement and grid comparison |
 | [QADA-306 Adaptive Kernel](QADA306_ADAPTIVE_KERNEL.md) | Matched diagnostic ordering and native full-result gate |
+| [QADA-307 Persistence Engine](QADA307_RELEASE_AUDIT.md) | Held-out qualification and owner release gate |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |

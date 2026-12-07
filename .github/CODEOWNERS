@@ -221,3 +221,11 @@
 /research/QADA306_PROTOCOL.md @EmergentMonk
 /research/QADA305_OWNER_RESULTS.md @EmergentMonk
 /docs/QADA306_ADAPTIVE_KERNEL.md @EmergentMonk
+
+# QADA-307 final qualification.
+/scripts/qada307_qualify.py @EmergentMonk
+/tests/test_qada307.py @EmergentMonk
+/fixtures/qada307_protocol.json @EmergentMonk
+/research/QADA307_PROTOCOL.md @EmergentMonk
+/research/QADA306_OWNER_RESULTS.md @EmergentMonk
+/docs/QADA307_RELEASE_AUDIT.md @EmergentMonk

@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'spark/**'
+      - 'scripts/qada307_qualify.py'
+      - 'fixtures/qada307_protocol.json'
+      - 'tests/test_qada307.py'
       - 'invariants/qec_adaptive_gate.*'
       - 'src/qec_adaptive_cli.adb'
       - 'invariants/qec_trust_gate.*'
