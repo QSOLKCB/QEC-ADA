@@ -155,6 +155,28 @@ class QualificationOptimizationTests(unittest.TestCase):
             "optimized_reconstructions_per_side":17,
             "removed_reconstructions_both_sides":204,"scope":"SEVEN_POLICY_LANE_ONLY"})
 
+    def test_analyze_reference_binding(self):
+        # A local logical-outcome variable must not shadow the imported
+        # reference runner anywhere in analyze(), including performance.
+        import dis
+        self.assertNotIn("reference_runner",lab.analyze.__code__.co_varnames)
+        loads=[i.argval for i in dis.get_instructions(lab.analyze)
+               if i.opname=="LOAD_GLOBAL"]
+        self.assertIn("reference_runner",loads)
+        # Exercise the real entry point up to the native runtime boundary.
+        # Deliberately stop before native execution; the full CI comparison
+        # executes the entire function without mocks.
+        class RuntimeBoundary(Exception):
+            pass
+        temporal=lab.reference_runner.previous.previous.previous
+        with patch.object(lab.reference_runner,"protocol",
+                          wraps=lab.reference_runner.protocol) as protocol, \
+             patch.object(temporal,"runtime",side_effect=RuntimeBoundary) as runtime:
+            with self.assertRaises(RuntimeBoundary):
+                lab.analyze()
+            protocol.assert_called_once_with()
+            runtime.assert_called_once_with()
+
     def test_progress_is_stderr_only(self):
         import contextlib
         import io

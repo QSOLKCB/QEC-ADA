@@ -23,7 +23,7 @@ from dec.spacetime_eval import HistoryEvaluator,check_search
 from dec.joint_search import Decoder as SpatialDecoder
 from dec import adaptive as ad, adaptive_eval as ae
 from dec import qualification_opt as qo
-import qada406_qualify as original
+import qada406_qualify as reference_runner
 
 BASELINE="d005519bd4c50a89afba606167c301a2bd2d21cb"
 PROTOCOL=ROOT/"fixtures/qada_opt002_protocol.json"
@@ -32,14 +32,14 @@ MAX_RECEIPT=4_000_000
 SOURCES=("scripts/qada_opt002.py","dec/qualification_opt.py","tests/test_qada_opt002.py",
          "fixtures/qada_opt002_protocol.json","research/QADA_OPT002_PROTOCOL.md",
          "docs/QADA_OPT002_QUALIFICATION.md",".github/workflows/qada-opt002.yml")
-git,git_id=original.git,original.git_id
-execution_provenance=original.execution_provenance
-validate_provenance=original.validate_provenance
-archive=original.archive
-open_temp=original.open_temp
+git,git_id=reference_runner.git,reference_runner.git_id
+execution_provenance=reference_runner.execution_provenance
+validate_provenance=reference_runner.validate_provenance
+archive=reference_runner.archive
+open_temp=reference_runner.open_temp
 demand=require
-sha=original.sha
-blob=original.previous.previous.previous.opt.workers.blob
+sha=reference_runner.sha
+blob=reference_runner.previous.previous.previous.opt.workers.blob
 LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 
 
@@ -59,8 +59,8 @@ def protocol():
 
 
 def analyze():
-    p=original.protocol()
-    temporal=original.previous.previous.previous
+    p=reference_runner.protocol()
+    temporal=reference_runner.previous.previous.previous
     bun,timer,identity=temporal.runtime()
     proof_controls=ae.cost_controls()
     start=time.perf_counter_ns()
@@ -182,19 +182,19 @@ def analyze():
         evaluated=temporal.outcomes(lab,frames,tables)
         paired={}
         for label,obs,net,count in frames:
-            original=lab.classify(net,obs,tables["pool_geometry"][obs])[0]
+            baseline_outcome=lab.classify(net,obs,tables["pool_geometry"][obs])[0]
             for policy,table in tables.items():
                 actual=lab.classify(net,obs,table[obs])[0]
-                paired.setdefault(policy,Counter())[original+" -> "+actual]+=count
+                paired.setdefault(policy,Counter())[baseline_outcome+" -> "+actual]+=count
                 if policy=="adaptive_exact":
-                    require(actual==original,"adaptive exact changed logical outcome")
+                    require(actual==baseline_outcome,"adaptive exact changed logical outcome")
                 if policy=="adaptive_consensus" and actual!="DETECTED_UNRESOLVED":
-                    require(actual==original,"consensus changed admitted logical outcome")
+                    require(actual==baseline_outcome,"consensus changed admitted logical outcome")
         evaluated["paired_geometry"]=paired
         times["evaluation_ns"]=time.perf_counter_ns()-start
         perf_keys=keys[:p["performance_targets"]]
         progress(f"{code.name}: unchanged one-shot performance controls")
-        times["performance"]=original.performance(candidate,decoder,perf_keys,tables["pool_geometry"],
+        times["performance"]=reference_runner.performance(candidate,decoder,perf_keys,tables["pool_geometry"],
                                          p["performance_repeats"])
         work["performance_targets"]=len(perf_keys)
         work["performance_baseline_native_calls"]=len(perf_keys)*p["performance_repeats"]
@@ -214,7 +214,7 @@ def analyze():
             sha(ae.PROBE.read_bytes())==proof_controls["probe_sha256"],"runtime or archive changed")
     timings["python_peak_rss_kib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     timings["child_peak_rss_kib"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-    original.validate_performance(timings)
+    reference_runner.validate_performance(timings)
     return {"models":reports,"groups":groups,"runtime":identity,
             "training_archive":history.record(),"training_archive_sha256":history.identity,
             "cost_controls":proof_controls,"correctness":"MATCHED_ADAPTIVE_RELEASE_CANDIDATE_PASS",
@@ -229,7 +229,7 @@ def analyze():
 def source_snapshot():
     p=protocol()
     # Retain every historical loaded-source and provenance check.
-    old=original.source_snapshot()
+    old=reference_runner.source_snapshot()
     commit=old["commit"]
     hashes=dict(old["source_sha256"])
     for path in sorted(set(SOURCES)|set(p["frozen_blobs"])):
@@ -273,7 +273,7 @@ def compare(repeat=1):
         for name in (("reference","optimized") if i%2==0 else ("optimized","reference")):
             progress(f"A/B pair {i+1}/{repeat}: {name} analyze")
             start=time.perf_counter_ns()
-            result,observations=(original.analyze() if name=="reference" else analyze())
+            result,observations=(reference_runner.analyze() if name=="reference" else analyze())
             elapsed=time.perf_counter_ns()-start
             raw=canonical(result)
             if baseline_bytes is None:
@@ -418,7 +418,7 @@ def verify(path):
         return type(a) is int and 0<=a<2**63
     require(observations_valid(recorded.get("observations"),expected["observations"]),
             "invalid descriptive observations")
-    original.validate_performance(recorded["observations"])
+    reference_runner.validate_performance(recorded["observations"])
     expected["observations"]=recorded["observations"]
     require_snapshot(snapshot)
     require(canonical(expected)==raw,"receipt differs from complete semantic replay")
