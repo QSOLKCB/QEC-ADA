@@ -206,8 +206,10 @@ class PersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/"receipt.json"
             stderr = StringIO()
-            with patch.object(lab.os, "unlink", side_effect=OSError("injected cleanup")), \\
-                    redirect_stderr(stderr):
+            with (
+                patch.object(lab.os, "unlink", side_effect=OSError("injected cleanup")),
+                redirect_stderr(stderr),
+            ):
                 digest = lab.create(path)
                 with self.assertRaises(FileExistsError):
                     lab.create(path)
