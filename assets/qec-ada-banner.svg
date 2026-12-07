@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">QEC-ADA v4.0.0 — The Adaptive Quantum Decoder</title>
+  <desc id="desc">Generation IV of QSOL-IMC. An abstract finite-field detector graph, Ada, SPARK, Python and Bun.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080e1c"/><stop offset="1" stop-color="#142c3d"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2="0"><stop stop-color="#34d6cc"/><stop offset="1" stop-color="#8be9fd"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8cd4e0" stroke-opacity=".08"/></pattern>
+    <clipPath id="clip"><rect x="1" y="1" width="1198" height="358" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <path d="M0 292H1200M0 294H1200" stroke="#87b7cb" stroke-opacity=".18"/>
+    <path d="M0 0H1200" stroke="#34d6cc" stroke-width="6"/>
+    <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#ecf7fb">
+      <text x="52" y="48" font-size="15" letter-spacing="4" fill="#7adbd7">QSOL-IMC / GENERATION IV</text>
+      <text x="48" y="135" font-size="78" font-weight="750" letter-spacing="-2">QEC-ADA</text>
+      <text x="51" y="179" font-size="26" font-weight="650" letter-spacing="1.1">THE ADAPTIVE QUANTUM DECODER</text>
+      <rect x="52" y="202" width="106" height="35" rx="6" fill="#134c58" stroke="#55e1d5"/>
+      <text x="105" y="225" text-anchor="middle" font-size="18" font-weight="700" fill="#d2fffa">v4.0.0</text>
+      <text x="178" y="224" font-size="17" fill="#b9d2e1">GF(2) / GF(3) · ADA / SPARK · PYTHON · BUN</text>
+      <text x="52" y="268" font-size="14" fill="#a1b9cc" letter-spacing="1.2">EXACT INFERENCE / BOUNDED RESEARCH / REPLAYABLE EVIDENCE</text>
+      <text x="52" y="330" font-size="16" fill="#b9d2e1">Observe · Correlate · Infer · Verify</text>
+      <text x="1148" y="330" text-anchor="end" font-size="16" font-weight="650" fill="#83e3da">CORRECTNESS OUTRANKS SPEED</text>
+    </g>
+    <g transform="translate(864 52)">
+      <g fill="none" stroke="#7fb9cf" stroke-opacity=".32" stroke-width="1.5">
+        <path d="M0 30L88 0L176 30L88 60Z M0 95L88 65L176 95L88 125Z M0 160L88 130L176 160L88 190Z"/>
+        <path d="M0 30V160M88 0V130M176 30V160M88 60V190M0 30L88 65L176 30M0 95L88 130L176 95"/>
+        <path d="M0 95L88 60L176 95M0 160L88 125L176 160"/>
+      </g>
+      <g fill="#102536" stroke="#98c9d6" stroke-width="2">
+        <circle cx="0" cy="30" r="6"/>
+        <circle cx="88" cy="0" r="6"/>
+        <circle cx="176" cy="30" r="6"/>
+        <circle cx="88" cy="60" r="6"/>
+        <circle cx="0" cy="95" r="6"/>
+        <circle cx="88" cy="65" r="6"/>
+        <circle cx="176" cy="95" r="6"/>
+        <circle cx="88" cy="125" r="6"/>
+        <circle cx="0" cy="160" r="6"/>
+        <circle cx="88" cy="130" r="6"/>
+        <circle cx="176" cy="160" r="6"/>
+        <circle cx="88" cy="190" r="6"/>
+      </g>
+      <path d="M0 30L88 65L88 130L176 160" fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#5ce8da" stroke="#d0fff9" stroke-width="1.2"><circle cx="0" cy="30" r="7"/><circle cx="88" cy="65" r="7"/><circle cx="88" cy="130" r="7"/><circle cx="176" cy="160" r="7"/></g>
+      <g fill="#c4dce7" font-family="monospace" font-size="12"><text x="198" y="34">t=0</text><text x="198" y="99">t=1</text><text x="198" y="164">t=2</text><text x="88" y="217" text-anchor="middle" fill="#83e3da">DETECTOR HISTORY</text></g>
+    </g>
+  </g>
+  <rect x="1" y="1" width="1198" height="358" rx="20" fill="none" stroke="#486173" stroke-width="2"/>
+</svg>

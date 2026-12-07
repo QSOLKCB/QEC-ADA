@@ -1,546 +1,264 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<p align="center">
+  <img src="assets/qec-ada-banner.svg" alt="QEC-ADA v4.0.0 — The Adaptive Quantum Decoder, Generation IV · QSOL-IMC" width="1200">
+</p>
+
 # QEC-ADA
 
-**Independent native Ada/SPARK implementation of selected, deterministic QEC kernels.**
+**Independent quantum error-correction research in Ada/SPARK and Python.**
 
-QEC-ADA is an independent implementation, not a fork of QSOLKCB/QEC or a
-complete port of its Python research programme. Generation I delivered
-bounded native GF(3) qutrit decoding, configurable stabilizer and periodic
-toric code kernels, GF(2) CSS residual classification, exact algebra,
-scoped SPARK verification and reproducible evidence. Generation II extends
-these foundations with classical computational fault observation and
-recovery, Dixon algebra, finite-field tomography and guarded routing.
+[![Release v4.0.0](https://img.shields.io/badge/release-v4.0.0-087F8C)](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0)
+[![License MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue)](LICENSE)
+[![Ada 2022](https://img.shields.io/badge/Ada-2022-213E63)](qec_ada.gpr)
+[![Python stdlib](https://img.shields.io/badge/Python-stdlib-306998)](GETTING_STARTED.md)
+[![Bun 1.4.5](https://img.shields.io/badge/Bun-1.4.5-F3D5AE)](docs/QADA_OPT001_TOOLCHAIN.md)
 
-The native decoder capabilities and their limits are indexed in
-[decode/README.md](decode/README.md). Classical computation faults and
-quantum error models remain separate: the new resilience experiments do
-not establish general quantum decoding, hardware fault tolerance or
-complete historical Python decoder equivalence.
+[![Correctness](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/validate.yml)
+[![Spacetime](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada403.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada403.yml)
+[![Geometry](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada404.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada404.yml)
+[![Persistence](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada405.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada405.yml)
+[![Adaptive](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada406.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada406.yml)
+[![OPT-001](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt001.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt001.yml)
+[![OPT-002](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt002.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt002.yml)
+[![Scoped SPARK proof](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/proof.yml/badge.svg)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/proof.yml)
 
-- **Reference:** [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC) at pinned commit
-  `27bbc798c4e38138ca5b0fff70b15c3271a1917d`.
-- **Generation I (released):** [Beyond Conformance](ROADMAP.md) · [v1.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
-- **Generation II (released):** [The Self-Correcting Machine](ROADMAP-V2.md) · [v2.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0).
-- **Generation III (released):** [The Persistence Engine](ROADMAP-V3.md) · [v3.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0).
-- **Active research roadmap:** [Generation IV — The Adaptive Quantum Decoder](ROADMAP-V4.md).
-- **Documentation:** [docs/README.md](docs/README.md), including the verbatim
-  mirror in [docs/reference/qec/](docs/reference/qec/).
-- **Source layout:** `codes/` exact algebra and bounded native decoders;
-  `decode/` single-check primitive and decoder capability index;
-  `routing/` classical selection, reservation and scheduling;
-  `invariants/` verification contracts; `spectral/` graph diagnostics;
-  `formal/` theorem traceability; `spark/` scoped proof targets;
-  `scripts/` independent oracles, research decoders and evidence tools;
-  `research/` research protocols and investigations.
-- **Fixtures:** `fixtures/qec_reference_manifest.json` records Git blob
-  hashes of 103 preserved reference files; two support assets are explicitly
-  excluded (see [reference note](docs/REFERENCE.md)).
-- **GUI:** open [gui/index.html](gui/index.html) locally in a modern desktop
-  browser—no network requests, install, account, backend or build step.
-- **Licensing:** MPL-2.0, with attribution in [NOTICE](NOTICE).
+[**Getting started**](GETTING_STARTED.md) · [**v4.0.0 release notes**](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0) · [**Documentation**](docs/README.md) · [**Generation IV roadmap**](ROADMAP-V4.md) · [**Research catalogue**](research/mine/README.md)
 
-## Build the native CLI
+The seven execution badges track main. The separate SPARK badge tracks the
+latest applicable proof workflow (relevant PRs or manual dispatch), not
+a proof of every main commit. Immutable release evidence is recorded below.
 
-Requires a GNAT Ada compiler and GPRbuild. No runtime libraries or package
-manager are needed for the initial kernel.
+## The adaptive quantum decoder
 
-~~~sh
-gprbuild -p -P qec_ada.gpr
-./build/bin/qec_ada --help
+QEC-ADA independently implements selected deterministic finite-field kernels
+and bounded quantum decoding research from [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC).
+It is not a fork or complete source port. Generation IV combines native Ada
+joint-message arithmetic with Python graph preparation, candidate search,
+logical classification and replay. Bun is optional orchestration, required
+for full matched Python/Bun qualification. Core execution is local-first:
+no Node.js, npm, Docker, CDN, cloud service or GPU is required.
+
+**Observe · Propagate · Correlate · Remember · Infer · Eliminate · Independently verify.**
+
+[v4.0.0 — THE ADAPTIVE QUANTUM DECODER](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0)
+was published 8 December 2026 (Adelaide), completing seven Generation IV
+missions, two knowledge excavations and two optimization companions.
+
+| Released qualification | Evidence |
+| --- | ---: |
+| Final physical histories | 60,361 (60,073 exhaustive + 288 sampled) |
+| Exact adaptive observation-target matches | 260/260, including refusal controls |
+| Native history-cost probe | 115/115 |
+| Historical source blobs protected by OPT-002 | 263/263 |
+| Final post-merge execution workflows | 7/7 |
+| Original scientific result vs accelerated replay | Exact digest match |
+
+## Quick start
+
+Install Ada 2022-capable GNAT, GPRbuild and Python. Full qualification also
+requires Linux, GNU time and Bun 1.4.5. GNATprove is a separate proof tool.
+
+```bash
+git clone https://github.com/QSOLKCB/QEC-ADA.git
+cd QEC-ADA
+git switch --detach v4.0.0
+gprbuild -p -P qec_ada.gpr -cargs:Ada -O2 -gnata
 ./build/bin/qec_ada gf3 add 1 2
-./build/bin/qec_ada gf3 mul 2 2
-./build/bin/qec_ada syndrome 1 2 1 2 0 1
-~~~
-
-For the fixed qutrit code and routing pilot:
-
-~~~sh
 ./build/bin/qec_ada selftest qutrit
-./build/bin/qec_ada qutrit decode 10000 00000
-./build/bin/qec_ada qutrit lookup 0002
-./build/bin/qec_ada route 1 2 0 1 0101 0011 1010
-~~~
-
-[Algorithm, OPT design and limits](docs/PHASE1A_DECODER_ROUTING.md).
-
-On Windows use `build\bin\qec_ada.exe`. The original syndrome demo accepts a
-three-term check vector followed by a three-term error vector; it does **not**
-run a general quantum decoder.
-
-## Portable docs CLI
-
-Only the Python standard library is used. With uv:
-
-~~~sh
-uv run --no-project python scripts/qecada.py status
-uv run --no-project python scripts/qecada.py docs search qutrit
-uv run --no-project python scripts/qecada.py docs list --json
-uv run --no-project python scripts/qecada.py docs show QUTRIT_HARMONIC_QEC.md
-uv run --no-project python scripts/qecada.py verify
-uv run --no-project python scripts/qecada.py gui
-~~~
-
-Or use `python3` in place of `uv run --no-project python`. Docs search is
-offline, never fetches GitHub, and returns paths using stable source-relative
-identifiers. The catalogue deliberately distinguishes **reference** from
-**implemented** functionality.
-
-## Validation status
-
-The mirrored documents were compared by Git blob SHA-1 to their source at
-import time. Ada compilation, GNATprove proof discharge and physical hardware
-validation are separate gates; source code or a GUI demonstration alone is not
-a formal proof. See [porting plan](docs/PORTING.md) and [CI policy](AGENTS.md).
-
-## Project principles
-
-1. Independently implement mathematics; preserve donor attribution and licence.
-2. Use immutable, pinned source fixtures; never reinterpret old receipt bytes.
-3. Reproduce defined behaviour before claiming equivalence or acceleration.
-4. Keep execution and proof separate. SPARK annotations are not proof results.
-5. Local-first, reproducible, no Docker, Node, CDN or cloud dependency.
-6. Maintain reviewable PRs; no automatic release, merge or public GUI deployment.
-
-## Phase 1B — Configurable stabilizer-code pilot
-
-A separate bounded Ada decoder now accepts **1–5 qutrit sites and 1–4
-independent, commuting stabilizer checks**. It validates finite-field
-symplectic constraints, syndrome collision degeneracy, and radius-one
-correctability. OPT contributions are immutable and held together with the
-exact code-definition snapshot. A scalar path and independent Python tests
-provide cross-code validation.
-
-~~~sh
-./build/bin/qec_ada selftest config
-./build/bin/qec_ada config decode 2 10 01 0010 0001
-~~~
-
-[Phase 1B implementation and limits](docs/PHASE1B_CONFIGURABLE.md).
-
-An isolated GNATprove 16.1.0 GF(3) arithmetic proof target completed
-**28/28 checks**. See [proof receipt](docs/PHASE1B_SPARK_PROOF.md).
-This does not certify the configurable decoder, OPT cache, or hardware QEC.
-
-## Phase 1C — Observational SPECTRAL/Tanner + deterministic Strowger
-
-The separately compiled `qec_research` CLI adds **exact bounded Tanner
-graphs**, non-backtracking 4th-moment calculations, and a classical
-Strowger event-stream pilot.
-
-~~~sh
-gprbuild -p -P qec_ada.gpr
-./build/bin/qec_research tanner 2 1100 0012
-./build/bin/qec_research strowger 1020 3333 1100 0100 0010 none
-~~~
-
-See [Phase 1C scope and evidence boundaries](docs/PHASE1C_TANNER_SPECTRAL.md).
-Observational diagnostics do not alter decoder execution. No universal
-eigensolver or physical QEC / audible physics claim is made.
-
-### SPECTRAL export, 24-bit sonification and Strowger receipt replay
-
-~~~sh
-uv run --no-project python scripts/tanner_spectral_export.py \
-  2 1100 0012 --output /tmp/qecada-tanner.json
-uv run --no-project python scripts/tanner_sonify.py \
-  2 1100 0012 --wav /tmp/qecada-tanner.wav \
-  --manifest /tmp/qecada-tanner-audio.json
-
-uv run --no-project python scripts/strowger_receipt.py create \
-  /tmp/qecada-route.json 1020 3333 1100 0100 0010 none \
-  --request-id demo-001
-uv run --no-project python scripts/strowger_receipt.py verify \
-  /tmp/qecada-route.json
-~~~
-
-The graph-to-audio demonstration produces **48 kHz signed 24-bit PCM**,
-not 16-bit, and is deliberately distinct from SPECTRAL QEC/APP's separate
-decoder event-import and render-receipt protocol. All receipt verification
-remains offline with the Python standard library.
-
-## Phase 1D — Sparse non-backtracking spectral observatory
-
-A separate native Ada graph observer computes numerical dominant
-**recurrent-component** non-backtracking spectral radii, IPR, top-energy
-concentration and stable edge-sensitivity rankings. Sparse edge
-transitions and deterministic SCC handling avoid a dense Hashimoto matrix
-and periodicity-induced failure of naive power iteration.
-
-~~~sh
-./build/bin/qec_research spectral 2 1100 0012
-./build/bin/qec_research spectral 3 111000 000111
-~~~
-
-The solver fails closed if numerical convergence is not reached. It does
-not modify the decoder or produce hardware-QEC evidence. Its mode
-vectors are local to the selected recurrent SCC, not necessarily global
-eigenvectors on reducible graphs. See
-[Phase 1D method and test contract](docs/PHASE1D_SPARSE_SPECTRAL.md).
-
-### Auditable spectral observation
-
-~~~sh
-uv run --no-project python scripts/nb_spectral_export.py create \
-  /tmp/qecada-nb-k23.json 3 111000 000111
-uv run --no-project python scripts/nb_spectral_export.py verify \
-  /tmp/qecada-nb-k23.json
-~~~
-
-This makes a canonical SHA-256 receipt binding source Tanner rows,
-independently checked exact graph metrics and the native SCC-local
-numerical spectrum. The verifier reconstructs the result from the
-declared source using only Python's standard library, no Ada binary.
-It is not a hardware-QEC certificate.
-
-## Phase 1E — Scaled sparse spectral observatory and controlled BP validation
-
-A separate native Ada executable, `qec_scale`, handles up to **128
-variables, 128 check nodes and 2,048 canonical Tanner edges**. A
-deterministic SCC-aware matrix-free non-backtracking solver reports
-numerical recurrent-block spectral radii, IPR and edge-energy metrics.
-
-A separate Python-standard-library experiment runs real **classical GF(2)
-min-sum BP** on deterministic synthetic graph/noise ensembles and records
-replayable per-iteration failures. Evaluation is **graph-blocked**: no
-shared topology between training and held-out predictive testing.
-
-The first 20-graph, 720-trial study **did not meet the preregistered
-IPR predictive threshold**. At the primary 8% noise level, held-out
-IPR AUROC was 0.595238 vs a 0.383598 edge-density baseline. This is
-a negative experimental observation, not a physical quantum prediction.
-
-~~~sh
-gprbuild -p -P qec_ada.gpr
-uv run --no-project python scripts/phase1e_experiment.py run \
-  /tmp/qecada-phase1e.json --graphs 20 --trials 12 \
-  --variables 32 --checks 24 --seed qecada-phase1e-001
-uv run --no-project python scripts/phase1e_experiment.py verify \
-  /tmp/qecada-phase1e.json
-~~~
-
-[Full Phase 1E methods, results, limits and evidence](docs/PHASE1E_SCALED_SPECTRAL_BP.md).
-The earlier small-graph decoder, SPECTRAL sonification, Strowger receipts
-and independent QEC donor provenance are preserved.
-
-### Phase 1E measurement correction (post-exec RSS)
-
-`scripts/phase1e_memory.py` now obtains Linux `VmHWM` **inside the
-executing Ada binary**, not through a potentially contaminated
-`RUSAGE_CHILDREN` high-water mark. Normal `qec_scale inspect`
-output remains unchanged; the benchmark opts in with `--native-rss`.
-Earlier CI readings obtained from the Python parent were **not isolated
-native RSS measurements** and are superseded by v2 evidence. See the
-[corrected measurements and limitations](docs/PHASE1E_SCALED_SPECTRAL_BP.md).
-
-The same Phase 1E audit also makes average precision undefined (`null`)
-when a held-out dataset contains only failures or only successes,
-matching the AUROC missing-class policy.
-
-## Phase 1F — Graph-cluster uncertainty and pinned QEC BP comparison
-
-Phase 1F keeps the original 720-trial negative result intact. Its
-**deterministic graph-blocked bootstrap** resamples held-out Tanner graph
-identities (not correlated BP trials), reports missing-class draws and
-conditional AUROC ranges, and independently replays all evidence.
-
-A separately opt-in reference lane executes the **actual pinned QEC
-`bp_decode`** on matched binary H/BSC inputs. The two decoders have
-different numerical updates: this is a controlled agreement comparison,
-not a claim of correction or algorithm parity. The initial 24 matched
-cases agreed on the frame-failure label 23 times; stronger conclusions
-require more independent graphs and code families.
-
-~~~sh
-uv run --no-project python scripts/phase1f_blocked_inference.py create \
-  /tmp/qecada-phase1e.json /tmp/qecada-phase1f-blocked.json --resamples 512
-uv run --no-project python scripts/phase1f_blocked_inference.py verify \
-  /tmp/qecada-phase1e.json /tmp/qecada-phase1f-blocked.json
-~~~
-
-The QEC reference lane requires a separately pinned donor checkout,
-NumPy and the explicit `--execute-pinned-donor` opt-in; no new
-dependency is added to the native executable or normal stdlib
-research path. See [Phase 1F source/protocol/evidence](docs/PHASE1F_GRAPH_BLOCKED_QEC_BP.md).
-
-## Phase 1G — Pinned QEC CSS code-family evaluation
-
-Phase 1G admits Tanner matrices from QEC's exact source-pinned
-`create_code` rather than only our synthetic graph generator. For
-**24 predeclared GF(8)-protograph CSS construction candidates** it checks both
-`H_X` and `H_Z` binary matrices, independent GF(2) CSS orthogonality,
-canonical graph identity and deterministic pretrial de-duplication
-within each source family. Cross-family graph-identity duplicates
-fail closed. Only the classical
-X-error/`H_Z` slice is fed to the existing native sparse observatory
-and two *different* controlled BP implementations.
-
-The `rate_0.75` code family is held out completely. Fixed code seeds,
-lifts and BSC rates are frozen; **up to 288** integer BP trials
-and **up to 48** actual QEC reference cases run on uniquely
-admitted graph topologies. All duplicate exclusions and effective
-sample counts are retained in the source-bound SHA-256 cohort.
-A full verifier reexecutes the pinned generator and decoders rather
-than approving a self-consistent hash. This remains research evidence
-**from the existing QEC generator**, not a new independent published
-QLDPC dataset or quantum-hardware result.
-
-~~~sh
-gprbuild -p -P qec_ada.gpr
-uv run --no-project --with numpy==1.26.4 python \
-  scripts/phase1g_pinned_css.py create /tmp/qecada-css.json \
-  --donor /path/to/pinned/QEC --execute-pinned-donor
-uv run --no-project --with numpy==1.26.4 python \
-  scripts/phase1g_pinned_css.py verify /tmp/qecada-css.json \
-  --donor /path/to/pinned/QEC --execute-pinned-donor
-~~~
-
-[Phase 1G scientific protocol and evidence boundaries](docs/PHASE1G_QEC_CSS_FAMILY.md).
-The original Phase 1E/1F negative outcomes and the native
-Ada GF(3) decoder, Strowger and SPECTRAL work remain unchanged.
-
-### Executed Phase 1G finding
-
-GitHub Actions verified **23 unique Tanner graphs from 24 pinned QEC
-construction candidates** (one exact within-family duplicate removed
-*before* any trials), **276** integer BP traces and **48** actual
-source-pinned QEC BP executions. The frame-failure labels agreed
-48/48 but **not** under equivalent numerical update equations.
-
-The prespecified 8% heldout-family IPR AUROC was **0.500**, failing
-the unchanged predictive advantage criterion. All source, graph,
-spectrum, decoder and numerical evaluation evidence is independently
-reexecuted and retained under PR #9. See
-[the Phase 1G results and receipt](docs/PHASE1G_QEC_CSS_FAMILY.md).
-
-## Phase 1H — Independent, source-pinned QLDPC parity matrices
-
-Phase 1H evaluates **nine CSS H_X/H_Z parity-check pairs** from
-two independently maintained public sources, neither generated by
-QSOLKCB/QEC:
-
-- Simula UiB **NISQEC** (two quantum Tanner codes, CC BY 4.0,
-  DOI 10.5281/zenodo.23378284).
-- Wang and colleagues' **Explicit QLDPC Database** (seven HGP/BB/
-  lifted-product pairs, repository licence **unspecified**).
-
-Every original file is pinned by provider commit **and exact Git
-blob** and read from a separate verified checkout. Both GF(2) CSS
-commutation and rank are computed independently, followed by
-native `qec_scale` spectral measurements and matched classical BP.
-No raw third-party matrices are added to QEC-ADA or research artifacts.
-
-The publisher-level holdout (seven graphs) produced **108** BP trials
-and **18** matched QEC reference comparisons. At the primary 8%
-BSC rate, **IPR AUROC was 0.510695**, below the unchanged 0.65
-criterion. All 18 matched *frame-failure labels* agreed; that is not
-correction equality. The result is exploratory, not a statistically
-validated QLDPC predictor or quantum hardware result.
-
-Reproduce using the three exact source checkouts, `qec_scale` and
-the opt-in QEC reference dependency:
-
-~~~sh
-gprbuild -p -P qec_ada.gpr
-uv run --no-project --with numpy==1.26.4 python \
-  scripts/phase1h_external_css.py create /tmp/qecada-phase1h.json \
-  --simula /path/to/pinned/nisqec \
-  --explicit /path/to/pinned/explicit-qldpc \
-  --qec /path/to/pinned/QEC --execute-pinned-qec
-
-uv run --no-project --with numpy==1.26.4 python \
-  scripts/phase1h_external_css.py verify /tmp/qecada-phase1h.json \
-  --simula /path/to/pinned/nisqec \
-  --explicit /path/to/pinned/explicit-qldpc \
-  --qec /path/to/pinned/QEC --execute-pinned-qec
-~~~
-
-[Phase 1H admission manifest, executed results and limitations](docs/PHASE1H_EXTERNAL_CSS.md).
-Original Phase 1E/1F/1G negative findings remain immutable.
-
-## Phase 1I — Ideal-syndrome CSS Pauli and exact logical faults
-
-A new, separate Python-standard-library mathematical module performs
-**CSS Pauli X/Y/Z decoding** using **only measured X and Z syndromes**,
-then tests the correction residuals against exact GF(2) stabilizer
-row spaces. It separates stabilizer-equivalent successes, nontrivial
-zero-syndrome logical faults and **detected but unresolved syndromes**.
-A zero syndrome alone is not considered successful recovery.
-
-The experiment uses nine existing, externally pinned Phase 1H H_X/H_Z
-matrix pairs, with a deterministic depolarizing channel and
-**216 source-bound Pauli trials** (three probabilities, eight trials
-per code/rate). Y errors set correlated X and Z components.
-The results include complete syndrome-only decoding traces,
-exact logical classifications, source hashes and full offline
-reexecution. Third-party raw matrices are **never redistributed**.
-
-~~~sh
-gprbuild -p -P qec_ada.gpr
-uv run --no-project python scripts/phase1i_experiment.py create \
-  /tmp/qecada-phase1i.json \
-  --simula /path/to/pinned/nisqec \
-  --explicit /path/to/pinned/explicit-qldpc
-uv run --no-project python scripts/phase1i_experiment.py verify \
-  /tmp/qecada-phase1i.json \
-  --simula /path/to/pinned/nisqec \
-  --explicit /path/to/pinned/explicit-qldpc
-~~~
-
-[Phase 1I CSS mathematics, limits and evidence](docs/PHASE1I_CSS_PAULI_LOGICAL.md).
-This is an **ideal-syndrome phenomenological model**, not a
-fault-tolerant circuit, joint correlated BP decoder, physical QEC
-threshold or independent hardware measurement. The existing
-native Ada GF(3) code and Phase 1E–H negative IPR evidence
-are left unchanged.
-
-## QADA-101 — Native algebraic foundation (v1.0.0)
-
-A separate native `qec_algebra` executable provides bounded exact GF(3)
-rank, row-space membership and finite periodic SUM/SWAP circuit actions.
-Six QEC v177.2 fixtures are pinned as data, including the 17-gate toric
-case. The executing local gate unit has its own SPARK proof target;
-see [scope and reproduction](docs/QADA101_ALGEBRAIC_FOUNDATION.md).
-
-## QADA-102 — Native toric engine (v1.0.0)
-
-A separate `qec_toric_cli` constructs periodic GF(3) CSS checks for
-2–6 cells per axis and performs syndrome-only radius-one lookup.
-Ambiguous keys fail closed; residual classification uses exact stabilizer
-membership. See [implementation and limits](docs/QADA102_TORIC_ENGINE.md).
-
-## QADA-103 — Production proof discipline (v1.0.0)
-
-The executing SPARK integer primitives for elimination, lattice indexing,
-toric contribution and admission have a separate strict proof target,
-source-bound receipts and native exhaustive domain tests.
-See [proof scope and open obligations](docs/QADA103_PROOF_DISCIPLINE.md).
-
-## QADA-104 — Correlated decoder (released experimental research)
-
-Native GF(2) CSS residual classification with Python deterministic paired
-joint-support candidate selection, a frozen Phase 1I comparison and
-separate static-readout and index-pair noise experiments. The prespecified
-improvement criterion failed; the candidate is not a promoted decoder.
-See [protocol and limits](docs/QADA104_CORRELATED_DECODER.md).
-
-## QADA-105 — Trusted evidence kernel (v1.0.0)
-
-An opt-in local observation gate composes real Ed25519 evidence and
-independently pinned grants, native SPARK admission decisions, and
-transactional SQLite replay/revocation history. No decoder or network
-service is connected to it. See [trust and storage boundaries](docs/QADA105_TRUSTED_EVIDENCE.md).
-
-## QADA-106 — Performance observatory (v1.0.0)
-
-The native toric OPT path uses a validated sparse column plan (two terms
-per Pauli component), retaining scalar and previous cached-vector paths.
-The Linux observatory measures identical batches with full-output oracle
-parity, balanced trial order, kernel/prepare/process latency and post-exec
-VmHWM. See [protocol and limitations](docs/QADA106_PERFORMANCE_OBSERVATORY.md).
-
-## QADA-200 — The Bridge (merged research milestone)
-
-Read-only structural QAM-inspired adapter, pinned source metadata and
-Lean theorem inventory. See [scope, reproduction and limitations](docs/QADA200_BRIDGE.md).
-
-## QADA-201 — The Self-Correcting Kernel (merged research milestone)
-
-Isolated native result-boundary fault laboratory, independent exact oracle,
-cryptanalysis-inspired diagnostics and bounded recovery gate. See
-[protocol and limits](docs/QADA201_SELF_CORRECTING_KERNEL.md).
-
-## QADA-202 — The Dixon Engine (merged research milestone)
-
-Native bounded signed tensor-product algebra, channel masks, scaled projectors
-and INV-TOMO-001 perturbation signatures. See [scope and reproduction](docs/QADA202_DIXON_ENGINE.md).
-
-## INV-TOMO-002 — The Kernel Intersection (merged research checkpoint)
-
-Standalone nine-trit signature research checkpoint before QADA-203. See
-[scope, evidence and reproduction](docs/INV-TOMO-002.md).
-
-## QADA-203 — The Hilbert Network (merged research milestone)
-
-Bounded two-clock channel addressing, deterministic graph routing, independent
-admission/release and INV-TOMO observability controls. See
-[scope and reproduction](docs/QADA203_HILBERT_NETWORK.md).
-
-## QADA-204 — The Zero-Divisor Router (merged research milestone)
-
-Directed annihilation inventory, independently guarded scheduling, matched
-five-policy evaluation and exact bounded temporal reconstruction. The
-preregistered annihilation-guided scheduling advantage criterion failed;
-ordinary load balancing remains the comparator, not an inferior policy.
-The temporal reconstruction experiment is a separate positive result for
-the specified cyclic GF(3) dynamics, not quantum logical-error recovery.
-See [scope and reproduction](docs/QADA204_ZERO_DIVISOR_ROUTER.md).
-
-## Development sequence
-
-Generation II is complete and released as v2.0.0; see [ROADMAP-V2.md](ROADMAP-V2.md).
-[Generation III — The Persistence Engine](ROADMAP-V3.md) is the active
-research programme. Advanced decoder unification, beyond-radius-one
-decoding, belief propagation, Phase 1J repeated/noisy syndrome models and
-persistence-assisted decoding are deferred to [Generation IV](ROADMAP-V4.md).
-General decoder equivalence remains open.
-
-## QADA-205 — The Compression Discipline (merged research milestone)
-
-Canonical lossless coefficient codecs, packed ternary observations, sparse
-Dixon multiplication and native temporal reconstruction with measured
-mixed-density costs. See [scope and reproduction](docs/QADA205_COMPRESSION_DISCIPLINE.md).
-
-## QADA-206 — The Resilient Quantum Kernel (v2.0.0 released)
-
-Opt-in integrated classical QEC execution, exact independent verification,
-bounded recovery, guarded routing and local transactional research replay.
-See [scope and reproduction](docs/QADA206_RESILIENT_QUANTUM_KERNEL.md) and
-[owner release qualification](docs/QADA206_RELEASE_AUDIT.md). No general
-quantum decoder or trusted-evidence authority is conferred.
-
-## Generation III — The Persistence Engine (v3.0.0 candidate)
-
-Bounded recurrence, symmetry sectors, finite-field compression, audited
-historical lookup, probabilistic inference, continuous refinement and
-adaptive candidate ordering behind independent complete-result verification.
-The [QADA-307 release audit](docs/QADA307_RELEASE_AUDIT.md) defines the
-1200-case qualification and owner release gate. Negative results remain
-part of the research record; no production decoder promotion or physical
-fault-tolerance claim. Generation IV remains deferred.
-
-## Generation IV — The Adaptive Quantum Decoder
-
-The owner has released [v3.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0).
-[Generation IV](ROADMAP-V4.md) begins with QADA-400, a syndrome-only
-common interface in [dec/](dec/), independent bounded small-code oracles
-and frozen native adapters. Historical decode/ and codes/ remain intact.
-See [scope and reproduction](docs/QADA400_DECODER_INTERFACE.md).
-
-## Optional Bun tooling
-
-[QADA-OPT-001 — The Toolchain Revolution](docs/QADA_OPT001_TOOLCHAIN.md)
-provides a pinned, zero-package Bun orchestration experiment and bounded
-Ada batch workers. Python/uv and the original native qualification remain
-independent and unchanged. No production promotion is implied.
-
-[QADA-403 — The Spacetime Decoder](docs/QADA403_SPACETIME_DECODER.md)
-adds bounded phenomenological repeated-syndrome inference with perfect
-initial and terminal boundaries, retaining independent history evaluation.
-
-[QADA-404 — The Correlation Engine](docs/QADA404_CORRELATION_ENGINE.md)
-adds bounded synthetic pair-correlated history scoring and matched
-geometry/independent/scrambled ablations with family holdouts.
-
-[QADA-405 — The Persistent Decoder](docs/QADA405_PERSISTENT_DECODER.md)
-adds a bounded archived-observation ranking experiment and guarded
-logical-coset comparator; no production promotion.
-
-## Generation IV — v4.0.0 release candidate
-
-[QADA-406 — The Adaptive Quantum Decoder](docs/QADA406_ADAPTIVE_DECODER.md)
-adds the integrated adaptive API, exact zero-history route and separate
-experimental consensus policy, with final logical/performance/proof
-qualification. This is a candidate, not a published v4.0.0 release.
-
-[QADA-OPT-002 — Qualification Acceleration](docs/QADA_OPT002_QUALIFICATION.md)
-provides an alternate source-bound final qualification path with shared
-request-local work, independent evaluation and live stderr progress.
+```
+
+For complete builds, API examples, regression suites, historical
+experiments, qualification receipts, A/B benchmarks, offline GUI, donor
+audits and proof commands, follow [GETTING_STARTED.md](GETTING_STARTED.md).
+
+## Four generations
+
+| Generation | Published release | Research scope |
+| --- | --- | --- |
+| I | [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0) | [Exact algebra, bounded GF(3) qutrit/toric decoders, configurable codes, scoped proof and performance](ROADMAP.md) |
+| II | [v2.0.0 — The Self-Correcting Machine](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0) | [Classical computational recovery, Dixon algebra, tomography, routing, codec and journal](ROADMAP-V2.md) |
+| III | [v3.0.0 — The Persistence Engine](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0) | [Recurrence, compensator, Dirac bridge, archive, HMM, continuous refinement and guarded recovery](ROADMAP-V3.md) |
+| IV | [v4.0.0 — The Adaptive Quantum Decoder](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0) | [Native BP, joint/spacetime decoding, geometry, persistence and invariant-driven routing](ROADMAP-V4.md) |
+
+Classical computation faults in Generations II–III and quantum Pauli-error
+models in Generation IV are distinct experimental domains.
+
+### Generation IV missions
+
+| Mission | Guide | Scope |
+| --- | --- | --- |
+| [QADA-400](https://github.com/QSOLKCB/QEC-ADA/pull/38) | [Decoder Interface](docs/QADA400_DECODER_INTERFACE.md) | Immutable syndrome-only contracts; exact small-code and radius-one oracles. |
+| [QADA-401](https://github.com/QSOLKCB/QEC-ADA/pull/41) | [Belief Propagation Engine](docs/QADA401_BELIEF_PROPAGATION.md) | Native sparse GF(2)/GF(3) CSS min-sum, trace parity and bounded reuse. |
+| [QADA-402](https://github.com/QSOLKCB/QEC-ADA/pull/42) | [Joint Decoder](docs/QADA402_JOINT_DECODER.md) | Joint Pauli costs, mixed commuting stabilizers, affine search and coset refusal. |
+| [QADA-403](https://github.com/QSOLKCB/QEC-ADA/pull/44) | [Spacetime Decoder](docs/QADA403_SPACETIME_DECODER.md) | Data/readout histories and perfect initial/terminal syndrome boundaries. |
+| [QADA-404](https://github.com/QSOLKCB/QEC-ADA/pull/45) | [Correlation Engine](docs/QADA404_CORRELATION_ENGINE.md) | Disjoint-pair synthetic geometry, same-pool ablations and family holdouts. |
+| [QADA-405](https://github.com/QSOLKCB/QEC-ADA/pull/46) | [Persistent Decoder](docs/QADA405_PERSISTENT_DECODER.md) | Sealed historical archive and guarded experimental ranking. |
+| [QADA-406](https://github.com/QSOLKCB/QEC-ADA/pull/47) | [Adaptive Quantum Decoder](docs/QADA406_ADAPTIVE_DECODER.md) | Exact zero-history route and separate conservative consensus. |
+
+### Research and optimization companions
+
+| Companion | Contribution |
+| --- | --- |
+| [MINE-001 · Knowledge Excavation](research/mine/README.md) ([#39](https://github.com/QSOLKCB/QEC-ADA/pull/39)) | Static source-pinned QEC catalogue, anchors, limits and independent qualification gates. |
+| [MINE-002 · Five Excavations](research/mine/QADA401_EXCAVATION.md) ([#40](https://github.com/QSOLKCB/QEC-ADA/pull/40)) | Finite fields, BP, joint inference, OSD and dependency-complete reuse. |
+| [OPT-001 · Toolchain Revolution](docs/QADA_OPT001_TOOLCHAIN.md) ([#43](https://github.com/QSOLKCB/QEC-ADA/pull/43)) | Mechanically derived bounded Ada batch workers; Python/Bun full output parity. |
+| [OPT-002 · Qualification Acceleration](docs/QADA_OPT002_QUALIFICATION.md) ([#48](https://github.com/QSOLKCB/QEC-ADA/pull/48)) | Independent request-local materialization, immutable archive indexes and full original/optimized equivalence. |
+
+## Decoder architecture
+
+
+```text
+Code + measured syndrome history + allowed geometry / prior
+    |
+    +-- validate model, dimensions, commutation and graph
+    |
+    +-- adaptive_exact
+    |     all observations zero -> exact zero-history correction
+    |     otherwise -> native joint BP -> bounded temporal candidate pool
+    |                  -> geometry ranking -> logical-coset refusal
+    |
+    +-- adaptive_consensus (experimental; archive required)
+          geometry + temporal OSD + guarded history
+          -> retain equivalent admitted geometry correction or refuse
+
+Separate qualification:
+    physical histories -> independent evaluator -> logical outcomes
+    native traces <-> scalar reference -> source-bound receipt and replay
+```
+
+The interface uses X-then-Z coordinates over GF(2)/GF(3). Additive
+correction must cancel the measured syndrome. FOUND means syndrome-consistent
+admission, not guaranteed logical success; the independent evaluator checks
+the residual against the stabilizer row space. Refusal carries no
+correction. Planted fault truth never enters the decoder.
+
+The synthetic geometry cost is six per nonidentity data event, three
+per scalar readout event, minus five for identical nonzero states on a
+declared disjoint pair in the same round. Every nonzero history has positive
+cost. All-zero observations admit the unique minimum zero history, permitting
+an exact shortcut. Invisible logical errors can still produce zero
+observations; zero syndrome does not establish zero physical error.
+
+## What the evidence establishes
+
+### Logical outcomes
+
+Final 288 deterministic larger-model histories, reported separately from
+the 60,073 uniform exhaustive tiny-code controls. These are descriptive
+cohort counts, not physical hardware error-rate estimates.
+
+| Policy | Success | Logical failure | Unresolved |
+| --- | ---: | ---: | ---: |
+| Terminal only | 127 | 28 | 133 |
+| Spacetime OSD | 142 | 42 | 104 |
+| Independent pool | 139 | 29 | 120 |
+| Geometry | 148 | 31 | 109 |
+| Scrambled geometry | 143 | 43 | 102 |
+| Global frequency | 154 | 25 | 109 |
+| Conditional history | 150 | 26 | 112 |
+| Guarded history | 148 | 25 | 115 |
+| Shuffled history | 131 | 21 | 136 |
+| **Adaptive exact** | **148** | **31** | **109** |
+| Adaptive consensus | 139 | 23 | 126 |
+
+Geometry recovered nine more histories than independent scoring and had
+twelve fewer logical failures than scrambled scoring. Conditional history
+did not beat global frequency in successful recovery count. Consensus
+refused eight baseline logical failures and nine baseline successes.
+Experimental promotion remains deferred; QADA-104/304/307 negative findings
+are preserved.
+
+### Measured and derived performance
+
+| Experiment | Baseline → optimized | Observation |
+| --- | --- | --- |
+| QADA-406 one-shot decoder, sum of model medians | 952.389 → 838.266 ms | 11.98% lower elapsed time; 1.136×, owner Ryzen 9 5950X |
+| OPT-001 designated batch | 96 → 6 launches | 93.75% fewer launches, not an elapsed-time ratio |
+| OPT-002 seven-policy reconstruction lane | 118,552 → 16,936 calls | 101,616 eliminated; 85.71% fewer in this lane |
+| OPT-002 complete analysis | 28.395 → 23.798 s | 16.19% lower elapsed time |
+| OPT-002 search/verification | 8.537 → 4.270 s | 49.98% lower elapsed time |
+
+QADA-406 uses three alternating paired trials, eight targets per model
+including one all-zero observation; the aggregate is a sum of eight
+medians, not a separate trial. OPT-002 is one matched CI A/B pair
+([execution](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47935171223)).
+Final owner main-bound receipt: 35.17 s creation, 31.91 s replay (67.08 s
+combined); reported peak RSS 171,336 / 171,512 KiB. These are bounded
+workload observations, not universal speedup or isolated kernel-memory
+claims.
+
+### Proof and release identity
+
+The scoped SPARK history-cost proof passed on the QADA-406 prospective
+merge tree. Its Ada scalar units and proof configuration remained unchanged
+through v4.0.0. The native probe checks 97 pair, 13 single-site and five
+readout cases. [Proof run](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47928065618).
+This does not prove the whole hybrid decoder, Python refinement, BP
+convergence or correct quantum logical recovery.
+
+All seven final execution workflows passed:
+[correctness](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47936732229),
+[adaptive](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47936732219) and
+[OPT-002](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47936732134).
+
+| Immutable v4.0.0 evidence | Identity |
+| --- | --- |
+| [Commit](https://github.com/QSOLKCB/QEC-ADA/commit/ff1762f147826b9e37841fadb5018742cb462758) | `ff1762f147826b9e37841fadb5018742cb462758` |
+| Tree | `5feebe9f99f67b1ed170e721f01ce84c3e7f9cca` |
+| Owner final receipt SHA-256 | `1913f9eb7d8b2e2d0e30506781317b66cb9f352618f992f2fe76543df4fcc708` |
+| Scientific result SHA-256 | `21a5796682ca4029936824ed3cfc6277efdb76e710731c547e91dba33a69b3d1` |
+| Training archive SHA-256 | `84efb5f3f099ec2fae9388affe37b5d0351f900dadaa04c765d794e9e1e2b28c` |
+
+Owner-reported receipts bind the release commit, runtime, binaries and
+source identities, not arbitrary later main commits. New documentation
+does not move the tag. Fresh receipts bind their own revision; verify
+historical receipts at their original revision.
+
+## Repository map
+
+| Location | Role |
+| --- | --- |
+| [src/](src/) | Native Ada command-line programs |
+| [codes/](codes/), [decode/](decode/README.md) | Preserved native kernels and historical decoder inventory |
+| [dec/](dec/) | Generation IV contracts, native factors, history search, adaptive API and independent evaluator |
+| [routing/](routing/), [spectral/](spectral/) | Classical routing and graph observatories |
+| [invariants/](invariants/), [spark/](spark/), [formal/](formal/) | Contracts, scoped proof targets and theorem traceability |
+| [scripts/](scripts/), [tests/](tests/) | Offline tools, experiments, receipts and regression suites |
+| [fixtures/](fixtures/), [research/](research/) | Frozen protocols, reference identities and research findings |
+| [docs/](docs/README.md), [cli/](cli/README.md) | Technical guides and historical reference documentation |
+| [gui/](gui/) | Offline HTML/CSS/JavaScript document browser and GF(3) demonstration |
+| [assets/](assets/) | Local documentation artwork |
+
+Open `gui/index.html` locally or run
+`uv run --no-project python scripts/qecada.py gui`. The GUI does not
+execute Ada or prove programs. Historical guides retain their original
+framing; see the [original README at the immutable tag](https://github.com/QSOLKCB/QEC-ADA/blob/v4.0.0/README.md)
+for previous front-page context.
+
+## Research discipline and related projects
+
+QEC-ADA distinguishes source inspection, execution, independent equivalence,
+formal proof and physical evidence. Negative experiments, logical failures,
+ambiguity and explicit refusals remain first-class research outcomes.
+No circuit-level fault tolerance, hardware threshold, universal decoding
+advantage or full historical QEC parity is claimed.
+
+- [QEC](https://github.com/QSOLKCB/QEC): primary research donor at
+  `27bbc798c4e38138ca5b0fff70b15c3271a1917d`. The [reference mirror](docs/reference/qec/)
+  preserves original bytes; [manifest](fixtures/qec_reference_manifest.json) records
+  103 files and documented exclusions.
+- [INVARIANT v1.0.0](https://github.com/QSOLKCB/INVARIANT/releases/tag/v1.0.0):
+  semantic identity, finite falsification and exact work elimination.
+  Its Lean theorems are not transferred to unrelated code.
+- [OPT](https://github.com/QSOLKCB/OPT): invariant-driven optimization patterns
+  and matched performance evidence.
+
+[AGENTS.md](AGENTS.md) records source preservation, evidence and review policy.
+
+## License and attribution
+
+Copyright 2026 QSOL-IMC / Trent Slade and contributors.
+[MPL-2.0](LICENSE); retain [NOTICE](NOTICE), donor attribution and
+[third-party license boundaries](THIRD_PARTY_LICENSES/).
+
+**QSOL-IMC — Correctness outranks speed.**
