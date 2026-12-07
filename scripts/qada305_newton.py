@@ -6,9 +6,10 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from decimal import Decimal as D, Context, ROUND_HALF_EVEN, localcontext
-from functools import lru_cache
+from functools import lru_cache, wraps
 import json
 import os
+import stat
 from pathlib import Path
 import sys
 import time
@@ -35,6 +36,11 @@ GRAD_TOL = D("1e-8")
 STEP_TOL = D("1e-12")
 DET_TOL = D("1e-18")
 OBJECTIVE_TOL = D("1e-28")
+# Analytic evaluation bounds, not a parameter-estimation or convergence proof.
+# See the separate truncation/rounding derivation in QADA305_PROTOCOL.md.
+PRODUCTION_ERROR_BOUND = D("1e-24")
+REFERENCE_ERROR_BOUND = D("1e-49")
+HYPOTHESIS_STATUS = "EXPERIMENTAL"
 MAX_ITER = 24
 MAX_BACKTRACK = 12
 MAX_RECEIPT = 2_000_000
@@ -63,13 +69,28 @@ def number(x):
 
 def validate(samples, amplitude):
     demand(type(samples) in (tuple,list) and len(samples)==N, "invalid sample count")
-    demand(all(abs(number(x))<=D(4) for x in samples), "sample exceeds bound")
+    demand(all(number(x).copy_abs()<=D(4) for x in samples), "sample exceeds bound")
     demand(number(amplitude) in (D(0),D(1)), "unsupported declared amplitude")
 
 
 def validate_parameters(f, d):
     demand(FMIN<=number(f)<=FMAX and DMIN<=number(d)<=DMAX,
            "parameters outside search domain")
+
+
+def validate_band(band):
+    demand(type(band) in (tuple,list) and len(band)==2, "invalid frequency band")
+    lo,hi = band
+    demand(FMIN<=number(lo)<=number(hi)<=FMAX, "invalid frequency band")
+    return lo,hi
+
+
+def fixed_context(operation):
+    @wraps(operation)
+    def bounded(*args,**kwargs):
+        with localcontext(CONTEXT):
+            return operation(*args,**kwargs)
+    return bounded
 
 
 def encode(value):
@@ -99,7 +120,10 @@ def factors(f,d):
         return cosine,sine,decay
 
 
+@fixed_context
 def waveform(f,d,amplitude):
+    validate_parameters(f,d)
+    demand(number(amplitude) in (D(0),D(1)), "unsupported declared amplitude")
     # Repeated complex rotation and decay. Derivatives are analytic.
     cosine,sine,decay = factors(f,d)
     c,s = D(1),D(0)
@@ -111,11 +135,15 @@ def waveform(f,d,amplitude):
     return values
 
 
+@fixed_context
 def objective(samples, amplitude, f, d):
+    validate(samples,amplitude)
     return sum((v-y)**2 for y,(v,_,_) in zip(samples,waveform(f,d,amplitude)))/N
 
 
 def reference_objective(samples, amplitude, f, d):
+    validate(samples,amplitude)
+    validate_parameters(f,d)
     # Independent direct per-time evaluation: reduced-angle cosine series
     # and Decimal.exp, rather than the production rotation recurrence.
     with localcontext(Context(prec=60,rounding=ROUND_HALF_EVEN)):
@@ -133,7 +161,9 @@ def reference_objective(samples, amplitude, f, d):
         return sum(residuals)/N
 
 
+@fixed_context
 def normal_equations(samples,amplitude,f,d):
+    validate(samples,amplitude)
     a=b=c=g=h=loss=D(0)
     for y,(v,jf,jd) in zip(samples,waveform(f,d,amplitude)):
         r=v-y
@@ -166,7 +196,9 @@ def choose_grid(samples,amplitude,lo,hi,fs,ds):
     return best,evaluations
 
 
+@fixed_context
 def select(samples,amplitude):
+    validate(samples,amplitude)
     # Discrete selection uses observations only; evaluator truth is absent.
     (loss,f,d),count=choose_grid(samples,amplitude,FMIN,FMAX,COARSE_F,COARSE_D)
     lo=max(FMIN,f-COARSE_F/2)
@@ -181,11 +213,16 @@ def finish(samples,amplitude,params,status,iterations,evaluations,trace):
     demand(abs(production-reference)<=OBJECTIVE_TOL,"independent objective mismatch")
     return {"status":status,"estimate":[f,d],"objective":production,
             "independent_objective":reference,"iterations":iterations,
-            "objective_evaluations":evaluations+1,"trace":trace,
+            "objective_evaluations":evaluations+2,
+            "production_objective_evaluations":evaluations+1,
+            "reference_objective_evaluations":1,"trace":trace,
             "authority":"NONE"}
 
 
+@fixed_context
 def grid(samples,amplitude,band):
+    validate(samples,amplitude)
+    band=validate_band(band)
     if amplitude==0:
         return finish(samples,amplitude,(band[0],DMIN),"SINGULAR",0,0,[])
     (loss,f,d),count=choose_grid(samples,amplitude,*band,FINE_F,FINE_D)
@@ -196,9 +233,14 @@ def clamp(value,low,high):
     return max(low,min(high,value))
 
 
+@fixed_context
 def gauss_newton(samples,amplitude,band,initial):
-    lo,hi=band
+    validate(samples,amplitude)
+    lo,hi=validate_band(band)
+    demand(type(initial) in (tuple,list) and len(initial)==2, "invalid initial estimate")
     f,d=initial
+    validate_parameters(f,d)
+    demand(lo<=f<=hi, "initial frequency outside selected band")
     trace=[]
     evaluations=0
     for iteration in range(MAX_ITER+1):
@@ -336,9 +378,16 @@ def analyze():
                                            if identifiable else None),
                     "damping_error_sum":(sum((r["damping_error"] for r in identifiable),D(0))
                                          if identifiable else None),
-                    "objective_evaluations":sum(r["objective_evaluations"] for r in selected)}
+                    "objective_evaluations":sum(r["objective_evaluations"] for r in selected),
+                    "production_objective_evaluations":sum(r["production_objective_evaluations"] for r in selected),
+                    "reference_objective_evaluations":sum(r["reference_objective_evaluations"] for r in selected)}
         result=encode({"rows":rows,"summary":summaries,
                        "cohort_sha256":sha(canonical(encode([r["case"] for r in rows]))),
+                       "hypothesis_status":HYPOTHESIS_STATUS,
+                       "evaluation_error_bounds":{
+                           "production_waveform_jacobian_objective":"1e-24",
+                           "reference_objective":"1e-49",
+                           "serialized_objective":"5.001e-13"},
                        "authority":"NONE"})
     return result,timings
 
@@ -370,7 +419,7 @@ def experiment(snapshot=None):
     require_snapshot(snapshot)
     result,timing=analyze()
     require_snapshot(snapshot)
-    return {"schema":"qada305-v1","algorithm":"bounded-decimal-gauss-newton-v1",
+    return {"schema":"qada305-v2","algorithm":"bounded-decimal-gauss-newton-v1",
             "baseline":BASELINE,"source_sha256":snapshot["source_sha256"],
             "result":result,"result_sha256":sha(canonical(result)),
             "observations_ns":timing}
@@ -399,36 +448,75 @@ def create(path):
         return publish(path, data, snapshot)
 
 
+def identity(info):
+    return info.st_dev,info.st_ino
+
+
+def require_destination(path,directory,fd=None):
+    try:
+        parent_ok=identity(path.parent.stat())==identity(os.fstat(directory))
+        file_ok=(fd is None or identity(path.lstat())==identity(os.fstat(fd)))
+    except OSError:
+        parent_ok=file_ok=False
+    demand(parent_ok and file_ok,
+           "requested receipt path no longer identifies publication directory/inode")
+
+
 def publish(path, data, snapshot):
+    # Linux procfs linkat follows the *open file*, not the temporary name.
+    # Owner-controlled output directory excludes other unprivileged principals.
     directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        fd, name = open_temp(directory)
+        info=os.fstat(directory)
+        demand(info.st_uid==os.geteuid() and not info.st_mode & (stat.S_IWGRP|stat.S_IWOTH),
+               "receipt output directory must be owner-controlled and not group/world writable")
+        require_destination(path,directory)
+        fd,name=open_temp(directory)
+        linked=False
         try:
-            with os.fdopen(fd, "wb") as stream:
+            with os.fdopen(fd,"wb",closefd=False) as stream:
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
             require_snapshot(snapshot)
-            os.link(name, path.name, src_dir_fd=directory,
-                    dst_dir_fd=directory, follow_symlinks=False)
+            require_destination(path,directory)
+            # src_dir_fd forces linkat, whose AT_SYMLINK_FOLLOW resolves the
+            # procfs descriptor symlink; keep fd open until all checks finish.
+            os.link(f"/proc/self/fd/{fd}",path.name,src_dir_fd=directory,
+                    dst_dir_fd=directory,follow_symlinks=True)
+            linked=True
             try:
                 os.fsync(directory)
             except OSError as exc:
                 raise OSError("receipt published in opened directory; "
-                              "directory durability unconfirmed: "
-                              + path.name) from exc
+                              "directory durability unconfirmed: "+path.name) from exc
+            try:
+                require_snapshot(snapshot)
+                require_destination(path,directory,fd)
+            except (ValueError,OSError) as exc:
+                raise ValueError("receipt published under recorded source in opened "
+                                 "directory; requested path or source changed; "
+                                 f"preserve inode {identity(os.fstat(fd))}") from exc
         finally:
             try:
-                os.unlink(name, dir_fd=directory)
+                # Do not unlink a replacement entry that is not our own inode.
+                if identity(os.stat(name,dir_fd=directory,follow_symlinks=False))==identity(os.fstat(fd)):
+                    os.unlink(name,dir_fd=directory)
+            except FileNotFoundError:
+                pass
             except OSError as exc:
                 print(f"QADA-305: warning: temporary cleanup failed: {name}: {exc}",
                       file=sys.stderr)
+            finally:
+                os.close(fd)
+        # The cleanup itself must not turn a renamed directory into success.
+        if linked:
+            try:
+                require_destination(path,directory)
+            except ValueError as exc:
+                raise ValueError("receipt published in opened directory; requested path changed") from exc
     finally:
         os.close(directory)
-    try:
-        require_snapshot(snapshot)
-    except (ValueError,OSError) as exc:
-        raise ValueError("receipt published under recorded source; live source changed") from exc
     return sha(data)
 
 

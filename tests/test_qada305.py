@@ -2,10 +2,12 @@
 from decimal import Decimal as D, localcontext
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import qada305_newton as lab
@@ -77,7 +79,7 @@ class NewtonTests(unittest.TestCase):
                         for i in range(int((hi-lo)/D(".05"))+1) for j in range(17)]
             best=min(candidates,key=lambda pair:(oracle(*pair),*pair))
             self.assertEqual(solution["methods"]["grid"]["estimate"],[best[0],best[1]])
-            self.assertEqual(solution["methods"]["grid"]["objective_evaluations"],len(candidates)+1)
+            self.assertEqual(solution["methods"]["grid"]["objective_evaluations"],len(candidates)+2)
 
     def test_bound_and_wrong_basin_controls(self):
         with localcontext(lab.CONTEXT):
@@ -97,6 +99,7 @@ class NewtonTests(unittest.TestCase):
 
     def test_full_cohort_and_independent_summary(self):
         report,timing=lab.analyze()
+        self.assertEqual(report["hypothesis_status"],"EXPERIMENTAL")
         self.assertEqual(len(report["rows"]),36)
         self.assertEqual(len({r["case"]["id"] for r in report["rows"]}),36)
         self.assertEqual(set(timing),{"selection","grid","gauss_newton"})
@@ -118,6 +121,13 @@ class NewtonTests(unittest.TestCase):
                         self.assertLessEqual(abs(D(total)-expected),
                                              D("1e-12")*(len(identifiable)+1)/2)
                 self.assertEqual(summary["cases"],len(rows))
+                for key in ("objective_evaluations","production_objective_evaluations",
+                            "reference_objective_evaluations"):
+                    self.assertEqual(summary[key],sum(p[key] for p in predictions))
+                self.assertEqual(summary["reference_objective_evaluations"],len(rows))
+                for p in predictions:
+                    self.assertEqual(p["objective_evaluations"],
+                                     p["production_objective_evaluations"]+1)
                 self.assertEqual(summary["abstained"],sum(p["abstained"] for p in predictions))
                 self.assertEqual(summary["wrong_basin"],sum(p["wrong_basin"] is True for p in predictions))
                 for status,count in summary["statuses"].items():
@@ -152,6 +162,94 @@ class NewtonTests(unittest.TestCase):
             path.write_bytes(lab.canonical(record))
             with self.assertRaisesRegex(ValueError,"semantic replay"):
                 lab.verify(path)
+
+    def test_direct_solver_bounds_and_context(self):
+        samples=[D(0)]*16
+        for band in ((D(".3"),D("1")), (D("2"),D("1")),
+                     (D(".4"),D("2.5")), (D("NaN"),D("1")),
+                     (D(".4"),), None, (0,D(1))):
+            with self.subTest(band=band):
+                for amp in (D(0),D(1)):
+                    with self.assertRaises(ValueError):
+                        lab.grid(samples,amp,band)
+                    with self.assertRaises(ValueError):
+                        lab.gauss_newton(samples,amp,band,(D(1),D(0)))
+        band=(D(".8"),D("1.2"))
+        for initial in ((D(".7"),D(0)),(D("1.3"),D(0)),(D(1),D("-.01")),
+                        (D(1),D(".33")),(D(1),D("NaN")),(D(1),),None):
+            with self.assertRaises(ValueError):
+                lab.gauss_newton(samples,D(1),band,initial)
+        expected=lab.grid(samples,D(1),band)
+        with localcontext() as context:
+            context.prec=6
+            self.assertEqual(lab.grid(samples,D(1),band),expected)
+
+    def test_objective_count_includes_independent_endpoint(self):
+        samples=[D(0)]*16
+        band=(D(".8"),D("1.2"))
+        for method in ("grid","gauss_newton"):
+            with (
+                patch.object(lab,"objective",wraps=lab.objective) as production,
+                patch.object(lab,"normal_equations",wraps=lab.normal_equations) as normal,
+                patch.object(lab,"reference_objective",wraps=lab.reference_objective) as reference,
+            ):
+                result=(lab.grid(samples,D(1),band) if method=="grid" else
+                        lab.gauss_newton(samples,D(1),band,(D(1),D(".16"))))
+                self.assertEqual(result["production_objective_evaluations"],
+                                 production.call_count+normal.call_count)
+                self.assertEqual(result["reference_objective_evaluations"],reference.call_count)
+                self.assertEqual(result["objective_evaluations"],
+                                 production.call_count+normal.call_count+reference.call_count)
+
+    def test_publication_refuses_writable_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            directory.chmod(0o770)
+            try:
+                with self.assertRaisesRegex(ValueError,"owner-controlled"):
+                    lab.publish(directory/"receipt.json",b"intended",None)
+                self.assertEqual(list(directory.iterdir()),[])
+            finally:
+                directory.chmod(0o700)
+
+    def test_publication_uses_open_inode_not_replacement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"receipt.json"
+            real_link=os.link
+            saved=[]
+            def replace_then_link(src,dst,**kwargs):
+                temporary=next(Path(tmp).glob(".qada301-*"))
+                original=Path(tmp)/"original-inode"
+                temporary.rename(original)
+                temporary.write_bytes(b"replacement")
+                saved.append(original)
+                return real_link(src,dst,**kwargs)
+            with (
+                patch.object(lab,"require_snapshot"),
+                patch.object(lab.os,"link",side_effect=replace_then_link),
+            ):
+                self.assertEqual(lab.publish(path,b"intended",None),lab.sha(b"intended"))
+            self.assertEqual(path.read_bytes(),b"intended")
+            self.assertEqual(path.stat().st_ino,saved[0].stat().st_ino)
+
+    def test_publication_detects_renamed_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            original=Path(tmp)/"target"
+            original.mkdir(mode=0o700)
+            moved=Path(tmp)/"moved"
+            real_link=os.link
+            def rename_then_link(src,dst,**kwargs):
+                original.rename(moved)
+                original.mkdir(mode=0o700)
+                return real_link(src,dst,**kwargs)
+            with (
+                patch.object(lab,"require_snapshot"),
+                patch.object(lab.os,"link",side_effect=rename_then_link),
+            ):
+                with self.assertRaisesRegex(ValueError,"receipt published.*requested path"):
+                    lab.publish(original/"receipt.json",b"intended",None)
+            self.assertFalse((original/"receipt.json").exists())
+            self.assertEqual((moved/"receipt.json").read_bytes(),b"intended")
 
 
 if __name__=="__main__":
