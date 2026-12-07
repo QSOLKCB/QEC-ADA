@@ -81,6 +81,23 @@ def performance(candidate,decoder,keys,table,repeats):
         s[k]["total_ns"] for s in samples.values())) for k in ("geometry","adaptive")}}
 
 
+def validate_performance(observations):
+    """Validate derived timing summaries; timing remains descriptive."""
+    for model,record in observations.items():
+        if model in ("training_ns","python_peak_rss_kib","child_peak_rss_kib"):
+            continue
+        perf=record["performance"]
+        for policy in ("geometry","adaptive"):
+            totals=[]
+            for trial in perf["trials"].values():
+                sample=trial[policy]
+                require(sample["total_ns"]==sum(sample["per_target_ns"].values()),
+                        "performance total mismatch")
+                totals.append(sample["total_ns"])
+            require(perf["median_ns"][policy]==int(statistics.median(totals)),
+                    "performance median mismatch")
+
+
 def analyze():
     p=protocol()
     temporal=previous.previous.previous
@@ -235,6 +252,7 @@ def analyze():
             sha(ae.PROBE.read_bytes())==proof_controls["probe_sha256"],"runtime or archive changed")
     timings["python_peak_rss_kib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     timings["child_peak_rss_kib"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    validate_performance(timings)
     return {"models":reports,"groups":groups,"runtime":identity,
             "training_archive":history.record(),"training_archive_sha256":history.identity,
             "cost_controls":proof_controls,"correctness":"MATCHED_ADAPTIVE_RELEASE_CANDIDATE_PASS",
@@ -386,6 +404,7 @@ def verify(path):
         return type(a) is int and 0<=a<2**63
     require(observations_valid(recorded.get("observations"),expected["observations"]),
             "invalid descriptive observations")
+    validate_performance(recorded["observations"])
     expected["observations"]=recorded["observations"]
     require_snapshot(snapshot)
     require(canonical(expected)==raw,"receipt differs from complete semantic replay")

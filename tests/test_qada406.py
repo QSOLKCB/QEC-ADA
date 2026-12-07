@@ -163,6 +163,23 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(any(r.code_sha256==code.identity for r in archive.rows),
                              group=="development")
 
+    def test_timing_total_and_median_integrity(self):
+        from copy import deepcopy
+        data={"model":{"performance":{"trials":{},"median_ns":{"geometry":3,"adaptive":3}}}}
+        for i in range(3):
+            data["model"]["performance"]["trials"][str(i)]={
+                p:{"per_target_ns":{"0":1,"1":2},"total_ns":3}
+                for p in ("geometry","adaptive")}
+        lab.validate_performance(data)
+        wrong=deepcopy(data)
+        wrong["model"]["performance"]["trials"]["0"]["geometry"]["total_ns"]=4
+        with self.assertRaisesRegex(ValueError,"total"):
+            lab.validate_performance(wrong)
+        wrong=deepcopy(data)
+        wrong["model"]["performance"]["median_ns"]["adaptive"]=4
+        with self.assertRaisesRegex(ValueError,"median"):
+            lab.validate_performance(wrong)
+
     @unittest.skipUnless(ae.PROBE.is_file(),"native cost probe not built")
     def test_native_cost_probe(self):
         r=ae.cost_controls()

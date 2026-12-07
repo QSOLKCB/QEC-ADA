@@ -105,3 +105,9 @@ including all refusals and logical failures. Proof CI is separate
 and can be dispatched against merged main if needed. Only the owner
 decides whether to tag and publish v4.0.0. Correctness qualification
 does not imply learned inference or performance promotion.
+
+Timing totals and medians are checked against their recorded per-target
+observations during replay. This ensures internal consistency, not authenticity
+of the historical elapsed-time measurements. Route counts in select() describe
+the factor evaluations needed by the policy, not new subprocess launches
+when supplied an already evaluated trace; actual one-shot timings are separate.
