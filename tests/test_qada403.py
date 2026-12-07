@@ -73,6 +73,27 @@ class SpacetimeTests(unittest.TestCase):
         self.assertGreater(len(d["search"]["best_cosets"]),1)
         check_search(HistoryEvaluator(code,2),obs,r,d["search"])
 
+    def test_complete_single_event_inventory(self):
+        for code,t in inventory()[:2]:
+            ev=HistoryEvaluator(code,t)
+            p,n,m=code.p,code.n,len(code.rows)
+            width=t*(n+m)
+            expected={}
+            zero=(0,)*width
+            histories=[zero]
+            for v in range(width):
+                for state in range(1,p*p if v<t*n else p):
+                    history=list(zero)
+                    history[v]=state
+                    histories.append(tuple(history))
+            for history in histories:
+                obs,_,_=ev.unpack_history(history)
+                expected.setdefault(obs,set()).add(history)
+            for y1,y2,b in product(range(p),repeat=3):
+                obs=st.Observation(((y1,),(y2,)),(b,))
+                req=st.prepare(code,obs)
+                self.assertEqual(set(st.single_histories(code,obs,req)),expected.get(obs,set()))
+
     def test_exact_tiny_census(self):
         for (code,t),count,keys in zip(inventory()[:2],(1024,59049),(8,27)):
             ev=HistoryEvaluator(code,t)

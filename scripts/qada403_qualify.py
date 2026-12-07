@@ -70,6 +70,7 @@ def runtime():
 
 def batch_traces(items,bun,timer,counter,timing,prefix):
     """Compare actual Python C and Bun D batch stdout to independent reference."""
+    require(len({key for key,_ in items})==len(items),"duplicate batch request keys")
     results={}
     for offset in range(0,len(items),16):
         chunk=items[offset:offset+16]
@@ -209,6 +210,7 @@ def analyze():
         temporal_traces=batch_traces(tuple(temporal_reqs.items()),bun,timer,work,time_record,"temporal")
         tables={k:{} for k in p["policies"] if k!="exact_history_small" or exact is not None}
         transcript=hashlib.sha256()
+        wrong_terminal=set()
         for obs,req in temporal_reqs.items():
             raw=spatial_results[obs.noisy[-1]]
             tables["last_noisy"][obs]=terminal_admit(code,obs,raw,"last_noisy",lab.ev)
@@ -216,6 +218,7 @@ def analyze():
                                                         "terminal_only",lab.ev)
             if raw.status=="FOUND" and tables["last_noisy"][obs].status!="FOUND":
                 work["last_noisy_wrong_terminal_targets"]+=1
+                wrong_terminal.add(obs)
             searches={}
             start=time.perf_counter_ns()
             for policy in ("spacetime_bp","spacetime_osd"):
@@ -254,6 +257,8 @@ def analyze():
                 "spatial_trace_terminal":spatial_traces[obs.terminal],
                 "results":{k:v[obs].record() for k,v in tables.items()}}))
         start=time.perf_counter_ns()
+        work["last_noisy_wrong_terminal_frames"]=sum(count for _,obs,_,count in frames
+                                                     if obs in wrong_terminal)
         evaluated=outcomes(lab,frames,tables)
         time_record["evaluation_ns"]=time.perf_counter_ns()-start
         reports[code.name]={"definition":code.definition(),"code_sha256":code.identity,

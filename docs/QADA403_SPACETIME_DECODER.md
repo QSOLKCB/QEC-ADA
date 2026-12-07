@@ -76,3 +76,8 @@ No online correction, missing terminal boundary, leakage, circuit
 faults, correlated spatial noise, or threshold claims. Uniform tiny
 census and fixed larger cohorts are descriptive, not IID physical
 failure estimates. Timing includes subprocess and verification overhead.
+
+The audit separately counts unique last-noisy targets and physical history
+multiplicities whose offered correction fails the perfect-terminal gate.
+The single-event proposal inventory is exhaustively checked on the tiny
+models, including readout-only and syndrome-invisible Pauli events.

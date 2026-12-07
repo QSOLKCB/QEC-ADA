@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Phase 1J: bounded phenomenological spacetime decoding, no planted truth."""
 from dataclasses import dataclass
+from types import MappingProxyType
 import sys
 from .interface import Code, answer, digits, require, syndrome, loaded_source
 from . import joint
@@ -126,12 +127,16 @@ def affine_histories(code,obs,req,trace):
         yield joint.pack(p,full)
 
 
+@dataclass(frozen=True,slots=True,init=False)
 class Decoder:
     """Request-local bounded inference; no evaluator, persistent cache or truth."""
+    code: Code
+    pivots: object
+
     def __init__(self,code):
         require(type(code) is Code,"admitted code required")
-        self.code=code
-        self.pivots=basis(code)
+        object.__setattr__(self,"code",code)
+        object.__setattr__(self,"pivots",MappingProxyType(basis(code)))
 
     def select(self,obs,req,trace,policy="spacetime_osd"):
         require(policy in ("spacetime_bp","spacetime_osd"),"policy")
