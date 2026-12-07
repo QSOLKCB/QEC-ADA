@@ -15,6 +15,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [QADA-301 Compensator](QADA301_COMPENSATOR.md) | Exact GF(3) symmetry sectors and observation partitions |
 | [QADA-302 Dirac Bridge](QADA302_DIRAC_BRIDGE.md) | Finite-field compressed square and coupling controls |
 | [QADA-303 Rainbow Archive](QADA303_RAINBOW_ARCHIVE.md) | Bounded SQLite diagnostic history, exact lookup and replay |
+| [QADA-304 Hidden State](QADA304_HIDDEN_STATE.md) | Exact rational supervised HMM and grouped diagnostic evaluation |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |
