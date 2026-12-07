@@ -53,6 +53,8 @@ pipeline, not a proof that such a pipeline improves QEC-ADA.
 | QADA-306 — THE ADAPTIVE KERNEL | v2.7.0 | Integrated candidate ranking, OPT and native Ada/SPARK |
 | QADA-307 — THE PERSISTENCE ENGINE | v3.0.0 | Independent qualification, adversarial trials, release audit |
 
+QADA-300 merged via [PR #30](https://github.com/QSOLKCB/QEC-ADA/pull/30) at `4e3e4aafda5e3b8ae0b5ae61e59e0801926c110f`; final PR correctness [run 47792857518](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47792857518) passed. QADA-301 is the next implementation candidate, not a release.
+
 ### QADA-300 — THE PERSISTENCE LAB
 
 Extend QADA-201 without changing its frozen 8-frame diagnostics. Establish
@@ -78,6 +80,7 @@ basis/combined vectors, ranks, aliases and counterexamples; distinguish
 algebraic complementarity from orthogonality under a declared bilinear form.
 Compare raw vs transformed observation costs and collision partitions;
 no assertion that invertible relabelling adds information.
+See [QADA-301 protocol](research/QADA301_PROTOCOL.md), [source inventory](fixtures/qada301_sources.json) and [implementation guide](docs/QADA301_COMPENSATOR.md).
 
 ### QADA-302 — THE DIRAC BRIDGE
 

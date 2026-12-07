@@ -393,3 +393,13 @@ Historical observations and statistical estimates may rank candidates only;
 never grant recovery authority. Separate generator truth from policy inputs,
 freeze held-out groups before inference, and preserve native proof gates.
 No database trust effects, donor execution, automatic merge or release.
+
+## QADA-301 compensator boundary
+
+Keep independent GF(3) model definitions and donor-reported real operator
+results distinct. Preserve QADA-300 bytes and receipt semantics. Do not
+infer orthogonality from algebraic complementarity or new information from
+invertible recoding; separate additional observations from relabelling.
+Keep explicit aliases, nonorthogonal witnesses, source pins, independent
+coordinate oracle, deterministic replay and publication discipline. No
+recovery authority, donor execution or native/proof promotion.
