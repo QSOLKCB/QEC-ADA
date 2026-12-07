@@ -526,3 +526,13 @@ independent reference, reconstruct all proposed histories independently,
 retain exact tiny census multiplicities, logical coset ambiguity and
 negative results. No physical threshold or circuit-level claim; no automatic
 promotion or merge.
+
+## QADA-404 geometry boundary
+
+Keep earlier decoder/oracle/tooling source bytes. Explicit code-bound disjoint
+pair geometry; synthetic costs, not physical likelihoods. Shared candidate
+pool for independent, geometry and scrambled scoring; exact history and
+logical coset verification. Freeze development, independent family and
+size holdouts; no fitting or tuning on them. INVARIANT/QEC donor pins are
+static references, not executing dependencies or proof transfer. Preserve
+negative results; no promotion.

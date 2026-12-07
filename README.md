@@ -525,3 +525,7 @@ independent and unchanged. No production promotion is implied.
 [QADA-403 — The Spacetime Decoder](docs/QADA403_SPACETIME_DECODER.md)
 adds bounded phenomenological repeated-syndrome inference with perfect
 initial and terminal boundaries, retaining independent history evaluation.
+
+[QADA-404 — The Correlation Engine](docs/QADA404_CORRELATION_ENGINE.md)
+adds bounded synthetic pair-correlated history scoring and matched
+geometry/independent/scrambled ablations with family holdouts.
