@@ -514,3 +514,10 @@ The owner has released [v3.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/
 common interface in [dec/](dec/), independent bounded small-code oracles
 and frozen native adapters. Historical decode/ and codes/ remain intact.
 See [scope and reproduction](docs/QADA400_DECODER_INTERFACE.md).
+
+## Optional Bun tooling
+
+[QADA-OPT-001 — The Toolchain Revolution](docs/QADA_OPT001_TOOLCHAIN.md)
+provides a pinned, zero-package Bun orchestration experiment and bounded
+Ada batch workers. Python/uv and the original native qualification remain
+independent and unchanged. No production promotion is implied.
