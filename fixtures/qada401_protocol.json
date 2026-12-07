@@ -1,0 +1,62 @@
+{
+  "schema": "qada401-protocol-v1",
+  "baseline": "f0546e698dad5d4f0f5e563a063a61c0a3ab69a2",
+  "baseline_tree": "b6ef168d33e467addba85c2d4c5740c1261bf5fc",
+  "excavation_owner_receipt": "44fe4c56d8d5cc86be8917a83630ff604040277458d09b12fff04ef59d2fa61f",
+  "bounds": {
+    "variables": 256,
+    "checks": 128,
+    "edges": 2048,
+    "iterations": 32,
+    "cost_cap": 63,
+    "prior_cap": 31
+  },
+  "schedule": "flooding",
+  "prior": "0,6,...,6 per Pauli component",
+  "rounds": 12,
+  "seed": "qada401-frozen-v1",
+  "models": [
+    "css4",
+    "steane7",
+    "css3-4",
+    "toric22",
+    "toric33",
+    "toric66",
+    "binary-toric44",
+    "binary-toric88"
+  ],
+  "samples_per_large_model": 32,
+  "policies": [
+    "reference",
+    "native",
+    "reuse",
+    "radius_one",
+    "exact_small_when_bounded"
+  ],
+  "criterion": "full reference/native/reuse trace equality; no wrong syndrome acceptance; reuse work and wall clock descriptive; no promotion",
+  "frozen_blobs": {
+    "dec/README.md": "84e18b3863ac41db8ea7a20b0f12fc206dc2e406",
+    "dec/__init__.py": "dc978526782f1f4fe128e46b40ec41c49cd5caba",
+    "dec/baselines.py": "83febe06200759bcc9ee4cddab407afb09bf9922",
+    "dec/evaluator.py": "f85bd5455ab2d702856fae21902528d64a958fea",
+    "dec/interface.py": "4a9ecd035a33171112218faf5fc14f9713bbdb50",
+    "dec/models.py": "4b4b67aeea844b8a0c64d2233a471f1752a286d4",
+    "dec/native.py": "abd82ec085e79fabc7497b1e070cc2fa655bb51f",
+    "dec/qec_decoder_cli.adb": "1860a2075a1f0147010ef367727c7a5a28c7f496",
+    "dec/reference.py": "25f0b2daca02deafada622492c331df974dcd1fc",
+    "fixtures/qada400_protocol.json": "b01a533fd22baea66b806e72ed144f754ba940bf",
+    "research/mine/QADA401_EXCAVATION.json": "94a1c0b8c64abc1eeed2e55c163d11ba8c394bcb",
+    "research/mine/QADA401_EXCAVATION.md": "f831e4c18f3ee7e02058aa7b2fd2e448123612d1",
+    "research/mine/README.md": "3710b413b45f73d85026af71626d08ece4313461",
+    "research/mine/catalogue.json": "2e0c82362929cc3de02c2f6544928119b801f73f",
+    "research/mine/inventory.json": "790464ae22ddbc2693c77ca1e59af9f3fd2247ef",
+    "scripts/phase1i_css_pauli.py": "9d8906ca0e26f08adbfe31d57445aed2b37395c4",
+    "scripts/qada104_decoder.py": "425136ef5f85e3d4ed2a11047f4c9df9fba1066f",
+    "scripts/qada400_qualify.py": "dfda0e237825d4f118bdb7eaa473dd22a3874752",
+    "scripts/qada_mine.py": "fa751fba34dc3171be580a985d11ed664fec16ac",
+    "scripts/qada_mine401.py": "bce485ac986b6b7fcc850778a33d0cd245d24d24",
+    "tests/test_qada400.py": "f6d9f529fbf89cca53df819dc85ee0d68c22cea2",
+    "tests/test_qada_mine.py": "0099c4918f62d45d32ebcb01bfc9bb57a908d1e9",
+    "tests/test_qada_mine401.py": "e05330f486d990a532f10609231fd021f0b1d915"
+  }
+}

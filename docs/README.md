@@ -20,6 +20,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [QADA-306 Adaptive Kernel](QADA306_ADAPTIVE_KERNEL.md) | Matched diagnostic ordering and native full-result gate |
 | [QADA-307 Persistence Engine](QADA307_RELEASE_AUDIT.md) | Held-out qualification and owner release gate |
 | [QADA-400 Decoder Interface](QADA400_DECODER_INTERFACE.md) | Syndrome-only contracts, exact bounded oracle and native adapters |
+| [QADA-401 Belief Propagation](QADA401_BELIEF_PROPAGATION.md) | Sparse GF(2)/GF(3) flooding, full-state reference parity and experimental reuse |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |

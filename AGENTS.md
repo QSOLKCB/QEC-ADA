@@ -486,3 +486,14 @@ logical success. Evaluator truth is separate. Explicit refusal without
 placeholder correction, independent small-code oracle and native parity.
 Do not promote BP, repeated syndrome or persistence before their gates.
 No automatic merge or release.
+
+## QADA-401 BP boundary
+
+Keep frozen QADA-400 and MINE-001/002 source bytes. Fixed integer GF(2)/GF(3)
+CSS flooding, explicit mixed-row refusal, additive correction sign and
+independent complete-message reference. Normalize/cap with wide sums;
+no hash-only reuse, no cross-request cache, no recurrence-as-success.
+Compare actual native and unskipped traces, independent logical outcomes,
+work counters and measured resource observations separately. Preserve
+negative results; defer joint priors, OSD and adaptive schedules. No
+new formal proof or speedup claim without independent evidence.
