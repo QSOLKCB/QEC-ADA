@@ -1,0 +1,22 @@
+{
+  "schema": "qada301-source-v1",
+  "repository": "Moriarty1982/QuantumSphere-Unfold",
+  "commit": "0730d227c49cc3bef6fc6c6c3331a7a708c1f36d",
+  "tree": "b377c3d59f740da98916e30c7a3caa553eb45398",
+  "attribution": "Marc Brendecke, ORCID 0009-0009-4034-598X",
+  "disposition": "Read-only results inspected; donor execution and software reuse not authorized or performed; no equivalence claim.",
+  "sources": [
+    {
+      "path": "notes/research/hilbert_shift_felder_2026_11_24/kompensator_j_lesart_h388/Ergebnis_H388.md",
+      "git_blob": "6726a0f040f44f50b180a7070868cc35fc01022a",
+      "sha256": "b87e1f8da2d33e05cbfe1192f264071eb54d3443e3c3e8fe3353ebbd6d3867c8",
+      "bytes": 4071
+    },
+    {
+      "path": "notes/research/hilbert_shift_felder_2026_11_24/ein_kompensator_messung_h389/Ergebnis_H389.md",
+      "git_blob": "7d50fb809a1d91d09bcfa95332e8492fac4655ce",
+      "sha256": "84320fe789c99a9ef9ea2bb0b9bea28eb2f9fb97f3f04f9f4b1a845432edb0db",
+      "bytes": 5225
+    }
+  ]
+}
