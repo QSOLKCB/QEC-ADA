@@ -2,6 +2,7 @@
 from pathlib import Path
 from itertools import product
 import subprocess
+from random import Random
 import sys
 import unittest
 
@@ -36,6 +37,33 @@ class BPTests(unittest.TestCase):
         r=reference(req(2,((0,),),(1,)))
         self.assertEqual(r["status"],"UNRESOLVED")
         self.assertEqual(r["rounds"],4)
+
+    def test_scalar_check_against_brute_force(self):
+        rng=Random(401)
+        for p in (2,3):
+            for _ in range(128):
+                degree=rng.randrange(1,6)
+                coefficients=tuple(rng.randrange(1,p) for _ in range(degree))
+                priors=[]
+                for _ in range(degree):
+                    raw=tuple(rng.randrange(32) for _ in range(p))
+                    priors.append(tuple(x-min(raw) for x in raw))
+                priors=tuple(priors)
+                hard=tuple(min(range(p),key=prior.__getitem__) for prior in priors)
+                target=(sum(a*x for a,x in zip(coefficients,hard))+1)%p
+                r=reference(req(p,(coefficients,),(target,),priors,rounds=1))
+                expected=[]
+                for i,a in enumerate(coefficients):
+                    others=tuple(j for j in range(degree) if i!=j)
+                    raw=[]
+                    for x in range(p):
+                        costs=[sum(priors[j][u] for j,u in zip(others,assignment))
+                               for assignment in product(range(p),repeat=len(others))
+                               if (a*x+sum(coefficients[j]*u for j,u in
+                                          zip(others,assignment)))%p==target]
+                        raw.append(min(costs,default=1_000_000))
+                    expected.extend(min(63,v-min(raw)) for v in raw)
+                self.assertEqual(r["trace"][5],"M"+"".join(f"{x:02d}" for x in expected))
 
     def test_conflicts_and_ties(self):
         r=reference(req(2,((1,),(1,)),(0,1)))

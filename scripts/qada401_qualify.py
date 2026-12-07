@@ -17,7 +17,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from dec.interface import answer,canonical,require,loaded_source
-from dec.bp import BINARY,prepare,reference,native,satisfied
+from dec.bp import BINARY,prepare,reference,native
 from dec.bp_models import models
 from dec.evaluator import Evaluator
 from dec.reference import PreparedDecoder,radius_candidates,exact_candidates

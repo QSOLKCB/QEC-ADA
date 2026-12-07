@@ -148,11 +148,18 @@ def native(request,policy="native"):
                 and len(fields[2])==len(request.priors)
                 and all(c in "012" and int(c)<request.p for c in fields[2]),
                 "invalid hard trace")
+        require(lines[3*i]==f"R {i} {fields[2]}","noncanonical hard trace")
+        if i<rounds:
+            require(not satisfied(request,tuple(map(int,fields[2]))),
+                    "native passed an earlier exact stop")
         for line in lines[3*i+1:3*i+3]:
             require(line.startswith("M") and len(line)==1+2*request.p*e
                     and all(c in "0123456789" for c in line[1:])
                     and all(int(line[j:j+2])<=CAP for j in range(1,len(line),2)),
                     "invalid message trace")
+            require(all(min(int(line[k:k+2]) for k in range(j,j+2*request.p,2))==0
+                        for j in range(1,len(line),2*request.p)),
+                    "unnormalized native message")
     hard=tuple(map(int,lines[3*rounds].split()[2]))
     require((parts[1]=="FOUND")==satisfied(request,hard),"native syndrome disposition")
     require(parts[1]=="FOUND" or rounds==request.rounds,"premature refusal")

@@ -54,3 +54,8 @@ RSS are descriptive, not per-kernel memory. Exact small-code enumeration
 is the declared minimum-weight comparator, not maximum-likelihood.
 The fixed census and deterministic sample are not population-level
 inference. No formal proof or speedup/promotion asserted.
+
+Native storage uses fixed-capacity sparse edge and adjacency arrays
+(maximum 2,048 edges), not dynamic allocation proportional to the exact
+instance size. This is a bounded scalable graph architecture; unrestricted
+code size and measured memory scaling are not claimed.
