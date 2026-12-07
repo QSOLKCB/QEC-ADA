@@ -166,6 +166,9 @@ def archive_controls(directory,bind,records):
     stale=directory/"stale.db"
     make_archive(stale,archive.binding("QEC-ADA-stale"),records)
     refused(lambda:archive.lookup(stale,bind,tape),"binding mismatch")
+    stale_source=json.loads(canonical(bind))
+    stale_source["source"]["commit"]="0"*40
+    refused(lambda:archive.lookup(clean,stale_source,tape),"binding mismatch")
     corrupt=directory/"corrupt.db"
     shutil.copyfile(clean,corrupt)
     with closing(sqlite3.connect(corrupt)) as db,db:
@@ -191,7 +194,8 @@ def archive_controls(directory,bind,records):
                        and indexed["hash_aliases"]==aliases,"collision control mismatch")
     return {"clean":clean,"ambiguous":ambiguous}, {
         "clean_root":root,"ambiguous_root":ambiguous_root,"collision_root":collision_root,
-        "forged_replay":"REFUSED","stale":"REFUSED","corrupt":"REFUSED","missing":"REFUSED",
+        "forged_replay":"REFUSED","stale":"REFUSED","stale_source":"REFUSED",
+        "corrupt":"REFUSED","missing":"REFUSED",
         "wrong_external_root":"REFUSED","conflicting_note":"AMBIGUOUS",
         "forced_hash_alias":"EXACT_BYTES_DISTINGUISHED"}
 
@@ -301,6 +305,16 @@ def paired_bootstrap(by_class):
             "upper_95":pair(values[499])}
 
 
+def amortized_costs(observations):
+    # Conservative projection includes shared all-policy qualification work.
+    shared_once=(observations["archive_control_ns"]+observations["prepare_and_audit_ns"]
+                 +observations["archive_reference_ns"])
+    shared_each=(observations["oracle_and_legacy_ns"]+observations["independent_search_ns"]
+                 +observations.get("native_differential_ns",0))
+    return {p:{str(n):shared_each+sum(observations["policy_pass_ns"][p])//PASSES+
+                       shared_once//n for n in (1,10,100)} for p in POLICIES}
+
+
 def analyze(run_native=True):
     protocol()
     started=time.perf_counter_ns()
@@ -407,12 +421,7 @@ def analyze(run_native=True):
     observations["continuous_ns"]=continuous_times
     observations["peak_process_rss_kib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     # Explicit arithmetic cost projection, not a measured deployment.
-    shared_once=(observations["archive_control_ns"]+observations["prepare_and_audit_ns"]
-                 +observations["archive_reference_ns"])
-    shared_each=(observations["oracle_and_legacy_ns"]+observations["independent_search_ns"]
-                 +observations.get("native_differential_ns",0))
-    observations["amortized_ns"]={p:{str(n):shared_each+sum(times[p])//PASSES+
-                                      shared_once//n for n in (1,10,100)} for p in POLICIES}
+    observations["amortized_ns"]=amortized_costs(observations)
     semantic={"cases":cases,"policies":outcomes,"summary":summaries,
               "group_summary":groups,"class_checks":by_class,
               "detection":detection_summary(cases),
@@ -585,6 +594,8 @@ def verify(path):
         return type(old) is int and 0<=old<2**63
     demand(valid_observations(timings,expected["observations_ns"]),
            "invalid historical timing observations")
+    demand(timings["amortized_ns"]==amortized_costs(timings),
+           "inconsistent historical amortization")
     expected["observations_ns"] = timings
     require_snapshot(snapshot)
     if canonical(expected) != data:

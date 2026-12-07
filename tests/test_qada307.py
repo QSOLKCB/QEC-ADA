@@ -18,7 +18,19 @@ class QualificationTests(unittest.TestCase):
         self.assertEqual(len(cases),1200)
         self.assertEqual(len({c["id"] for c in cases}),1200)
         old=lab.adaptive.fresh_cases()
-        self.assertFalse({c["snapshot"] for c in cases}&{c["snapshot"] for c in old})
+        snapshots={c["snapshot"] for c in cases}
+        self.assertEqual(len(snapshots),1200)
+        self.assertFalse(snapshots&{c["snapshot"] for c in old})
+        # Independently recreate the earlier QADA-206 input identities without
+        # running its entire expensive projection corpus.
+        earlier=set()
+        for cls in lab.legacy.CLASSES:
+            for index in range(100):
+                seed=f"qada206-integrated-v1:{cls}:{index}"
+                raw=bytes.fromhex(lab.sha((seed+":0").encode())+
+                                  lab.sha((seed+":1").encode()))
+                earlier.add("".join(str(v%3) for v in raw[:36]))
+        self.assertFalse(snapshots&earlier)
         for cls in lab.legacy.CLASSES:
             for group in lab.GROUPS:
                 rows=[c for c in cases if c["class"]==cls and c["group"]==group]
@@ -42,6 +54,7 @@ class QualificationTests(unittest.TestCase):
             paths,controls=lab.archive_controls(directory,bind,lab.archive.history_records())
             self.assertEqual(controls["forged_replay"],"REFUSED")
             self.assertEqual(controls["stale"],"REFUSED")
+            self.assertEqual(controls["stale_source"],"REFUSED")
             self.assertEqual(controls["corrupt"],"REFUSED")
             self.assertEqual(controls["missing"],"REFUSED")
             self.assertEqual(controls["forced_hash_alias"],"EXACT_BYTES_DISTINGUISHED")
@@ -66,6 +79,14 @@ class QualificationTests(unittest.TestCase):
             self.assertEqual(Fraction(*result[key]),Fraction(1,4))
         counts={c:{"fixed":100,"raw":120} for c in lab.legacy.CLASSES}
         self.assertEqual(Fraction(*lab.paired_bootstrap(counts)["lower_95"]),Fraction(-1,5))
+
+    def test_amortized_cost_projection(self):
+        observations={"archive_control_ns":100,"prepare_and_audit_ns":100,
+                      "archive_reference_ns":100,"oracle_and_legacy_ns":10,
+                      "independent_search_ns":10,"native_differential_ns":10,
+                      "policy_pass_ns":{p:[4,4,4,4] for p in lab.POLICIES}}
+        for report in lab.amortized_costs(observations).values():
+            self.assertEqual(report,{"1":334,"10":64,"100":37})
 
     def test_detection_counts_independent(self):
         rows=lab.fresh_cases()
@@ -103,8 +124,13 @@ class QualificationTests(unittest.TestCase):
         # create and verify are separately mandatory in CI.
         snapshot=lab.source_snapshot()
         result={"qualification":{"correctness":"PASS"}}
+        timings={"archive_control_ns":100,"prepare_and_audit_ns":100,
+                 "archive_reference_ns":100,"oracle_and_legacy_ns":10,
+                 "independent_search_ns":10,"native_differential_ns":10,
+                 "policy_pass_ns":{p:[4,4,4,4] for p in lab.POLICIES}}
+        timings["amortized_ns"]=lab.amortized_costs(timings)
         body={"schema":"qada307-v1","result":result,"result_sha256":lab.sha(lab.canonical(result)),
-              "observations_ns":{"policy_pass_ns":{"fixed":[1,2,3,4]}}}
+              "observations_ns":timings}
         with tempfile.TemporaryDirectory() as tmp,patch.object(lab,"experiment",return_value=body):
             path=Path(tmp)/"receipt.json"
             digest=lab.create(path)
@@ -115,6 +141,11 @@ class QualificationTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(),raw)
             record=json.loads(raw)
             self.assertEqual(record["provenance"]["commit"],snapshot["commit"])
+            invalid=json.loads(raw)
+            invalid["observations_ns"]["amortized_ns"]["fixed"]["1"]+=1
+            path.write_bytes(lab.canonical(invalid))
+            with self.assertRaisesRegex(ValueError,"inconsistent historical amortization"):
+                lab.verify(path)
             record["result"]["qualification"]["correctness"]="FORGED"
             record["result_sha256"]=lab.sha(lab.canonical(record["result"]))
             path.write_bytes(lab.canonical(record))
