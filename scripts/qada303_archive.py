@@ -15,11 +15,13 @@ import sys
 import time
 
 import qada300_persistence as diagnostic
+import qada301_compensator as publication
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "5afc39c459bda894c11ed57b85fea9480ddaa92d"
 SOURCES = ("scripts/qada303_archive.py", "scripts/qada300_persistence.py",
-           "tests/test_qada303.py", "research/QADA303_PROTOCOL.md")
+           "scripts/qada301_compensator.py", "tests/test_qada303.py",
+           "research/QADA303_PROTOCOL.md")
 canonical, sha = diagnostic.canonical, diagnostic.sha
 git, git_id = diagnostic.git, diagnostic.git_id
 MAX_ROWS = 2048
@@ -27,6 +29,7 @@ MAX_RECORD = 4096
 MAX_FILE = 32*1024*1024
 MAX_BATCH = 512
 MAX_QUERIES = 256
+MAX_RECEIPT = 65_536
 VERSION = 1
 APPLICATION_ID = 0x51413333
 FAMILIES = ("period2", "period3", "iid", "burst")
@@ -67,7 +70,8 @@ def source_snapshot():
                "source differs from committed snapshot: " + path)
         hashes[path] = sha(raw)
     demand(hashes[SOURCES[0]] == LOADED_SHA
-           and hashes[SOURCES[1]] == diagnostic._LOADED_SHA256,
+           and hashes[SOURCES[1]] == diagnostic._LOADED_SHA256
+           and hashes[SOURCES[2]] == publication.LOADED_SHA,
            "loaded source mismatch")
     demand(git_id("HEAD") == commit, "Git HEAD changed")
     return {"commit": commit, "tree": tree, "source_sha256": hashes}
@@ -83,6 +87,13 @@ def binding(project="QEC-ADA"):
             "fault_model": "synthetic-binary-perturbations",
             "workload": "qada303-history-and-query-v1",
             "horizon": 12, "alphabet": "01"}
+
+
+def require_binding(bind):
+    demand(type(bind) is dict and type(bind.get("project")) is str,
+           "archive binding mismatch")
+    demand(canonical(bind) == canonical(binding(bind["project"])),
+           "archive binding mismatch; stale or incompatible model/source/project")
 
 
 def validate_tape(tape):
@@ -182,7 +193,7 @@ def connect(path, write):
     db = sqlite3.connect(path.resolve(strict=True).as_uri()+"?mode="+mode,
                          uri=True, timeout=5, isolation_level=None)
     try:
-        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_048_576)
+        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 16_384)
         db.execute("PRAGMA trusted_schema=OFF")
         demand(db.execute("PRAGMA journal_mode").fetchone() == ("delete",),
                "unsupported journal mode")
@@ -221,13 +232,14 @@ def check_schema(db):
            and db.execute("PRAGMA user_version").fetchone() == (VERSION,),
            "unsupported archive schema; explicit migration required")
     actual = db.execute(
-        "SELECT sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY sql"
+        "SELECT sql FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*' ORDER BY sql"
     ).fetchall()
     demand(actual == [(s,) for s in sorted(SCHEMA)], "unexpected archive schema")
 
 
 def provision(path, bind):
     path = Path(path)
+    require_binding(bind)
     # Never recreate or overwrite a missing/corrupt historical archive implicitly.
     fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     os.close(fd)
@@ -239,6 +251,7 @@ def provision(path, bind):
                 db.execute(statement)
             db.execute("INSERT INTO meta VALUES (1,?,?,?)",
                        (canonical(bind), 0, root_for(bind, [])))
+            require_binding(bind)
     directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(directory)
@@ -248,6 +261,10 @@ def provision(path, bind):
 
 def audit_rows(db, bind, expected_root=None):
     check_schema(db)
+    # Full check, not quick_check: verify table/index consistency before
+    # trusting an indexed lookup to return every matching record.
+    demand(db.execute("PRAGMA integrity_check(1)").fetchall() == [("ok",)],
+           "archive SQLite integrity check failed")
     meta = db.execute("SELECT id,binding,count,root FROM meta LIMIT 2").fetchall()
     demand(len(meta) == 1 and meta[0][0] == 1
            and meta[0][1] == canonical(bind),
@@ -255,6 +272,11 @@ def audit_rows(db, bind, expected_root=None):
     count, root = meta[0][2:]
     demand(type(count) is int and 0 <= count <= MAX_ROWS
            and type(root) is str and HEX.fullmatch(root), "invalid archive metadata")
+    # Bound each SQLite value before materializing rows into Python.
+    bad = db.execute("SELECT 1 FROM records WHERE length(id)>96 OR "
+                     "length(bucket)!=64 OR length(observation)!=15 OR "
+                     "length(body)>4096 OR length(digest)!=64 LIMIT 1").fetchone()
+    demand(bad is None, "archive record size mismatch")
     rows = db.execute(
         "SELECT id,bucket,observation,body,digest FROM records ORDER BY id LIMIT ?",
         (MAX_ROWS+1,)).fetchall()
@@ -270,13 +292,15 @@ def audit_rows(db, bind, expected_root=None):
         demand(row == row_for(record), "archive record identity mismatch")
     demand(root == root_for(bind, rows), "archive root mismatch")
     if expected_root is not None:
-        demand(root == expected_root, "external archive root mismatch")
+        demand(type(expected_root) is str and HEX.fullmatch(expected_root)
+               and root == expected_root, "external archive root mismatch")
     return rows, root
 
 
 def append(path, bind, records):
     demand(type(records) in (list, tuple) and 0 < len(records) <= MAX_BATCH,
            "batch exceeds bound")
+    require_binding(bind)
     incoming = [row_for(record) for record in records]
     with closing(connect(path, True)) as db:
         with transaction(db, True):
@@ -293,15 +317,18 @@ def append(path, bind, records):
                 added += 1
             root = root_for(bind, known.values())
             db.execute("UPDATE meta SET count=?,root=? WHERE id=1", (len(known),root))
+            require_binding(bind)
             return {"added": added, "count": len(known), "root": root}
 
 
 @contextmanager
 def read_snapshot(path, bind, expected_root=None):
+    require_binding(bind)
     with closing(connect(path, False)) as db:
         with transaction(db):
             rows, root = audit_rows(db, bind, expected_root)
             yield db, rows, root
+            require_binding(bind)
 
 
 def describe(bucket_rows, raw):
@@ -376,12 +403,73 @@ def benchmark(path, bind):
             "claim": "single local measurement; no speed or recovery authority"}
 
 
+def create_benchmark_receipt(path, bind, destination):
+    report = benchmark(path, bind)
+    raw = canonical(report)
+    demand(len(raw) <= MAX_RECEIPT, "benchmark receipt exceeds bound")
+    demand(destination.name not in ("", ".", ".."), "expected receipt filename")
+    directory = os.open(destination.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fd, name = publication.open_temp(directory)
+        try:
+            with os.fdopen(fd,"wb") as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+            require_binding(bind)
+            os.link(name, destination.name, src_dir_fd=directory,
+                    dst_dir_fd=directory, follow_symlinks=False)
+            try:
+                os.fsync(directory)
+            except OSError as exc:
+                raise OSError("benchmark receipt published; directory durability unconfirmed") from exc
+        finally:
+            try:
+                os.unlink(name, dir_fd=directory)
+            except OSError as exc:
+                print(f"QADA-303: warning: temporary cleanup failed: {exc}",
+                      file=sys.stderr)
+    finally:
+        os.close(directory)
+    return {"receipt_sha256": sha(raw), "semantic_sha256": report["semantic_sha256"]}
+
+
+def verify_benchmark_receipt(path, bind, receipt_path):
+    with receipt_path.open("rb") as stream:
+        raw = stream.read(MAX_RECEIPT+1)
+    demand(len(raw) <= MAX_RECEIPT, "benchmark receipt exceeds bound")
+    record = json.loads(raw)
+    demand(type(record) is dict and canonical(record) == raw,
+           "noncanonical benchmark receipt")
+    current = benchmark(path, bind)
+    demand(set(record) == set(current), "benchmark receipt schema mismatch")
+    diagnostic.validate_provenance(record["provenance"],bind["source"])
+    timings = record["observations_ns"]
+    demand(type(timings) is dict and set(timings) == set(current["observations_ns"])
+           and all(type(v) is int and 0 <= v < 2**63 for v in timings.values()),
+           "invalid timing observations")
+    demand(type(record["sqlite_version"]) is str
+           and 0 < len(record["sqlite_version"]) <= 64, "invalid SQLite version")
+    # Descriptive historical observations are not independently authenticated.
+    for key in ("observations_ns","provenance","sqlite_version"):
+        current[key] = record[key]
+    demand(canonical(current) == raw, "benchmark semantic replay mismatch")
+    return {"receipt_sha256": sha(raw), "semantic_sha256": record["semantic_sha256"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", default="QEC-ADA")
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("init", "load-history", "audit", "benchmark"):
+    for command in ("init", "load-history", "benchmark"):
         sub.add_parser(command).add_argument("database", type=Path)
+    audit = sub.add_parser("audit")
+    audit.add_argument("database", type=Path)
+    audit.add_argument("--expected-root")
+    for command in ("create-receipt","verify-receipt"):
+        receipt = sub.add_parser(command)
+        receipt.add_argument("database", type=Path)
+        receipt.add_argument("receipt", type=Path)
     query = sub.add_parser("lookup")
     query.add_argument("database", type=Path)
     query.add_argument("tape")
@@ -402,13 +490,17 @@ def main():
         elif args.command == "load-history":
             result = append(path,bind,history_records())
         elif args.command == "audit":
-            with read_snapshot(path, bind) as (_, rows, root):
+            with read_snapshot(path, bind, args.expected_root) as (_, rows, root):
                 result = {"root": root, "records": len(rows), "binding": bind}
         elif args.command == "lookup":
             result = lookup(path,bind,args.tape,args.expected_root)
         elif args.command == "note":
             result = append(path,bind,[note(args.id,args.tape,args.status,
                                             args.evidence_sha256)])
+        elif args.command == "create-receipt":
+            result = create_benchmark_receipt(path,bind,args.receipt)
+        elif args.command == "verify-receipt":
+            result = verify_benchmark_receipt(path,bind,args.receipt)
         else:
             result = benchmark(path,bind)
         print(canonical(result).decode("ascii"),end="")

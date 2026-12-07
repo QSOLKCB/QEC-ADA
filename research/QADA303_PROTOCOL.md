@@ -30,7 +30,9 @@ snapshot per lookup or benchmark. 2,048 records, 4,096 bytes per record,
 512 records per batch, 32 MiB database page/file cap, 256 benchmark
 queries, 5-second lock wait. Compare exact schema, source binding, record
 count, canonical records, digest/bucket/bytes and ordered inventory root
-before use. Optional externally retained root detects snapshot mismatch.
+before use, including full SQLite integrity_check for table/index parity.
+The live source binding is rechecked around public transactions. Optional
+externally retained root detects snapshot mismatch.
 This is integrity/replay, not authenticated storage: a hostile writer
 who can replace the database and recompute unanchored metadata can delete
 or forge operator notes; history records must still replay. A trusted
@@ -48,6 +50,10 @@ ordering. Record open/audit, first indexed query, warm indexed batch and
 scan batch separately; open is not guaranteed OS-cache cold. Report
 actual measurements without claiming a speedup. Benchmark output contains
 source/environment, semantic summary and separate observed timings; no
-authentication of timing or proof/test execution. Protocol and code
+authentication of timing or proof/test execution. create-receipt publishes
+canonical benchmark evidence without overwrite using the QADA-301
+directory-relative discipline; verify-receipt replays the semantic results
+on the same inventory and source, not historical timings or environment.
+Protocol and code
 committed together, not independently timestamped preregistration.
 No native promotion until QADA-306.

@@ -17,10 +17,12 @@ uv run --no-project python scripts/qada303_archive.py load-history "$DB"
 uv run --no-project python scripts/qada303_archive.py lookup "$DB" 010101010101
 uv run --no-project python scripts/qada303_archive.py audit "$DB"
 uv run --no-project python scripts/qada303_archive.py benchmark "$DB"
+uv run --no-project python scripts/qada303_archive.py create-receipt "$DB" "$OUT/receipt.json"
+uv run --no-project python scripts/qada303_archive.py verify-receipt "$DB" "$OUT/receipt.json"
 ~~~
 
 Use --project NAME before the command to isolate a different project.
-Capture the audit root externally and pass --expected-root ROOT on lookup
+Capture the audit root externally and pass --expected-root ROOT on audit or lookup
 to require that precise inventory. Repeated load-history is idempotent.
 A source/model/project change refuses the old archive; retain the original
 revision for replay. A future schema migration must explicitly create a
@@ -33,5 +35,6 @@ against external bytes. No operator note can claim a verified label.
 The benchmark measures open/audit separately from indexed and scan
 lookup; it does not flush OS caches or assert an acceleration. Use its
 semantic digest and separately recorded environment to compare matched
-workloads. The database root detects accidental corruption but is not a
+workloads. create-receipt refuses overwrite; verify-receipt reexecutes the
+current archive query cohort, not historical timing or environment data. The database root detects accidental corruption but is not a
 signature; retain external anchors. SQLite is not a trust ledger.

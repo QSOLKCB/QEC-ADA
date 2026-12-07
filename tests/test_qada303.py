@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 import copy
+import json
 from pathlib import Path
 import sqlite3
 import sys
@@ -52,6 +53,11 @@ class RainbowArchiveTests(unittest.TestCase):
             self.assertEqual(observed["labels"],[])
             self.assertEqual(observed["authority"],"NONE")
         self.assertEqual(len(observed["records"]),3)
+        for tape,status in (("1"*12,"REFUSED"),("0"*12,"UNKNOWN")):
+            lab.append(self.path,self.bind,[lab.note(status,tape,status,"a"*64)])
+            actual = lab.lookup(self.path,self.bind,tape)["result"]
+            self.assertEqual(actual["status"],status)
+            self.assertEqual(len(actual["records"]),1)
 
     def test_forced_hash_collision_does_not_merge_observations(self):
         with patch.object(lab,"bucket_for",return_value="f"*64):
@@ -124,6 +130,37 @@ class RainbowArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             lab.lookup(Path(self.directory.name)/"missing.db",self.bind,"0"*12)
         self.assertFalse((Path(self.directory.name)/"missing.db").exists())
+
+    def test_benchmark_receipt_replay_and_tamper(self):
+        lab.append(self.path,self.bind,lab.history_records())
+        receipt = self.path.with_suffix(".json")
+        digest = lab.create_benchmark_receipt(self.path,self.bind,receipt)
+        original = receipt.read_bytes()
+        self.assertEqual(lab.verify_benchmark_receipt(self.path,self.bind,receipt),digest)
+        with self.assertRaises(FileExistsError):
+            lab.create_benchmark_receipt(self.path,self.bind,receipt)
+        self.assertEqual(receipt.read_bytes(),original)
+        bad = json.loads(original)
+        bad["semantic"]["queries"] = 1
+        bad["semantic_sha256"] = lab.sha(lab.canonical(bad["semantic"]))
+        receipt.write_bytes(lab.canonical(bad))
+        with self.assertRaisesRegex(ValueError,"semantic replay"):
+            lab.verify_benchmark_receipt(self.path,self.bind,receipt)
+
+    def test_stale_source_binding_is_not_reusable(self):
+        stale = copy.deepcopy(self.bind)
+        stale["source"]["commit"] = "0"*40
+        with self.assertRaisesRegex(ValueError,"binding mismatch"):
+            lab.append(self.path,stale,[lab.note("a","0"*12,"UNKNOWN","1"*64)])
+        with self.assertRaisesRegex(ValueError,"binding mismatch"):
+            lab.provision(self.path.with_name("new.db"),stale)
+        self.assertFalse(self.path.with_name("new.db").exists())
+
+    def test_unexpected_schema_refuses_before_lookup(self):
+        with sqlite3.connect(self.path) as db:
+            db.execute("CREATE TABLE unexpected (x INTEGER)")
+        with self.assertRaisesRegex(ValueError,"unexpected archive schema"):
+            lab.lookup(self.path,self.bind,"0"*12)
 
 
 if __name__ == "__main__":
