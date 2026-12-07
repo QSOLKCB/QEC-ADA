@@ -58,3 +58,8 @@ Outer timing includes driver startup, JSON encoding and output collection;
 reference preparation and post-trial verification are measured separately.
 No speed advantage is assumed. No prior qualification job is disabled or
 replaced, and no production promotion is made. Owner review required.
+
+The verifier also checks that recorded medians agree with the individual
+recorded trials; historical timings remain observations rather than independently
+authenticated measurements. The drivers receive only the bounded corpus, not
+reference answers. Receipt creation is no-clobber in an owner-controlled directory.

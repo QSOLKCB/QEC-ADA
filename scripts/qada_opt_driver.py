@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Baseline Python one-shot and finite persistent-batch orchestration."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
+
+# Bind loaded code to actual bytes, not a potentially stale cached module.
+_loaded=Path(__file__).read_bytes()
+_code=sys._getframe().f_code
+if compile(_loaded,_code.co_filename,"exec",dont_inherit=True,
+           optimize=sys.flags.optimize)!=_code:
+    raise RuntimeError("loaded tooling source mismatch")
+LOADED_SHA=hashlib.sha256(_loaded).hexdigest()
+del _loaded,_code
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_INPUT=4_000_000

@@ -3,6 +3,16 @@
 """Check that batch workers differ only in bounded request framing."""
 from pathlib import Path
 import hashlib
+import sys
+
+# Bind loaded code to actual bytes, not a potentially stale cached module.
+_loaded=Path(__file__).read_bytes()
+_code=sys._getframe().f_code
+if compile(_loaded,_code.co_filename,"exec",dont_inherit=True,
+           optimize=sys.flags.optimize)!=_code:
+    raise RuntimeError("loaded tooling source mismatch")
+LOADED_SHA=hashlib.sha256(_loaded).hexdigest()
+del _loaded,_code
 
 ROOT=Path(__file__).resolve().parents[1]
 SPECS=(("bp","QEC_BP_CLI",5,"dbd3e9bb64d18216ba3d2c12870b4ae5f66e3bf1"),

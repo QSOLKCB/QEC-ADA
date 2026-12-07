@@ -228,6 +228,19 @@ def trial(mode,raw,expected,launches,bun,timer):
                    "driver_stdout_bytes":len(out)}
 
 
+def validate_observations(recorded,expected):
+    def shape(a,b):
+        if type(b) is dict:
+            return type(a) is dict and set(a)==set(b) and all(shape(a[k],v) for k,v in b.items())
+        return type(a) is int and 0<=a<2**63
+    require(shape(recorded,expected),"invalid descriptive observations")
+    for mode,samples in recorded["trials"].items():
+        require(all(v["peak_rss_kib"]>0 for v in samples.values()),"invalid RSS")
+        for key in ("outer","dispatch"):
+            actual=int(statistics.median(v[key+"_ns"] for v in samples.values()))
+            require(recorded["median_"+key+"_ns"][mode]==actual,"inconsistent timing median")
+
+
 def analyze():
     p=protocol()
     bun,timer,identity=runtimes()
@@ -270,6 +283,9 @@ def source_snapshot():
         require(raw==git("cat-file","blob",commit+":"+path),"source differs: "+path)
         hashes[path]=sha(raw)
     require(hashes[SOURCES[0]]==LOADED_SHA,"loaded qualification source mismatch")
+    for module in (workers,driver):
+        path=str(Path(module.__file__).resolve().relative_to(ROOT))
+        require(hashes[path]==module.LOADED_SHA,"loaded tooling source mismatch: "+path)
     require(git_id("HEAD")==commit,"Git HEAD changed")
     return {**old,"source_sha256":hashes}
 
@@ -390,13 +406,7 @@ def verify(path):
     validate_provenance(recorded.get("provenance"),snapshot)
     expected=experiment(snapshot)
     expected["provenance"]=recorded["provenance"]
-    def observations_valid(a,b):
-        if type(b) is dict:
-            return type(a) is dict and set(a)==set(b) and all(
-                observations_valid(a[k],v) for k,v in b.items())
-        return type(a) is int and 0<=a<2**63
-    require(observations_valid(recorded.get("observations"),expected["observations"]),
-            "invalid descriptive observations")
+    validate_observations(recorded.get("observations"),expected["observations"])
     expected["observations"]=recorded["observations"]
     require_snapshot(snapshot)
     require(canonical(expected)==raw,"receipt differs from complete semantic replay")

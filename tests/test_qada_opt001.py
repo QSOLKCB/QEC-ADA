@@ -40,6 +40,13 @@ class ToolchainTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lab.verify_trial({**record,**update},["A\n","B\n"],2)
 
+    def test_descriptive_median_consistency(self):
+        data={"trials":{"A":{"0":{"outer_ns":5,"dispatch_ns":2,"peak_rss_kib":9}}},
+              "median_outer_ns":{"A":5},"median_dispatch_ns":{"A":2}}
+        lab.validate_observations(data,data)
+        with self.assertRaisesRegex(ValueError,"median"):
+            lab.validate_observations({**data,"median_outer_ns":{"A":6}},data)
+
     @unittest.skipUnless(NATIVE,"native toolchain not built")
     def test_batch_state_and_full_trace_parity(self):
         # Conflicting split checks exercise reuse, then a different syndrome

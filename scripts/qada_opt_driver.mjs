@@ -94,8 +94,22 @@ if(import.meta.main) {
   require(Bun.version===VERSION,"pinned Bun version required: "+VERSION);
   require(process.argv.length===3 && ["B","D","E"].includes(process.argv[2]),"driver mode");
   let start=ns();
-  const raw=await Bun.stdin.text();
-  require(raw.length<=MAX_INPUT,"input bound");
+  const reader=Bun.stdin.stream().getReader();
+  const decoder=new TextDecoder("utf-8",{fatal:true});
+  let raw="",size=0;
+  try {
+    while(true) {
+      const {done,value}=await reader.read();
+      if(done) break;
+      size+=value.byteLength;
+      require(size<=MAX_INPUT,"input bound");
+      raw+=decoder.decode(value,{stream:true});
+    }
+    raw+=decoder.decode();
+  } finally {
+    await reader.cancel();
+    reader.releaseLock();
+  }
   const groups=validate(JSON.parse(raw));
   const parse_ns=ns()-start;
   start=ns();
