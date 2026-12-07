@@ -1,0 +1,9 @@
+project QEC_OPT is
+   for Source_Dirs use ("dec");
+   for Main use ("qec_bp_batch.adb", "qec_joint_batch.adb");
+   for Object_Dir use "build/opt-obj";
+   for Exec_Dir use "build/bin";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa");
+   end Compiler;
+end QEC_OPT;
