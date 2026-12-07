@@ -1,4 +1,4 @@
-# QADA-304 — The Hidden State, protocol v1
+# QADA-304 — The Hidden State, protocol v2
 
 Read the full replay-validated QADA-303 synthetic historical corpus from a
 fresh ephemeral SQLite archive using its public provision/append/audit API.
@@ -18,8 +18,25 @@ bits) have 32 1/8-flip tapes each (64 total). No held-out labels enter
 predict(). Distinct identities and generator/seed/noise groups, but known
 families and observation values can overlap; no claim of full independent
 family generalization for known-class groups. All tapes are 12 symbols.
-The protocol and implementation are committed together, not independently
-timestamped preregistration. No tuning after inspecting results.
+The original 192-tape evaluation remains unchanged. Its known-family
+metrics are explicitly within-family, not family-held-out estimates.
+Protocol v2 adds a separate four-fold leave-one-generator-family-out
+evaluation before reporting qualification: for each of period2, period3,
+iid and burst, remove all 64 historical records of that generator before
+fitting either models or exact lookup; fit on the remaining 192 records
+and score only the 32 original evaluation tapes of the excluded family.
+Use the three remaining class labels and equal priors; UNKNOWN is the
+evaluation truth because the excluded label cannot be predicted by that
+fold. Record train IDs/digest, active vocabulary, fitted models, exact
+lookup, held-out tapes, complete outcomes and confusion per fold, plus
+pooled rejection and false-known-classification counts across 128 tapes.
+These are 512 additional policy evaluations of existing tapes, not new
+independent observations. No closed-set log loss/Brier/calibration for
+these all-unknown folds. Do not pool them with the original cohort.
+The initial protocol and implementation were committed together; the
+family-blocked extension is a review-directed amendment, not independent
+preregistration. No change to the original training noise, thresholds or
+evaluation tapes, and no tuning on either evaluation.
 
 Compare four class-conditional policies with equal class priors:
 frequency (IID Bernoulli), exact historical observed-tape lookup (Laplace
@@ -31,7 +48,8 @@ transition and emission category. No EM or optimization. Exact lookup is
 a separate in-memory index of the augmented historical training observations,
 not a claim of QADA-303 SQLite speed or direct lookup of noisy tapes in its
 clean archive. HMM forward marginal likelihood sums over hidden paths;
-normalize positive class likelihoods across four labels. Exact arithmetic
+normalize positive class likelihoods across the active labels (four in the
+original experiment, three per family-blocked fold). Exact arithmetic
 uses Fraction, bounded 12 steps and two states; no float underflow.
 For the exact comparator no matches or conflicting labels abstain;
 all methods abstain on ties or top probability below 3/5. UNKNOWN is a
@@ -48,7 +66,9 @@ Zero known examples gives null scores. Ten equal-width top-confidence
 bins record counts, confidence sums in millionths, unique-top correctness;
 ties are counted incorrect, abstained known rows still included. No
 performance or superiority gate; negative results preserved. Independent
-short-path enumeration, count fixtures, abstention and tamper controls.
+short-path enumeration, independently counted observed/latent transition
+rows and every aggregate/group/fold confusion cell, abstention and tamper
+controls. Schema v2 retains the original result fields and adds family_blocked.
 Exact source binding, prior source bytes, semantic replay and durable
 no-overwrite receipt publication; historical environment descriptive.
 No decoder/recovery/authorization, physical fault prediction, or native

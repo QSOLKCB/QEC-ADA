@@ -130,11 +130,15 @@ def transitions(sequences):
     return tuple(distribution(row) for row in counts)
 
 
-def fit(rows):
-    demand(type(rows) is list and len(rows)==256, "training size mismatch")
+def fit(rows, labels=LABELS):
+    demand(type(labels) is tuple and len(labels) in (3,4)
+           and labels == tuple(label for label in LABELS if label in labels),
+           "invalid training vocabulary")
+    demand(type(rows) is list and len(rows)==64*len(labels), "training size mismatch")
+    demand(all(row["label"] in labels for row in rows), "excluded training label")
     models = {}
     exact = {}
-    for label in LABELS:
+    for label in labels:
         subset = [row for row in rows if row["label"]==label]
         demand(len(subset)==64,"training label count mismatch")
         obs = [bits(row["observed"]) for row in subset]
@@ -171,12 +175,15 @@ def forward(initial, transition, emission, observations):
 def scores(models, exact, tape, method):
     obs = bits(tape)
     demand(method in METHODS,"invalid inference method")
+    labels = tuple(label for label in LABELS if label in models)
+    demand(len(labels) in (3,4) and set(labels)==set(models), "invalid model vocabulary")
     if method == "exact":
         counts = exact.get(tape,{})
+        demand(set(counts).issubset(labels), "excluded exact-history label")
         # Smoothing produces a score distribution even for missing matches.
-        return tuple(F(counts.get(label,0)+1) for label in LABELS)
+        return tuple(F(counts.get(label,0)+1) for label in labels)
     values = []
-    for label in LABELS:
+    for label in labels:
         model = models[label]
         if method == "frequency":
             value = F(1)
@@ -199,7 +206,8 @@ def predict(models, exact, tape, method):
     demand(total>0,"invalid likelihood sum")
     probabilities = tuple(v/total for v in likelihoods)
     top = max(probabilities)
-    winners = [label for label,p in zip(LABELS,probabilities) if p==top]
+    labels = tuple(label for label in LABELS if label in models)
+    winners = [label for label,p in zip(labels,probabilities) if p==top]
     reason = "CLASSIFIED"
     if method == "exact" and not exact.get(tape):
         reason = "NO_HISTORY"
@@ -235,8 +243,8 @@ def log_loss_micro(p):
         return int((value*1_000_000).to_integral_value())
 
 
-def metrics(rows):
-    labels = LABELS+(UNKNOWN,)
+def metrics(rows, active_labels=LABELS):
+    labels = active_labels+(UNKNOWN,)
     confusion = {truth:{decision:0 for decision in labels} for truth in labels}
     bins = [{"count":0,"correct":0,"confidence_sum_micro":0} for _ in range(10)]
     known = loss = brier = classified = correct = unseen = unseen_rejected = 0
@@ -253,7 +261,7 @@ def metrics(rows):
             unseen_rejected += decision==UNKNOWN
             continue
         known += 1
-        target = LABELS.index(truth)
+        target = active_labels.index(truth)
         loss += log_loss_micro(probabilities[target])
         brier += micro(sum((p-int(i==target))**2 for i,p in enumerate(probabilities)))
         top = max(probabilities)
@@ -268,6 +276,50 @@ def metrics(rows):
             "reasons":dict(sorted(reasons.items())),"known_logloss_sum_micro":loss if known else None,
             "known_brier_sum_micro":brier if known else None,
             "known_calibration_bins":bins}
+
+
+def family_blocked(train, trials):
+    # The entire held-out generator is excluded from the fit and lookup.
+    # It is UNKNOWN for this fold, not a class the model can learn to name.
+    folds = {}
+    for heldout in LABELS:
+        labels = tuple(label for label in LABELS if label != heldout)
+        subset = [row for row in train if row["label"] in labels]
+        evaluation = [dict(trial, truth=UNKNOWN) for trial in trials
+                      if trial["family"] == heldout]
+        demand(len(subset)==192 and len(evaluation)==32
+               and {row["label"] for row in subset}.isdisjoint(
+                   {trial["family"] for trial in evaluation}),
+               "family holdout overlap or size mismatch")
+        models, exact = fit(subset, labels)
+        outcomes = []
+        reports = {}
+        for method in METHODS:
+            pairs = []
+            for trial in evaluation:
+                prediction = predict(models, exact, trial["tape"], method)
+                outcomes.append({"method":method,"id":trial["id"],
+                                 "prediction":serialize(prediction)})
+                pairs.append((UNKNOWN,prediction))
+            reports[method] = metrics(pairs, labels)
+        folds[heldout] = {
+            "heldout_family":heldout,"active_labels":list(labels),
+            "training_ids":[row["id"] for row in subset],
+            "training_sha256":sha(canonical(subset)),
+            "training_count":len(subset),
+            "evaluation":evaluation,"evaluation_sha256":sha(canonical(evaluation)),
+            "models":serialize(models),"exact":serialize(exact),
+            "outcomes":outcomes,"metrics":reports,
+        }
+    totals = {}
+    for method in METHODS:
+        rejected = sum(fold["metrics"][method]["unseen_rejected"]
+                       for fold in folds.values())
+        count = sum(fold["metrics"][method]["total"] for fold in folds.values())
+        totals[method] = {"total":count,"unseen_rejected":rejected,
+                          "false_known_classifications":count-rejected}
+    return {"folds":folds,"totals":totals,
+            "interpretation":"leave-one-generator-out rejection; not closed-set accuracy"}
 
 
 def analyze(train,root):
@@ -289,6 +341,7 @@ def analyze(train,root):
             "training_count":len(train),"evaluation_sha256":sha(canonical(trials)),
             "evaluation":trials,"models":serialize(models),"exact":serialize(exact),
             "outcomes":outcomes,"metrics":all_metrics,
+            "family_blocked":family_blocked(train,trials),
             "threshold":[3,5],"authority":"NONE"}
 
 
@@ -320,7 +373,7 @@ def experiment(snapshot=None):
     train,root = audited_training()
     result = analyze(train,root)
     require_snapshot(snapshot)
-    return {"schema":"qada304-v1","algorithm":"supervised-binary-hmm-v1",
+    return {"schema":"qada304-v2","algorithm":"supervised-binary-hmm-v1",
             "baseline":BASELINE,"source_sha256":snapshot["source_sha256"],
             "result":result,"result_sha256":sha(canonical(result))}
 
@@ -415,7 +468,8 @@ def main():
     try:
         if args.command=="summary":
             result = experiment()["result"]
-            print(canonical(result["metrics"]).decode("ascii"),end="")
+            print(canonical({"original_cohort":result["metrics"],
+                             "family_blocked":result["family_blocked"]["totals"]}).decode("ascii"),end="")
         elif args.command=="create":
             print(create(args.path))
         else:
