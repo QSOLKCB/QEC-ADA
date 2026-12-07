@@ -19,7 +19,9 @@ complete historical Python decoder equivalence.
 - **Reference:** [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC) at pinned commit
   `27bbc798c4e38138ca5b0fff70b15c3271a1917d`.
 - **Generation I (released):** [Beyond Conformance](ROADMAP.md) · [v1.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
-- **Active research roadmap:** [Mission QEC-ADA II — The Self-Correcting Machine](ROADMAP-V2.md).
+- **Generation II (released):** [The Self-Correcting Machine](ROADMAP-V2.md) · [v2.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0).
+- **Active research roadmap:** [Generation III — The Persistence Engine](ROADMAP-V3.md).
+- **Deferred research:** [Generation IV — The Adaptive Quantum Decoder](ROADMAP-V4.md).
 - **Documentation:** [docs/README.md](docs/README.md), including the verbatim
   mirror in [docs/reference/qec/](docs/reference/qec/).
 - **Source layout:** `codes/` exact algebra and bounded native decoders;
@@ -474,15 +476,12 @@ See [scope and reproduction](docs/QADA204_ZERO_DIVISOR_ROUTER.md).
 
 ## Development sequence
 
-Generation II remains active: QADA-205 is merged, and QADA-206 (integrated
-resilient kernel and release qualification) is the final implementation
-candidate. v2.0.0 is a candidate destination,
-not a published release. A later proposed Generation III will focus on
-native decoder unification, beyond-radius-one decoding, belief propagation,
-dynamic repeated-syndrome models and independently evaluated integration
-of the resilience machinery. It is not an active implementation roadmap.
-Finish and qualify Generation II first; Phase 1J and general decoder
-equivalence remain open. See [ROADMAP-V2.md](ROADMAP-V2.md).
+Generation II is complete and released as v2.0.0; see [ROADMAP-V2.md](ROADMAP-V2.md).
+[Generation III — The Persistence Engine](ROADMAP-V3.md) is the active
+research programme. Advanced decoder unification, beyond-radius-one
+decoding, belief propagation, Phase 1J repeated/noisy syndrome models and
+persistence-assisted decoding are deferred to [Generation IV](ROADMAP-V4.md).
+General decoder equivalence remains open.
 
 ## QADA-205 — The Compression Discipline (merged research milestone)
 
@@ -490,7 +489,7 @@ Canonical lossless coefficient codecs, packed ternary observations, sparse
 Dixon multiplication and native temporal reconstruction with measured
 mixed-density costs. See [scope and reproduction](docs/QADA205_COMPRESSION_DISCIPLINE.md).
 
-## QADA-206 — The Resilient Quantum Kernel (v2.0.0 candidate)
+## QADA-206 — The Resilient Quantum Kernel (v2.0.0 released)
 
 Opt-in integrated classical QEC execution, exact independent verification,
 bounded recovery, guarded routing and local transactional research replay.

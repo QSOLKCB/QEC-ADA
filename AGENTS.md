@@ -382,3 +382,14 @@ controls, no QADA-105 trust effects. Local research journal transactions
 are not distributed exactly-once delivery or privileged rollback protection.
 Preserve v1.0.0, prior experiment bytes, scoped proof gates and unpromoted
 QADA-104/204 findings. Owner alone qualifies and tags v2.0.0.
+
+## Generation III persistence boundary
+
+ROADMAP-V3.md defines the active research sequence; ROADMAP-V4.md records
+owner-deferred decoding. Freeze v2.0.0 and all earlier receipts. QADA-300
+is a bounded synthetic diagnostic laboratory, not a decoder or donor port.
+Retain exact nulls, ties, false flags, negative results and replay checks.
+Historical observations and statistical estimates may rank candidates only;
+never grant recovery authority. Separate generator truth from policy inputs,
+freeze held-out groups before inference, and preserve native proof gates.
+No database trust effects, donor execution, automatic merge or release.

@@ -2,7 +2,7 @@
 
 This guide preserves the historical porting sequence and links the completed
 Generation I milestones. For new work, start with the
-[active Generation II roadmap](../ROADMAP-V2.md).
+[active Generation III roadmap](../ROADMAP-V3.md); [Generation II](../ROADMAP-V2.md) is released.
 
 ## Phase 0 — Bootstrap (historical)
 
@@ -169,9 +169,10 @@ decoders are not claimed.
 ## Beyond Conformance — Generation I (released)
 
 [ROADMAP.md](../ROADMAP.md) records QADA-101–106, released as [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0).
-Phase 1J remains open. For active research milestones QADA-200–206 and the
-Lean/SPARK companion verification programme, see
-[ROADMAP-V2.md](../ROADMAP-V2.md). The earlier sections preserve the original
+Phase 1J remains open and is deferred to [Generation IV](../ROADMAP-V4.md).
+For completed research milestones QADA-200–206 and the Lean/SPARK companion
+verification programme, see [ROADMAP-V2.md](../ROADMAP-V2.md). Active persistence
+research is specified in [ROADMAP-V3.md](../ROADMAP-V3.md). The earlier sections preserve the original
 porting sequence and its historical scope; they are not current assignments.
 [QADA-101](QADA101_ALGEBRAIC_FOUNDATION.md) adds the independent native
 algebra and circuit lane without promoting any decoder.
