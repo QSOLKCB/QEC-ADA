@@ -332,8 +332,10 @@ def analyze():
                     "wrong_basin":sum(r["wrong_basin"] for r in identifiable),
                     "truth_outside_band":sum(r["truth_outside_band"] for r in identifiable),
                     "identifiable_cases":len(identifiable),
-                    "frequency_error_sum":sum((r["frequency_error"] for r in identifiable),D(0)),
-                    "damping_error_sum":sum((r["damping_error"] for r in identifiable),D(0)),
+                    "frequency_error_sum":(sum((r["frequency_error"] for r in identifiable),D(0))
+                                           if identifiable else None),
+                    "damping_error_sum":(sum((r["damping_error"] for r in identifiable),D(0))
+                                         if identifiable else None),
                     "objective_evaluations":sum(r["objective_evaluations"] for r in selected)}
         result=encode({"rows":rows,"summary":summaries,
                        "cohort_sha256":sha(canonical(encode([r["case"] for r in rows]))),

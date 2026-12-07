@@ -104,6 +104,19 @@ class NewtonTests(unittest.TestCase):
             for lane,summary in report["summary"][method].items():
                 rows=[r for r in report["rows"] if lane=="all" or r["case"]["lane"]==lane]
                 predictions=[r["solution"]["methods"][method] for r in rows]
+                identifiable=[p for row,p in zip(rows,predictions)
+                              if row["case"]["truth"] is not None]
+                self.assertEqual(summary["identifiable_cases"],len(identifiable))
+                for field in ("frequency_error","damping_error"):
+                    total=summary[field+"_sum"]
+                    if not identifiable:
+                        self.assertIsNone(total)
+                    else:
+                        self.assertIsInstance(total,str)
+                        # Per-case values and totals are rounded separately.
+                        expected=sum((D(p[field]) for p in identifiable),D(0))
+                        self.assertLessEqual(abs(D(total)-expected),
+                                             D("1e-12")*(len(identifiable)+1)/2)
                 self.assertEqual(summary["cases"],len(rows))
                 self.assertEqual(summary["abstained"],sum(p["abstained"] for p in predictions))
                 self.assertEqual(summary["wrong_basin"],sum(p["wrong_basin"] is True for p in predictions))
@@ -113,6 +126,7 @@ class NewtonTests(unittest.TestCase):
                     self.assertEqual(p["authority"],"NONE")
                     if row["case"]["truth"] is None:
                         self.assertIsNone(p["frequency_error"])
+                        self.assertIsNone(p["damping_error"])
                     if row["case"]["lane"]=="zero_amplitude":
                         self.assertEqual(p["status"],"SINGULAR")
 
@@ -127,6 +141,12 @@ class NewtonTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(),raw)
             record=json.loads(raw)
             self.assertEqual(record["provenance"]["commit"],lab.git_id("HEAD"))
+            for method in lab.METHODS:
+                for lane in ("zero_amplitude","off_model"):
+                    summary=record["result"]["summary"][method][lane]
+                    self.assertEqual(summary["identifiable_cases"],0)
+                    self.assertIsNone(summary["frequency_error_sum"])
+                    self.assertIsNone(summary["damping_error_sum"])
             record["result"]["summary"]["grid"]["all"]["cases"]=0
             record["result_sha256"]=lab.sha(lab.canonical(record["result"]))
             path.write_bytes(lab.canonical(record))
