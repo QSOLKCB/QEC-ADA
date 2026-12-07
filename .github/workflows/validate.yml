@@ -45,6 +45,12 @@ jobs:
             /src/qec/runtime/idempotence_class_detector.py
             /src/qec/runtime/runtime_skip_safety_validator.py
             /src/qec_qldpc_codes.py
+            /pass1-invariants-hardening/qldpc/invariants.py
+            /pass1-invariants-hardening/qldpc/lift.py
+            /src/qec/analysis/decoder_benchmark_ladder_receipts.py
+            /src/qec/analysis/decoder_optimization_contracts.py
+            /src/qec/analysis/decoder_replay_equivalence_receipts.py
+            /src/qec/diagnostics/bp_dynamics.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
           fetch-depth: 1
@@ -56,7 +62,10 @@ jobs:
           mkdir -p evidence/qada-mine
           python3 scripts/qada_mine.py audit --donor .donor-qec-mine > evidence/qada-mine/audit.json
           python3 scripts/qada_mine.py verify --donor .donor-qec-mine evidence/qada-mine/audit.json
-          (cd evidence/qada-mine && sha256sum audit.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+          python3 -m unittest discover -s tests -p test_qada_mine401.py -v
+          python3 scripts/qada_mine401.py audit --donor .donor-qec-mine > evidence/qada-mine/audit401.json
+          python3 scripts/qada_mine401.py verify --donor .donor-qec-mine evidence/qada-mine/audit401.json
+          (cd evidence/qada-mine && sha256sum audit.json audit401.json > SHA256SUMS && sha256sum -c SHA256SUMS)
       - name: Retain excavation provenance evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

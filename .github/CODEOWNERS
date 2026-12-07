@@ -240,3 +240,7 @@
 /fixtures/qada400_protocol.json @EmergentMonk
 /research/QADA400_PROTOCOL.md @EmergentMonk
 /docs/QADA400_DECODER_INTERFACE.md @EmergentMonk
+
+# Pre-QADA-401 research controls and source anchors.
+/scripts/qada_mine401.py @EmergentMonk
+/tests/test_qada_mine401.py @EmergentMonk

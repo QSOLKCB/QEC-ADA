@@ -40,3 +40,11 @@ Use a milestone dossier before implementation, distinguish advisory and
 static evidence from actual executing equivalence, and preserve source
 pins, negative controls and independent logical-outcome qualification.
 No additional release number or decoder authority is conferred.
+
+### QADA-401 pre-implementation research gate
+
+Review [QADA-MINE-002 — The Five Excavations](research/mine/QADA401_EXCAVATION.md)
+before freezing the BP protocol. Keep exact finite-field construction,
+conventional sparse message passing, marginal versus joint inference,
+dependency-complete reuse and logical-outcome qualification distinct.
+Do not claim that the excavation itself implements or qualifies native BP.
