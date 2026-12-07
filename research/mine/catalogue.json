@@ -1,0 +1,399 @@
+{
+  "schema": "qada-mine-001-v1",
+  "repository": "QSOLKCB/QEC",
+  "commit": "27bbc798c4e38138ca5b0fff70b15c3271a1917d",
+  "tree": "256aa5a6bc60105ff5bd634ba3ecc6c0947262d9",
+  "authority": "NONE",
+  "claims": [
+    {
+      "id": "MINE-001",
+      "kind": "THEORY",
+      "title": "Bounded deterministic scoring",
+      "milestones": [
+        "QADA-405"
+      ],
+      "claim": "Theory declares deterministic multiplicative strategy scoring and bounded factors.",
+      "limit": "Bounded factors alone do not prove convergence or decoding success.",
+      "next_gate": "Freeze score, tie and state update rules; compare conventional ordering.",
+      "sources": [
+        {
+          "path": "docs/architecture/THEORY.md",
+          "blob": "09675ca3ebeb01a1899539e53be274a06a7e83a0",
+          "line": 65,
+          "anchor": "score = base × stability × transition × multi_step × modulation × cycle_penalty × trajectory"
+        }
+      ]
+    },
+    {
+      "id": "MINE-002",
+      "kind": "THEORY",
+      "title": "Layer separation and replay",
+      "milestones": [
+        "QADA-400",
+        "QADA-401",
+        "QADA-406"
+      ],
+      "claim": "Decoder internals are isolated from analysis; diagnostics are observational and artifacts immutable.",
+      "limit": "A documented invariant is not a discharged proof.",
+      "next_gate": "Check dependency direction, no truth input and exact semantic replay.",
+      "sources": [
+        {
+          "path": "docs/architecture/INVARIANTS.md",
+          "blob": "3d5250869faa3ab2218b1cac830c82716385e274",
+          "line": 49,
+          "anchor": "**INV-LAY-1**: Decoder core (`src/qec/decoder/`) is isolated. No analysis, experiment, or bench module may modify decoder internals."
+        },
+        {
+          "path": "docs/architecture/INVARIANTS.md",
+          "blob": "3d5250869faa3ab2218b1cac830c82716385e274",
+          "line": 78,
+          "anchor": "**INV-REP-2**: Artifacts are immutable after hashing. No mutation of experiment records post-creation."
+        }
+      ]
+    },
+    {
+      "id": "MINE-003",
+      "kind": "IMPLEMENTATION",
+      "title": "Canonical binary BP",
+      "milestones": [
+        "QADA-401",
+        "QADA-402"
+      ],
+      "claim": "Binary BP supports multiple update modes, damping, clipping, schedules and optional OSD.",
+      "limit": "Native GF(3) message semantics and logical success require separate qualification.",
+      "next_gate": "Implement independent integer min-sum; compare message traces and bounded iterations before adaptive schedules.",
+      "sources": [
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 674,
+          "anchor": "def bp_decode("
+        },
+        {
+          "path": "src/qec_qldpc_codes.py",
+          "blob": "266dc35c7162adf6a895eb796760e2bc6724eff4",
+          "line": 718,
+          "anchor": "Standalone belief-propagation decoder for a binary parity-check matrix."
+        }
+      ]
+    },
+    {
+      "id": "MINE-004",
+      "kind": "IMPLEMENTATION",
+      "title": "Code-bound sparse GF(3) contributions",
+      "milestones": [
+        "QADA-400",
+        "QADA-401",
+        "QADA-402"
+      ],
+      "claim": "Exact qutrit decoding prepares immutable site contributions with symplectic sign and code-local scope.",
+      "limit": "Not a general higher-weight or BP guarantee.",
+      "next_gate": "Compare basis contributions and independent exact small-code outcomes; bind caches to full model.",
+      "sources": [
+        {
+          "path": "src/qec/decoder/qutrit/exact.py",
+          "blob": "fa69e730390e9b36b32f211fed5787883438ac15",
+          "line": 22,
+          "anchor": "def _one_site_syndromes(code: QutritStabilizerCode) -> tuple[tuple[Syndrome, ...], ...]:"
+        },
+        {
+          "path": "src/qec/decoder/qutrit/exact.py",
+          "blob": "fa69e730390e9b36b32f211fed5787883438ac15",
+          "line": 26,
+          "anchor": "This plan is local to one construction, never cached by a code's name."
+        }
+      ]
+    },
+    {
+      "id": "MINE-005",
+      "kind": "IMPLEMENTATION",
+      "title": "Stable OSD reliability ordering",
+      "milestones": [
+        "QADA-402"
+      ],
+      "claim": "OSD uses stable ascending absolute reliability, an augmented permuted matrix and GF(2) elimination.",
+      "limit": "Core does not enforce the caller's never-degrade guard; syndrome consistency is not logical success.",
+      "next_gate": "Freeze OSD0/1/CS work caps; compare rank, consistency and logical outcomes.",
+      "sources": [
+        {
+          "path": "src/decoder/osd.py",
+          "blob": "a9eb0360df3294814015deeeb88a04e88252347f",
+          "line": 25,
+          "anchor": "def _osd0_core(H, llr, hard_decision, syndrome_vec):"
+        },
+        {
+          "path": "src/decoder/osd.py",
+          "blob": "a9eb0360df3294814015deeeb88a04e88252347f",
+          "line": 29,
+          "anchor": ":func:`osd1`.  It does NOT apply the never-degrade guard;"
+        }
+      ]
+    },
+    {
+      "id": "MINE-006",
+      "kind": "OBSERVATIONAL",
+      "title": "Freeze detection",
+      "milestones": [
+        "QADA-401",
+        "QADA-403"
+      ],
+      "claim": "Freeze detection is post-decode and uses sliding-window scores and metastability.",
+      "limit": "A freeze score cannot justify skipping an edge update.",
+      "next_gate": "Test equal hard decisions with unequal full message dependencies; retain false positives.",
+      "sources": [
+        {
+          "path": "src/qec/diagnostics/bp_freeze_detection.py",
+          "blob": "5e5a830aa20340e4dc35f82b5743789067e89676",
+          "line": 7,
+          "anchor": "Operates post-decode only.  Does not modify BP decoder internals."
+        },
+        {
+          "path": "src/qec/diagnostics/bp_freeze_detection.py",
+          "blob": "5e5a830aa20340e4dc35f82b5743789067e89676",
+          "line": 28,
+          "anchor": "def compute_bp_freeze_detection("
+        }
+      ]
+    },
+    {
+      "id": "MINE-007",
+      "kind": "OBSERVATIONAL",
+      "title": "Ternary trajectory topology",
+      "milestones": [
+        "QADA-401",
+        "QADA-403",
+        "QADA-404"
+      ],
+      "claim": "The phase-space report distinguishes visible LLR trajectories from hidden directed-edge state.",
+      "limit": "Ternary topology labels are not GF(3) arithmetic or a spacetime syndrome model.",
+      "next_gate": "Compare full-state recurrence with observable recurrence; classify logical outcomes independently.",
+      "sources": [
+        {
+          "path": "docs/reports/v5.7_bp_phase_space_and_ternary_topology.md",
+          "blob": "33886da25a959ebf225542158f67fc56ae4c7ffd",
+          "line": 40,
+          "anchor": "No attempt is made to reconstruct the full hidden directed-edge"
+        },
+        {
+          "path": "docs/reports/v5.7_bp_phase_space_and_ternary_topology.md",
+          "blob": "33886da25a959ebf225542158f67fc56ae4c7ffd",
+          "line": 48,
+          "anchor": "BP dynamics, not a complete representation of internal message state."
+        }
+      ]
+    },
+    {
+      "id": "MINE-008",
+      "kind": "ADVISORY",
+      "title": "Dark-state and idempotence chain",
+      "milestones": [
+        "QADA-401",
+        "QADA-405"
+      ],
+      "claim": "Dark-region, idempotence and skip-safety classifications are advisory-only receipts.",
+      "limit": "No actual BP update equivalence or universal absorbing state follows from a classification.",
+      "next_gate": "Require complete dependency equality; independently execute unskipped reference; invalidate on context change.",
+      "sources": [
+        {
+          "path": "src/qec/runtime/dark_state_mask_runtime_engine.py",
+          "blob": "c27afbfae361bfcc42db758c796ddbfd32631662",
+          "line": 664,
+          "anchor": "advisory_only=True,"
+        },
+        {
+          "path": "src/qec/runtime/idempotence_class_detector.py",
+          "blob": "80b1e1162a117711da0d39b47d23674653ac85f0",
+          "line": 889,
+          "anchor": "advisory_only=True,"
+        },
+        {
+          "path": "src/qec/runtime/runtime_skip_safety_validator.py",
+          "blob": "f0823da738b9512c2384d1b0712eee73c9ba7ab9",
+          "line": 763,
+          "anchor": "advisory_only=True,"
+        }
+      ]
+    },
+    {
+      "id": "MINE-009",
+      "kind": "ADVISORY",
+      "title": "Termination proposals",
+      "milestones": [
+        "QADA-401",
+        "QADA-403",
+        "QADA-405"
+      ],
+      "claim": "Dark-state termination exposes decision labels and configurable confidence and convergence conditions.",
+      "limit": "A proposal or confidence threshold is not proof of logical correction.",
+      "next_gate": "Use full-state equality for deterministic stopping; distinguish cycles, unresolved and syndrome consistency.",
+      "sources": [
+        {
+          "path": "src/qec/analysis/early_termination_via_dark_state_proofs.py",
+          "blob": "9e732421ac213c99b48c53a2586373b5c53477c2",
+          "line": 23,
+          "anchor": "DECISION_LABELS = ("
+        },
+        {
+          "path": "src/qec/analysis/early_termination_via_dark_state_proofs.py",
+          "blob": "9e732421ac213c99b48c53a2586373b5c53477c2",
+          "line": 137,
+          "anchor": "class EarlyTerminationDarkStateConfig:"
+        }
+      ]
+    },
+    {
+      "id": "MINE-010",
+      "kind": "OBSERVATIONAL",
+      "title": "Spectral stability proxies",
+      "milestones": [
+        "QADA-404"
+      ],
+      "claim": "The spectral report describes non-backtracking operators, Bethe Hessians and estimated Jacobian radii.",
+      "limit": "Graph spectra and observable LLR differences do not prove BP Jacobian contraction.",
+      "next_gate": "Reuse sparse NB primitives and tiny exact graph oracles; distinguish estimates from bounds.",
+      "sources": [
+        {
+          "path": "docs/reports/v6_bp_stability_spectra.md",
+          "blob": "04bdc8559a5b433300a1480a9ae2d7e92a742f78",
+          "line": 80,
+          "anchor": "Constructing the full Jacobian is expensive (O(E²) where E is the"
+        }
+      ]
+    },
+    {
+      "id": "MINE-011",
+      "kind": "OBSERVATIONAL",
+      "title": "Synthetic correlated contrast",
+      "milestones": [
+        "QADA-404"
+      ],
+      "claim": "The SU(3)-labelled analysis simulator exposes deterministic triadic regime interpretation and contrast/drift controls.",
+      "limit": "It declares no time dependence or decoder coupling, not a physical quantum channel.",
+      "next_gate": "Specify spatial Pauli/noise models, probabilities and geometry-held-out evaluation.",
+      "sources": [
+        {
+          "path": "src/qec/analysis/correlated_noise_simulator.py",
+          "blob": "b51e467cab20d5a3a8bab763587b336fe9a45d28",
+          "line": 9,
+          "anchor": "No randomness, no time dependence, no decoder core coupling."
+        }
+      ]
+    },
+    {
+      "id": "MINE-012",
+      "kind": "DECLARED_TRANSCRIPT",
+      "title": "Fast-path equivalence declaration",
+      "milestones": [
+        "QADA-400",
+        "QADA-401",
+        "QADA-406"
+      ],
+      "claim": "Fast-path receipt specifies exact declared transcript matching, with no hidden precision drift.",
+      "limit": "Declared transcript equality does not prove execution, universal equivalence, speedup or promotion.",
+      "next_gate": "Execute both paths on matched inputs and compare complete state/output bytes; time separately.",
+      "sources": [
+        {
+          "path": "src/qec/analysis/decoder_fast_path_equivalence_receipts.py",
+          "blob": "28d72000ceb5075edbcfa4d3ba206c0276a9f085",
+          "line": 30,
+          "anchor": "_EXECUTION_MODE = \"DECLARED_FAST_PATH_TRANSCRIPT_ONLY\""
+        }
+      ]
+    },
+    {
+      "id": "MINE-013",
+      "kind": "DECLARED_TRANSCRIPT",
+      "title": "Promotion receipt dependencies",
+      "milestones": [
+        "QADA-406"
+      ],
+      "claim": "Promotion receipts require upstream baseline, candidate, equivalence, benchmark and rollback receipts.",
+      "limit": "Receipt-chain promotion is not production runtime authority.",
+      "next_gate": "Require actual exact-head equivalence, paired performance, independent correctness, scoped proof and owner decision.",
+      "sources": [
+        {
+          "path": "src/qec/analysis/decoder_promotion_receipts.py",
+          "blob": "8ac52088990a1502c9ca3e143460885335b8b141",
+          "line": 28,
+          "anchor": "REQUIRED_RECEIPT_KINDS = ("
+        }
+      ]
+    },
+    {
+      "id": "MINE-014",
+      "kind": "GAP",
+      "title": "Repeated measurement boundary",
+      "milestones": [
+        "QADA-403"
+      ],
+      "claim": "Observable BP trajectories provide ideas for iteration diagnostics.",
+      "limit": "Targeted review has not established a donor spacetime decoder; BP iterations are not measurement rounds.",
+      "next_gate": "Define detector events and separate data/readout noise with tiny exact spacetime oracle; review matching and local automata literature.",
+      "sources": [
+        {
+          "path": "docs/reports/v5.7_bp_phase_space_and_ternary_topology.md",
+          "blob": "33886da25a959ebf225542158f67fc56ae4c7ffd",
+          "line": 40,
+          "anchor": "No attempt is made to reconstruct the full hidden directed-edge"
+        },
+        {
+          "path": "src/qec/diagnostics/bp_freeze_detection.py",
+          "blob": "5e5a830aa20340e4dc35f82b5743789067e89676",
+          "line": 7,
+          "anchor": "Operates post-decode only.  Does not modify BP decoder internals."
+        }
+      ]
+    },
+    {
+      "id": "MINE-015",
+      "kind": "NEGATIVE_CONTROL",
+      "title": "Bounded determinism is not convergence",
+      "milestones": [
+        "QADA-401",
+        "QADA-405"
+      ],
+      "claim": "Theory declares stationary-input score-space fixed-point existence.",
+      "limit": "The independent bounded map x→1−x on {0,1} cycles; this refutes the implication from bounded determinism alone, not the actual donor trajectory.",
+      "next_gate": "Construct cycle witnesses and establish additional contraction or finite-descent conditions.",
+      "sources": [
+        {
+          "path": "docs/architecture/THEORY.md",
+          "blob": "09675ca3ebeb01a1899539e53be274a06a7e83a0",
+          "line": 53,
+          "anchor": "* existence of a fixed point in score space under stationary inputs"
+        }
+      ]
+    },
+    {
+      "id": "MINE-016",
+      "kind": "LICENSE",
+      "title": "Source reuse boundary",
+      "milestones": [
+        "QADA-400",
+        "QADA-401",
+        "QADA-402",
+        "QADA-403",
+        "QADA-404",
+        "QADA-405",
+        "QADA-406"
+      ],
+      "claim": "Donor policy declares MPL-2.0 for repository-authored material subject to third-party notices.",
+      "limit": "Default is not blanket permission for third-party source or authorization to execute donor code.",
+      "next_gate": "Preserve notices; catalogue reads text only, no port or execution.",
+      "sources": [
+        {
+          "path": "LICENSE_POLICY.md",
+          "blob": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+          "line": 7,
+          "anchor": "Mozilla Public License Version 2.0 unless a file or directory contains an"
+        },
+        {
+          "path": "LICENSE_POLICY.md",
+          "blob": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+          "line": 30,
+          "anchor": "Third-party dependencies, vendored files, imported reference material and"
+        }
+      ]
+    }
+  ]
+}
