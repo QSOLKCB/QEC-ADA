@@ -1,10 +1,14 @@
 # SPDX-License-Identifier: MPL-2.0
+from collections import defaultdict
 import itertools
 import json
+import os
+import stat
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import qada301_compensator as lab
@@ -81,6 +85,111 @@ class CompensatorTests(unittest.TestCase):
             path.write_bytes(lab.canonical(record))
             with self.assertRaises(ValueError):
                 lab.verify(path)
+
+
+    def test_independent_observation_partitions(self):
+        states = tuple(itertools.product(range(3), repeat=6))
+
+        def fibers(observe):
+            groups = defaultdict(set)
+            for x in states:
+                groups[observe(x)].add(x)
+            return {frozenset(group) for group in groups.values()}
+
+        def evaluate(m, x):
+            return tuple(sum(row[i]*x[i] for i in range(6)) % 3 for row in m)
+
+        full = fibers(lambda x: x)
+        partial = fibers(lambda x: (x[0], x[2], x[4]))
+        for name, j in lab.models().items():
+            with self.subTest(model=name):
+                c, a = lab.projectors(j)
+                maps = lab.observation_maps(c, a)
+                for key, expected in (("raw_full", full), ("both_full", full),
+                                      ("raw_partial", partial),
+                                      ("recoded_partial", partial)):
+                    self.assertEqual(fibers(lambda x: evaluate(maps[key], x)),
+                                     expected)
+
+        # An equally ranked but different partial observation must fail.
+        real_maps = lab.observation_maps
+
+        def wrong_maps(c, a):
+            maps = real_maps(c, a)
+            maps["recoded_partial"] = (lab.eye()[1], lab.eye()[2], lab.eye()[4])
+            return maps
+
+        with patch.object(lab, "observation_maps", side_effect=wrong_maps):
+            with self.assertRaisesRegex(ValueError, "lossless partition mismatch"):
+                lab.analyze()
+
+    def test_transient_manifest_read_cannot_change_receipt(self):
+        snapshot = lab.source_snapshot()
+        expected = json.loads(lab.git("cat-file", "blob",
+                                      snapshot["commit"] + ":" + lab.MANIFEST))
+        real_read = Path.read_bytes
+
+        def transient_read(path):
+            # Simulate a substituted read between the two snapshot checks.
+            # Snapshot reads still see the committed bytes.
+            if (path == lab.ROOT/lab.MANIFEST
+                    and sys._getframe(1).f_code.co_name == "experiment"):
+                return b'{"schema":"transient-forgery"}'
+            return real_read(path)
+
+        with patch.object(Path, "read_bytes", transient_read):
+            record = lab.experiment(snapshot)
+        self.assertEqual(record["donor_reference"], expected)
+
+    def test_directory_replacement_keeps_publication_and_sync_together(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original = root/"target"
+            moved = root/"moved"
+            original.mkdir()
+            inode = original.stat().st_ino
+            real_open, real_sync = os.open, os.fsync
+            synced = []
+
+            def open_and_replace(path, flags, *args, **kwargs):
+                fd = real_open(path, flags, *args, **kwargs)
+                if path == original and not moved.exists():
+                    original.rename(moved)
+                    original.mkdir()
+                return fd
+
+            def sync(fd):
+                info = os.fstat(fd)
+                if stat.S_ISDIR(info.st_mode):
+                    synced.append(info.st_ino)
+                return real_sync(fd)
+
+            with (
+                patch.object(lab.os, "open", side_effect=open_and_replace),
+                patch.object(lab.os, "fsync", side_effect=sync),
+            ):
+                digest = lab.create(original/"receipt.json")
+            self.assertEqual(synced, [inode])
+            self.assertEqual(list(original.iterdir()), [])
+            self.assertEqual(list(moved.iterdir()), [moved/"receipt.json"])
+            self.assertEqual(lab.verify(moved/"receipt.json"), digest)
+
+    def test_pinned_manifest_blob_digest_mismatch_refuses(self):
+        snapshot = lab.source_snapshot()
+        real_git = lab.git
+        seen = 0
+
+        def wrong_blob(*args):
+            nonlocal seen
+            if args == ("cat-file", "blob", snapshot["commit"] + ":" + lab.MANIFEST):
+                seen += 1
+                if seen == 2:
+                    return b'{"schema":"wrong-blob"}'
+            return real_git(*args)
+
+        with patch.object(lab, "git", side_effect=wrong_blob):
+            with self.assertRaisesRegex(ValueError, "manifest differs"):
+                lab.experiment(snapshot)
 
 
 if __name__ == "__main__":

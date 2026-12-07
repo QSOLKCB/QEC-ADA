@@ -9,8 +9,8 @@ import itertools
 import json
 import os
 from pathlib import Path
+import secrets
 import sys
-import tempfile
 
 import qada300_persistence as evidence
 
@@ -25,7 +25,6 @@ canonical, sha = evidence.canonical, evidence.sha
 git, git_id = evidence.git, evidence.git_id
 execution_provenance = evidence.execution_provenance
 validate_provenance = evidence.validate_provenance
-cleanup_temp = evidence.cleanup_temp
 MAX_RECEIPT = 1_000_000
 
 _loaded_bytes = Path(__file__).read_bytes()
@@ -133,12 +132,19 @@ def dot(x, y):
     return sum(a*b for a, b in zip(x, y)) % 3
 
 
+def observation_maps(c, a):
+    ident = eye()
+    h = tuple(ident[i] for i in (0, 2, 4))
+    recoded = (tuple((x+y) % 3 for x, y in zip(h[0], h[1])), h[1], h[2])
+    return {"raw_full": ident, "C": c, "A": a, "both_full": c+a,
+            "raw_partial": h, "recoded_partial": recoded,
+            "independently_observed_sectors": mm(h, c)+mm(h, a)}
+
+
 def analyze():
     states = tuple(itertools.product(range(3), repeat=N))
     ident = eye()
     zero = diagonal((0,)*N)
-    h = tuple(ident[i] for i in (0, 2, 4))
-    recoded = (tuple((a+b) % 3 for a, b in zip(h[0], h[1])), h[1], h[2])
     operators = models()
     left, kernel, right = (operators[k] for k in
                            ("left_swap", "kernel_sign", "right_swap"))
@@ -154,15 +160,14 @@ def analyze():
         if (mm(c, c) != c or mm(a, a) != a or mm(c, a) != zero
                 or mm(a, c) != zero or combine(c, a) != ident):
             raise ValueError("projector identity failed")
-        hc, ha = mm(h, c), mm(h, a)
-        maps = {"raw_full": ident, "C": c, "A": a, "both_full": c+a,
-                "raw_partial": h, "recoded_partial": recoded,
-                "independently_observed_sectors": hc+ha}
+        maps = observation_maps(c, a)
+        hc = maps["independently_observed_sectors"][:3]
         groups, metrics = {}, {}
         for key, m in maps.items():
             groups[key], metrics[key] = partition(m, states)
-        if (groups["raw_full"] != groups["both_full"]
-                or groups["raw_partial"] != groups["recoded_partial"]):
+        full_preserved = groups["raw_full"] == groups["both_full"]
+        recoded_preserved = groups["raw_partial"] == groups["recoded_partial"]
+        if not (full_preserved and recoded_preserved):
             raise ValueError("lossless partition mismatch")
         if rank(c)+rank(a) != N:
             raise ValueError("complementary rank mismatch")
@@ -177,7 +182,8 @@ def analyze():
                       if mv(hc, group[0]) != mv(hc, x)), None)
         reports[name] = {
             "J": j, "C": c, "A": a, "maps": metrics,
-            "full_partition_preserved": True, "recoded_partition_preserved": True,
+            "full_partition_preserved": full_preserved,
+            "recoded_partition_preserved": recoded_preserved,
             "nonorthogonal_witness": witness,
             "partial_observation_split_witness": split,
         }
@@ -220,7 +226,10 @@ def experiment(snapshot=None):
     else:
         require_snapshot(snapshot)
     result = analyze()
-    donor = json.loads((ROOT/MANIFEST).read_bytes())
+    manifest_bytes = git("cat-file", "blob", snapshot["commit"] + ":" + MANIFEST)
+    if sha(manifest_bytes) != snapshot["source_sha256"][MANIFEST]:
+        raise ValueError("manifest differs from pinned source snapshot")
+    donor = json.loads(manifest_bytes)
     require_snapshot(snapshot)
     return {"schema": "qada301-v1", "algorithm": "gf3-compensator-v1",
             "baseline": BASELINE, "source_sha256": snapshot["source_sha256"],
@@ -239,31 +248,51 @@ def receipt(snapshot=None):
     return canonical(result)
 
 
+def open_temp(directory):
+    # O_EXCL makes the random basename a no-clobber reservation.
+    for _ in range(32):
+        name = ".qada301-" + secrets.token_hex(16)
+        try:
+            fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                         0o600, dir_fd=directory)
+        except FileExistsError:
+            continue
+        return fd, name
+    raise FileExistsError("cannot reserve a temporary receipt name")
+
+
 def create(path):
     snapshot = source_snapshot()
     data = receipt(snapshot)
     if len(data) > MAX_RECEIPT:
         raise ValueError("receipt exceeds bound")
-    # Directory synchronization is required for successful durable publication.
-    # Unsupported directory opens fail before creating the destination.
-    directory = os.open(path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    if path.name in ("", ".", ".."):
+        raise ValueError("expected a receipt filename")
+    # All operations refer to the originally opened directory inode, even
+    # if its pathname is subsequently renamed or replaced.
+    directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        fd, name = tempfile.mkstemp(prefix=".qada300-", dir=path.parent)
+        fd, name = open_temp(directory)
         try:
             with os.fdopen(fd, "wb") as stream:
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
             require_snapshot(snapshot)
-            os.link(name, path)
+            os.link(name, path.name, src_dir_fd=directory,
+                    dst_dir_fd=directory, follow_symlinks=False)
             try:
                 os.fsync(directory)
             except OSError as exc:
-                # Link already exists: do not roll back or imply no publication.
-                raise OSError("receipt published; directory durability unconfirmed: "
-                              + str(path)) from exc
+                raise OSError("receipt published in opened directory; "
+                              "directory durability unconfirmed: "
+                              + path.name) from exc
         finally:
-            cleanup_temp(name)
+            try:
+                os.unlink(name, dir_fd=directory)
+            except OSError as exc:
+                print(f"QADA-301: warning: temporary cleanup failed: {name}: {exc}",
+                      file=sys.stderr)
     finally:
         os.close(directory)
     return sha(data)

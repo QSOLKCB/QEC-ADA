@@ -45,6 +45,11 @@ timestamped preregistration. No inference over physical systems, no
 classification/decoder promotion. QADA-300 source and results are frozen.
 Receipt uses the established QADA-300 provenance and publication discipline;
 historical environment is descriptive, not authenticated. Exact Git checkout,
-committed source bytes and local hard links/directory fsync required.
+committed source bytes and local POSIX directory-relative operations, hard
+links and directory fsync required. The manifest is read from the exact
+commit blob and its digest checked before parsing. Publication is bound to
+the opened directory inode, including if its pathname is renamed or replaced.
+Independent partition tests compare every state and reject an equally ranked
+but different observation map.
 No formal proof or native execution claimed; QADA-306 is the native
 promotion stage. QADA-302 remains separately gated.

@@ -174,3 +174,14 @@
 /tests/test_qada206.py @EmergentMonk
 /fixtures/qada206_protocol.json @EmergentMonk
 /docs/QADA206* @EmergentMonk
+
+# Generation III persistence and compensator evidence paths.
+/.github/CODEOWNERS @EmergentMonk
+/ROADMAP-V3.md @EmergentMonk
+/ROADMAP-V4.md @EmergentMonk
+/scripts/qada300_persistence.py @EmergentMonk
+/scripts/qada301_compensator.py @EmergentMonk
+/tests/test_qada301.py @EmergentMonk
+/research/QADA301_PROTOCOL.md @EmergentMonk
+/fixtures/qada301_sources.json @EmergentMonk
+/docs/QADA301_COMPENSATOR.md @EmergentMonk

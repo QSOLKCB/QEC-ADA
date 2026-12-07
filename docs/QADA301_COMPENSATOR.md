@@ -23,7 +23,11 @@ sha256sum "$OUT/receipt.json"
 The receipt records commit/tree, input/result hashes, source inventory,
 environment and scoped test/proof status. Replay recomputes all results on
 the recorded checkout; recorded environment is not authenticated. Source
-drift and overwrites refuse. A post-link directory sync failure explicitly
-means publication occurred but durability is unconfirmed; cleanup warnings
+drift and overwrites refuse. Manifest bytes are read from the pinned Git blob
+and digest-checked. Creation, linking, cleanup and synchronization use the
+same opened directory descriptor (POSIX); if the directory is renamed, the
+receipt remains in that original directory, not its pathname replacement.
+A post-link directory sync failure explicitly means publication occurred but
+durability is unconfirmed; cleanup warnings
 do not invalidate durable publication. No claimed performance improvement,
 formal proof, physical Dirac operator or donor implementation parity.
