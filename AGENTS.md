@@ -437,3 +437,12 @@ likelihoods, independent path enumeration, matched baselines, grouped metrics,
 negative outcomes and source-bound receipts. No correction authority. The
 QADA-303 test-only SQLite close correction does not change archive semantics;
 preserve all previous receipts against their original revision.
+
+## QADA-305 continuous refinement boundary
+
+Refine only declared bounded continuous lanes after observation-only
+candidate selection. Retain grid comparator, independent objective,
+singular/stalled/limit/incorrect-basin controls, actual cost and exact
+source-bound replay. Never treat convergence or a posterior as recovery
+authority; no approximate GF(3) correction. Preserve QADA-304 negative
+unseen-family outcomes and earlier evidence. Integration remains QADA-306.
