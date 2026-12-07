@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: MPL-2.0
 import copy
+import fcntl
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -53,6 +56,8 @@ class RainbowArchiveTests(unittest.TestCase):
             self.assertEqual(observed["labels"],[])
             self.assertEqual(observed["authority"],"NONE")
         self.assertEqual(len(observed["records"]),3)
+        with lab.read_snapshot(self.path,self.bind) as (db,rows,_):
+            self.assertEqual(lab.indexed_lookup(db,tape),lab.scan_lookup(rows,tape))
         for tape,status in (("1"*12,"REFUSED"),("0"*12,"UNKNOWN")):
             lab.append(self.path,self.bind,[lab.note(status,tape,status,"a"*64)])
             actual = lab.lookup(self.path,self.bind,tape)["result"]
@@ -71,6 +76,9 @@ class RainbowArchiveTests(unittest.TestCase):
             unknown = lab.lookup(self.path,self.bind,"01"*6)["result"]
             self.assertEqual(unknown["status"],"UNKNOWN")
             self.assertEqual(unknown["hash_aliases"],2)
+            with lab.read_snapshot(self.path,self.bind) as (db,rows,_):
+                for tape in ("0"*12,"1"*12,"01"*6):
+                    self.assertEqual(lab.indexed_lookup(db,tape),lab.scan_lookup(rows,tape))
 
     def test_immutable_conflict_rolls_back_batch(self):
         old = lab.note("a","0"*12,"NEGATIVE","1"*64)
@@ -91,8 +99,16 @@ class RainbowArchiveTests(unittest.TestCase):
                 lab.append(self.path,self.bind,records)
         with lab.read_snapshot(self.path,self.bind) as (_,rows,_):
             self.assertEqual(rows,[])
+        # A nonempty archive makes destructive reprovision detectable.
+        saved = lab.append(self.path,self.bind,[records[0]])
+        original = self.path.read_bytes()
+        with lab.read_snapshot(self.path,self.bind,saved["root"]) as (_,rows,_):
+            before = list(rows)
         with self.assertRaises(FileExistsError):
             lab.provision(self.path,self.bind)
+        self.assertEqual(self.path.read_bytes(),original)
+        with lab.read_snapshot(self.path,self.bind,saved["root"]) as (_,rows,_):
+            self.assertEqual(rows,before)
 
     def test_stale_binding_and_schema_refuse(self):
         for key in ("project","model","horizon","source"):
@@ -161,6 +177,113 @@ class RainbowArchiveTests(unittest.TestCase):
             db.execute("CREATE TABLE unexpected (x INTEGER)")
         with self.assertRaisesRegex(ValueError,"unexpected archive schema"):
             lab.lookup(self.path,self.bind,"0"*12)
+
+    def test_reference_matcher_rejects_shared_status_mutation(self):
+        # Include an actual conflicting historical label fixture where possible,
+        # and an explicit historical-vs-refused conflict on a known tape.
+        history = lab.history_records()
+        tape = history[0]["tape"]
+        lab.append(self.path,self.bind,history)
+        lab.append(self.path,self.bind,[lab.note("conflict",tape,"REFUSED","a"*64)])
+        with lab.read_snapshot(self.path,self.bind) as (db,rows,_):
+            expected = lab.scan_lookup(rows,tape)
+            self.assertEqual(expected["status"],"AMBIGUOUS")
+            self.assertEqual(lab.indexed_lookup(db,tape),expected)
+        real_describe = lab.describe
+
+        def wrong_description(bucket_rows, raw):
+            result = real_describe(bucket_rows,raw)
+            result["authority"] = "FORGED"
+            return result
+
+        with patch.object(lab,"describe",side_effect=wrong_description):
+            with self.assertRaisesRegex(ValueError,"lookup parity mismatch"):
+                lab.benchmark(self.path,self.bind)
+
+    def test_source_lock_blocks_all_write_operations(self):
+        other = self.path.with_name("other.sqlite3")
+        receipt = self.path.with_suffix(".json")
+        record = lab.note("a","0"*12,"UNKNOWN","1"*64)
+        with lab.source_write_lock():
+            for call in (
+                lambda: lab.provision(other,self.bind),
+                lambda: lab.append(self.path,self.bind,[record]),
+                lambda: lab.create_benchmark_receipt(self.path,self.bind,receipt),
+            ):
+                with self.assertRaisesRegex(ValueError,"already active"):
+                    call()
+        self.assertFalse(other.exists())
+        self.assertFalse(receipt.exists())
+        with lab.read_snapshot(self.path,self.bind) as (_,rows,_):
+            self.assertEqual(rows,[])
+
+    def test_source_lock_held_through_commit_and_receipt_link(self):
+        real_transaction = lab.transaction
+        real_link = os.link
+        checked = []
+
+        def assert_locked():
+            fd = os.open(lab.lock_path(),os.O_RDWR)
+            try:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(fd,fcntl.LOCK_EX | fcntl.LOCK_NB)
+            finally:
+                os.close(fd)
+
+        @contextmanager
+        def observe_commit(db,write=False):
+            with real_transaction(db,write):
+                yield
+                if write:
+                    assert_locked()
+                    checked.append("before_commit")
+            if write:
+                assert_locked()
+                checked.append("after_commit")
+
+        def observe_link(*args,**kwargs):
+            assert_locked()
+            checked.append("link")
+            return real_link(*args,**kwargs)
+
+        with (
+            patch.object(lab,"transaction",side_effect=observe_commit),
+            patch.object(lab.os,"link",side_effect=observe_link),
+        ):
+            lab.provision(self.path.with_name("other.sqlite3"),self.bind)
+            lab.append(self.path,self.bind,[lab.note("a","0"*12,"UNKNOWN","1"*64)])
+            lab.create_benchmark_receipt(self.path,self.bind,self.path.with_suffix(".json"))
+        self.assertEqual(checked,["before_commit","after_commit",
+                                  "before_commit","after_commit","link"])
+        # Lock is released at successful return.
+        with lab.source_write_lock():
+            pass
+
+    def test_noncooperating_postcommit_drift_reports_committed(self):
+        record = lab.note("a","0"*12,"UNKNOWN","1"*64)
+        real_require = lab.require_binding
+        calls = 0
+
+        def drift(bind):
+            nonlocal calls
+            calls += 1
+            if calls == 4:
+                raise ValueError("injected source change after commit")
+            return real_require(bind)
+
+        with patch.object(lab,"require_binding",side_effect=drift):
+            with self.assertRaisesRegex(ValueError,"write completed under recorded"):
+                lab.append(self.path,self.bind,[record])
+        self.assertEqual(lab.lookup(self.path,self.bind,"0"*12)["result"]["records"],[record])
+
+    def test_fixed_sqlite_settings(self):
+        with lab.read_snapshot(self.path,self.bind) as (db,_,_):
+            self.assertEqual(db.execute("PRAGMA application_id").fetchone(),(lab.APPLICATION_ID,))
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone(),(lab.VERSION,))
+            self.assertEqual(db.execute("PRAGMA page_size").fetchone(),(4096,))
+        from contextlib import closing
+        with closing(lab.connect(self.path,True)) as db:
+            self.assertEqual(db.execute("PRAGMA max_page_count").fetchone(),(8192,))
 
 
 if __name__ == "__main__":

@@ -27,12 +27,30 @@ to require that precise inventory. Repeated load-history is idempotent.
 A source/model/project change refuses the old archive; retain the original
 revision for replay. A future schema migration must explicitly create a
 new archive and qualify its contents; v1 does not silently migrate.
+Coordinate checkout/source updates with archive writes using the same
+advisory lock in the common Git directory. For example, after all archive
+commands finish, to update the current branch:
+
+~~~sh
+LOCK="$(git rev-parse --path-format=absolute --git-common-dir)/qada303-source.lock"
+flock -x "$LOCK" git pull --ff-only
+~~~
+
+Use the same lock around git switch, reset, commit and source edits when
+they may overlap archive operations. Do not remove the lock file. Ordinary
+Git and editors do not automatically acquire it. The archive refuses an
+active cooperating update, and holds its lock through commit/publication.
+If noncooperating drift is detected after a write, the artifact is preserved
+and an explicit completed-under-recorded-binding diagnostic is returned.
+A later checkout can legitimately make historical archives stale for live
+use; use their original revision to replay them.
 Never delete an old archive to work around a mismatch. Operator notes
 use the note subcommand with a stable ID, 12-bit tape, NEGATIVE/REFUSED/
 UNKNOWN and SHA-256 of the external evidence; the digest is not verified
 against external bytes. No operator note can claim a verified label.
 
-The benchmark measures open/audit separately from indexed and scan
+The benchmark compares complete indexed results against an independent
+logical-tape scan and measures open/audit separately from indexed and scan
 lookup; it does not flush OS caches or assert an acceleration. Use its
 semantic digest and separately recorded environment to compare matched
 workloads. create-receipt refuses overwrite; verify-receipt reexecutes the

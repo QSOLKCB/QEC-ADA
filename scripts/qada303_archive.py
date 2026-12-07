@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager, closing
-from functools import lru_cache
+import fcntl
+from functools import lru_cache, wraps
 import json
 import os
 from pathlib import Path
 import re
 import sqlite3
+import stat
 import sys
 import time
 
@@ -27,6 +29,8 @@ git, git_id = diagnostic.git, diagnostic.git_id
 MAX_ROWS = 2048
 MAX_RECORD = 4096
 MAX_FILE = 32*1024*1024
+PAGE_SIZE = 4096
+MAX_PAGES = 8192
 MAX_BATCH = 512
 MAX_QUERIES = 256
 MAX_RECEIPT = 65_536
@@ -94,6 +98,50 @@ def require_binding(bind):
            "archive binding mismatch")
     demand(canonical(bind) == canonical(binding(bind["project"])),
            "archive binding mismatch; stale or incompatible model/source/project")
+
+
+def lock_path():
+    # Common Git directory: all cooperating worktrees share one lock inode.
+    common = git("rev-parse", "--path-format=absolute",
+                 "--git-common-dir").decode("utf-8").rstrip("\n")
+    demand(Path(common).is_absolute(), "Git common directory is not absolute")
+    return Path(common)/"qada303-source.lock"
+
+
+@contextmanager
+def source_write_lock():
+    # Advisory lock: ordinary Git and editors do not automatically honor it.
+    fd = os.open(lock_path(), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        demand(stat.S_ISREG(os.fstat(fd).st_mode), "source lock is not regular")
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("source update or archive write already active") from exc
+        try:
+            yield
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
+def guarded_write(operation):
+    @wraps(operation)
+    def guarded(path, bind, *args, **kwargs):
+        with source_write_lock():
+            require_binding(bind)
+            result = operation(path, bind, *args, **kwargs)
+            # Detect observed noncooperating drift after commit/publication.
+            # Do not imply rollback or delete an already committed artifact.
+            try:
+                require_binding(bind)
+            except (ValueError, OSError) as exc:
+                raise ValueError("write completed under recorded source binding; "
+                                 "live source changed or cannot be verified; "
+                                 "preserve and audit the artifact") from exc
+            return result
+    return guarded
 
 
 def validate_tape(tape):
@@ -203,12 +251,16 @@ def connect(path, write):
                    "cannot establish synchronous mode")
         else:
             db.execute("PRAGMA query_only=ON")
-        page_size = db.execute("PRAGMA page_size").fetchone()[0]
         page_count = db.execute("PRAGMA page_count").fetchone()[0]
-        demand(page_size*page_count <= MAX_FILE, "archive exceeds page bound")
+        if write and page_count == 0:
+            db.execute("PRAGMA page_size=4096")
+        page_size = db.execute("PRAGMA page_size").fetchone()[0]
+        demand(page_size == PAGE_SIZE, "unsupported archive page size")
+        demand(0 <= page_count <= MAX_PAGES
+               and page_size*page_count <= MAX_FILE, "archive exceeds page bound")
         if write:
-            demand(db.execute("PRAGMA max_page_count="+str(MAX_FILE//page_size))
-                   .fetchone()[0] <= MAX_FILE//page_size, "cannot set page bound")
+            demand(db.execute("PRAGMA max_page_count=8192").fetchone()
+                   == (MAX_PAGES,), "cannot set page bound")
         return db
     except BaseException:
         db.close()
@@ -237,6 +289,7 @@ def check_schema(db):
     demand(actual == [(s,) for s in sorted(SCHEMA)], "unexpected archive schema")
 
 
+@guarded_write
 def provision(path, bind):
     path = Path(path)
     require_binding(bind)
@@ -245,8 +298,10 @@ def provision(path, bind):
     os.close(fd)
     with closing(connect(path, True)) as db:
         with transaction(db, True):
-            db.execute("PRAGMA application_id="+str(APPLICATION_ID))
-            db.execute("PRAGMA user_version="+str(VERSION))
+            # PRAGMA assignments do not support SQL value placeholders.
+            # Fixed schema constants, not interpolated or caller-controlled SQL.
+            db.execute("PRAGMA application_id=1363227443")
+            db.execute("PRAGMA user_version=1")
             for statement in SCHEMA:
                 db.execute(statement)
             db.execute("INSERT INTO meta VALUES (1,?,?,?)",
@@ -297,6 +352,7 @@ def audit_rows(db, bind, expected_root=None):
     return rows, root
 
 
+@guarded_write
 def append(path, bind, records):
     demand(type(records) in (list, tuple) and 0 < len(records) <= MAX_BATCH,
            "batch exceeds bound")
@@ -358,9 +414,34 @@ def indexed_lookup(db, tape):
 
 
 def scan_lookup(rows, tape):
-    raw = observation_bytes(tape)
-    bucket = bucket_for(raw)
-    return describe([row for row in rows if row[1] == bucket], raw)
+    # Independent reference: scan every validated record's logical tape,
+    # not the index, observation byte column, or production describe().
+    # The bucket function is shared only to model deliberate hash collisions.
+    diagnostic.validate(tape)
+    query_bucket = bucket_for(canonical(tape))
+    records = []
+    aliases = 0
+    for row in rows:
+        record = json.loads(row[3])
+        if record["tape"] == tape:
+            records.append(record)
+        elif row[1] == query_bucket:
+            aliases += 1
+    records.sort(key=lambda record: record["id"])
+    labels = sorted(set(record["label"] for record in records
+                        if record["label"] is not None))
+    if not records:
+        result_status = "UNKNOWN"
+    else:
+        first_status = records[0]["status"]
+        if any(record["status"] != first_status for record in records[1:]) or len(labels) > 1:
+            result_status = "AMBIGUOUS"
+        elif first_status == "VERIFIED_HISTORICAL":
+            result_status = "HISTORICAL_MATCH"
+        else:
+            result_status = first_status
+    return {"status": result_status, "labels": labels, "records": records,
+            "hash_aliases": aliases, "authority": "NONE"}
 
 
 def lookup(path, bind, tape, expected_root=None):
@@ -403,6 +484,7 @@ def benchmark(path, bind):
             "claim": "single local measurement; no speed or recovery authority"}
 
 
+@guarded_write
 def create_benchmark_receipt(path, bind, destination):
     report = benchmark(path, bind)
     raw = canonical(report)

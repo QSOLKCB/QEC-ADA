@@ -421,3 +421,9 @@ no label or digest authorizes correction. Preserve ambiguity, negative
 history, capacity, atomic rollback, external anchors and stale refusal.
 Never silently migrate, recreate or overwrite evidence. No speed claim
 without matched measured work. Freeze QADA-300/301/302 source and receipts.
+
+Coordinate QADA-303 checkout/source changes with archive writes using the
+common-Git-directory qada303-source.lock advisory flock. Never claim that
+ordinary noncooperating Git commands or editors are intercepted. Preserve
+committed artifacts and report observed postcommit drift explicitly.
+Keep the independent logical-tape reference matcher separate from describe.
