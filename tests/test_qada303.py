@@ -8,7 +8,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -116,7 +116,7 @@ class RainbowArchiveTests(unittest.TestCase):
             changed[key] = "different"
             with self.assertRaisesRegex(ValueError,"binding mismatch"):
                 lab.lookup(self.path,changed,"0"*12)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("PRAGMA user_version=99")
         with self.assertRaisesRegex(ValueError,"explicit migration"):
             lab.lookup(self.path,self.bind,"0"*12)
@@ -126,7 +126,7 @@ class RainbowArchiveTests(unittest.TestCase):
                           [lab.note("a","0"*12,"UNKNOWN","1"*64)])["root"]
         with self.assertRaisesRegex(ValueError,"external archive root"):
             lab.lookup(self.path,self.bind,"0"*12,"0"*64)
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("UPDATE records SET digest=?",("0"*64,))
         with self.assertRaisesRegex(ValueError,"record identity"):
             lab.lookup(self.path,self.bind,"0"*12,root)
@@ -173,7 +173,7 @@ class RainbowArchiveTests(unittest.TestCase):
         self.assertFalse(self.path.with_name("new.db").exists())
 
     def test_unexpected_schema_refuses_before_lookup(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TABLE unexpected (x INTEGER)")
         with self.assertRaisesRegex(ValueError,"unexpected archive schema"):
             lab.lookup(self.path,self.bind,"0"*12)
@@ -281,7 +281,6 @@ class RainbowArchiveTests(unittest.TestCase):
             self.assertEqual(db.execute("PRAGMA application_id").fetchone(),(lab.APPLICATION_ID,))
             self.assertEqual(db.execute("PRAGMA user_version").fetchone(),(lab.VERSION,))
             self.assertEqual(db.execute("PRAGMA page_size").fetchone(),(4096,))
-        from contextlib import closing
         with closing(lab.connect(self.path,True)) as db:
             self.assertEqual(db.execute("PRAGMA max_page_count").fetchone(),(8192,))
 
