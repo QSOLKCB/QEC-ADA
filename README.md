@@ -529,3 +529,7 @@ initial and terminal boundaries, retaining independent history evaluation.
 [QADA-404 — The Correlation Engine](docs/QADA404_CORRELATION_ENGINE.md)
 adds bounded synthetic pair-correlated history scoring and matched
 geometry/independent/scrambled ablations with family holdouts.
+
+[QADA-405 — The Persistent Decoder](docs/QADA405_PERSISTENT_DECODER.md)
+adds a bounded archived-observation ranking experiment and guarded
+logical-coset comparator; no production promotion.
