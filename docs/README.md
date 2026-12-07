@@ -73,3 +73,5 @@ establish new general quantum decoding capabilities.
 - [QADA-106 — Performance observatory](QADA106_PERFORMANCE_OBSERVATORY.md)
 
 - [QADA-402 — The Joint Decoder](QADA402_JOINT_DECODER.md)
+
+- [QADA-403 — The Spacetime Decoder](QADA403_SPACETIME_DECODER.md)

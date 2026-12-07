@@ -268,3 +268,10 @@
 /research/QADA_OPT001_PROTOCOL.md @EmergentMonk
 /docs/QADA_OPT001_TOOLCHAIN.md @EmergentMonk
 /.github/workflows/qada-opt001.yml @EmergentMonk
+
+/scripts/qada403_qualify.py @EmergentMonk
+/tests/test_qada403.py @EmergentMonk
+/fixtures/qada403_protocol.json @EmergentMonk
+/research/QADA403_PROTOCOL.md @EmergentMonk
+/docs/QADA403_SPACETIME_DECODER.md @EmergentMonk
+/.github/workflows/qada403.yml @EmergentMonk

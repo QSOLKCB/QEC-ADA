@@ -63,3 +63,10 @@ bounded search and ambiguity independently. No promotion.
 Independent tooling companion before QADA-403: [protocol](research/QADA_OPT001_PROTOCOL.md)
 and [guide](docs/QADA_OPT001_TOOLCHAIN.md). Bun 1.4.5, finite Ada batch
 workers and five-mode matched performance qualification; adoption deferred.
+
+## QADA-403 — The Spacetime Decoder
+
+Phase 1J v3.4.0 candidate: [protocol](research/QADA403_PROTOCOL.md) and
+[guide](docs/QADA403_SPACETIME_DECODER.md). Explicit data/readout histories,
+perfect terminal boundary, bounded joint BP and affine search; exact tiny
+history oracle and Python/Bun batch parity. Qualification pending.

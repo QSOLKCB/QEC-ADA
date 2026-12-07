@@ -516,3 +516,13 @@ request. Compare complete reference output before timing admission; bound
 parallelism, reject partial batches, preserve ordered results and negative
 performance evidence. Do not replace Python qualification or claim a speedup
 without measured matched evidence and owner approval.
+
+## QADA-403 spacetime boundary
+
+Explicit phenomenological detector events with perfect initial and terminal
+syndrome boundaries. Readout offsets are not Pauli corrections. Preserve
+frozen QADA-400/401/402/OPT sources; compare native batch bytes against
+independent reference, reconstruct all proposed histories independently,
+retain exact tiny census multiplicities, logical coset ambiguity and
+negative results. No physical threshold or circuit-level claim; no automatic
+promotion or merge.
