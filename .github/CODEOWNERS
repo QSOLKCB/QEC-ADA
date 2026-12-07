@@ -259,3 +259,12 @@
 /docs/QADA402_JOINT_DECODER.md @EmergentMonk
 
 /research/QADA402_AMENDMENT_A.md @EmergentMonk
+
+/qec_opt.gpr @EmergentMonk
+/scripts/qada_opt* @EmergentMonk
+/tests/test_qada_opt001.py @EmergentMonk
+/tests/qada_opt001.test.js @EmergentMonk
+/fixtures/qada_opt001_protocol.json @EmergentMonk
+/research/QADA_OPT001_PROTOCOL.md @EmergentMonk
+/docs/QADA_OPT001_TOOLCHAIN.md @EmergentMonk
+/.github/workflows/qada-opt001.yml @EmergentMonk

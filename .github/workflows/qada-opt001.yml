@@ -1,0 +1,61 @@
+name: QADA-OPT-001 toolchain qualification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Install native tools (CI only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild time
+      - name: Verify exact worker derivation and build
+        run: |
+          set -euo pipefail
+          test "$(bun --version)" = "1.4.5"
+          python3 scripts/qada_opt_workers.py
+          gprbuild -p -f -P qec_ada.gpr qec_bp_cli.adb qec_joint_cli.adb -cargs:Ada -O2 -gnata
+          gprbuild -p -f -P qec_opt.gpr -cargs:Ada -O2 -gnata
+          for binary in qec_bp_cli qec_joint_cli qec_bp_batch qec_joint_batch; do
+            test -x "build/bin/$binary"
+          done
+      - name: Run Python and Bun regression controls
+        run: |
+          python3 -m unittest discover -s tests -p test_qada_opt001.py -v
+          bun test tests/qada_opt001.test.js
+      - name: Qualify five modes and replay
+        run: |
+          set -euo pipefail
+          mkdir -m 700 -p evidence/qada-opt001
+          python3 scripts/qada_opt001.py create evidence/qada-opt001/receipt.json
+          python3 scripts/qada_opt001.py verify evidence/qada-opt001/receipt.json
+          git rev-parse HEAD HEAD^{tree} > evidence/qada-opt001/environment.txt
+          bun --version >> evidence/qada-opt001/environment.txt
+          python3 --version >> evidence/qada-opt001/environment.txt
+          gnat --version >> evidence/qada-opt001/environment.txt
+          gprbuild --version >> evidence/qada-opt001/environment.txt
+          sha256sum build/bin/qec_bp_cli build/bin/qec_joint_cli build/bin/qec_bp_batch build/bin/qec_joint_batch >> evidence/qada-opt001/environment.txt
+          (cd evidence/qada-opt001 && sha256sum receipt.json environment.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain matched toolchain evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada-opt001-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada-opt001/
+          if-no-files-found: error
+          retention-days: 30

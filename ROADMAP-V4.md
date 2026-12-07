@@ -57,3 +57,9 @@ QADA-402 v3.3.0 candidate: [joint Pauli protocol](research/QADA402_PROTOCOL.md)
 and [implementation guide](docs/QADA402_JOINT_DECODER.md). Preserve
 [QADA-401 owner results](research/QADA401_OWNER_RESULTS.md); qualify
 bounded search and ambiguity independently. No promotion.
+
+## QADA-OPT-001 — The Toolchain Revolution
+
+Independent tooling companion before QADA-403: [protocol](research/QADA_OPT001_PROTOCOL.md)
+and [guide](docs/QADA_OPT001_TOOLCHAIN.md). Bun 1.4.5, finite Ada batch
+workers and five-mode matched performance qualification; adoption deferred.

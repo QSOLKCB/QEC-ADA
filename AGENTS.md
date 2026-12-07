@@ -506,3 +506,13 @@ stabilizer-coset ambiguity/refusal. Independent weighted small oracle,
 logical evaluator and full native/reference message parity. Never infer
 global optimality or logical success from bounded candidate search.
 Preserve negative owner results, report missed ambiguity and no promotion.
+
+## QADA-OPT-001 tooling boundary
+
+Bun 1.4.5 is optional orchestration/testing only; no Node/npm or third-party
+JS dependencies. Preserve all frozen decoder/reference sources and receipts.
+Batch workers must exactly derive from frozen CLI arithmetic and reset every
+request. Compare complete reference output before timing admission; bound
+parallelism, reject partial batches, preserve ordered results and negative
+performance evidence. Do not replace Python qualification or claim a speedup
+without measured matched evidence and owner approval.
