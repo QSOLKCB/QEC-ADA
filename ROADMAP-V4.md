@@ -70,3 +70,11 @@ Phase 1J v3.4.0 candidate: [protocol](research/QADA403_PROTOCOL.md) and
 [guide](docs/QADA403_SPACETIME_DECODER.md). Explicit data/readout histories,
 perfect terminal boundary, bounded joint BP and affine search; exact tiny
 history oracle and Python/Bun batch parity. Qualification pending.
+
+## QADA-404 — The Correlation Engine
+
+v3.5.0 candidate: [protocol](research/QADA404_PROTOCOL.md),
+[guide](docs/QADA404_CORRELATION_ENGINE.md) and preserved
+[QADA-403 owner results](research/QADA403_OWNER_RESULTS.md).
+Geometry-aware candidate cost ablations, independent code-family holdouts,
+QEC/INVARIANT source pins and native batch parity. Qualification pending.

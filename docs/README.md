@@ -75,3 +75,5 @@ establish new general quantum decoding capabilities.
 - [QADA-402 — The Joint Decoder](QADA402_JOINT_DECODER.md)
 
 - [QADA-403 — The Spacetime Decoder](QADA403_SPACETIME_DECODER.md)
+
+- [QADA-404 — The Correlation Engine](QADA404_CORRELATION_ENGINE.md)

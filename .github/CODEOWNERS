@@ -275,3 +275,11 @@
 /research/QADA403_PROTOCOL.md @EmergentMonk
 /docs/QADA403_SPACETIME_DECODER.md @EmergentMonk
 /.github/workflows/qada403.yml @EmergentMonk
+
+/scripts/qada404_qualify.py @EmergentMonk
+/tests/test_qada404.py @EmergentMonk
+/fixtures/qada404_protocol.json @EmergentMonk
+/research/QADA404_PROTOCOL.md @EmergentMonk
+/research/QADA403_OWNER_RESULTS.md @EmergentMonk
+/docs/QADA404_CORRELATION_ENGINE.md @EmergentMonk
+/.github/workflows/qada404.yml @EmergentMonk
