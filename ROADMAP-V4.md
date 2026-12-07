@@ -30,3 +30,11 @@ models; no threshold or hardware claim without separately qualified evidence.
 Persistence may rank proposals, never grant correctness. Do not hide
 negative results or promote a candidate just because it reduces refusals.
 No automatic merge, tag or publication.
+
+## QADA-MINE-001 — THE QEC KNOWLEDGE EXCAVATION
+
+Permanent companion across QADA-400–406; see [the pinned catalogue and offline workflow](research/mine/README.md).
+Use a milestone dossier before implementation, distinguish advisory and
+static evidence from actual executing equivalence, and preserve source
+pins, negative controls and independent logical-outcome qualification.
+No additional release number or decoder authority is conferred.
