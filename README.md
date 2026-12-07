@@ -506,3 +506,11 @@ The [QADA-307 release audit](docs/QADA307_RELEASE_AUDIT.md) defines the
 1200-case qualification and owner release gate. Negative results remain
 part of the research record; no production decoder promotion or physical
 fault-tolerance claim. Generation IV remains deferred.
+
+## Generation IV — The Adaptive Quantum Decoder
+
+The owner has released [v3.0.0](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0).
+[Generation IV](ROADMAP-V4.md) begins with QADA-400, a syndrome-only
+common interface in [dec/](dec/), independent bounded small-code oracles
+and frozen native adapters. Historical decode/ and codes/ remain intact.
+See [scope and reproduction](docs/QADA400_DECODER_INTERFACE.md).
