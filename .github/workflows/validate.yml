@@ -886,3 +886,39 @@ jobs:
           path: evidence/qada400/
           if-no-files-found: error
           retention-days: 30
+
+
+  qada401-belief-propagation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain (CI-only)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Build and qualify sparse GF(2)/GF(3) BP
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qec_ada.gpr qec_bp_cli.adb -cargs:Ada -O2 -gnata
+          test -x build/bin/qec_bp_cli
+          python3 -m unittest discover -s tests -p test_qada401.py -v
+          mkdir -m 700 -p evidence/qada401
+          python3 scripts/qada401_qualify.py create evidence/qada401/receipt.json
+          python3 scripts/qada401_qualify.py verify evidence/qada401/receipt.json
+          git rev-parse HEAD HEAD^{tree} > evidence/qada401/source.txt
+          gnat --version >> evidence/qada401/source.txt
+          gprbuild --version >> evidence/qada401/source.txt
+          sha256sum build/bin/qec_bp_cli >> evidence/qada401/source.txt
+          (cd evidence/qada401 && sha256sum receipt.json source.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain BP qualification evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada401-bp-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada401/
+          if-no-files-found: error
+          retention-days: 30

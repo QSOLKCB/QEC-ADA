@@ -146,7 +146,6 @@ def native(request,policy="native"):
         fields=lines[3*i].split()
         require(len(fields)==3 and fields[:2]==["R",str(i)]
                 and len(fields[2])==len(request.priors)
-                and all(c in str(range(request.p)) for c in fields[2])
                 and all(c in "012" and int(c)<request.p for c in fields[2]),
                 "invalid hard trace")
         for line in lines[3*i+1:3*i+3]:

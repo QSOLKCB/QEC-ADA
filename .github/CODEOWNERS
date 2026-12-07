@@ -244,3 +244,9 @@
 # Pre-QADA-401 research controls and source anchors.
 /scripts/qada_mine401.py @EmergentMonk
 /tests/test_qada_mine401.py @EmergentMonk
+
+/scripts/qada401_qualify.py @EmergentMonk
+/tests/test_qada401.py @EmergentMonk
+/fixtures/qada401_protocol.json @EmergentMonk
+/research/QADA401_PROTOCOL.md @EmergentMonk
+/docs/QADA401_BELIEF_PROPAGATION.md @EmergentMonk

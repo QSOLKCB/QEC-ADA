@@ -48,3 +48,7 @@ before freezing the BP protocol. Keep exact finite-field construction,
 conventional sparse message passing, marginal versus joint inference,
 dependency-complete reuse and logical-outcome qualification distinct.
 Do not claim that the excavation itself implements or qualifies native BP.
+
+QADA-401 v3.2.0 implementation candidate: [protocol](research/QADA401_PROTOCOL.md)
+and [guide](docs/QADA401_BELIEF_PROPAGATION.md). Fixed sparse split-CSS
+flooding and separate exact-dependency reuse; qualification pending.
