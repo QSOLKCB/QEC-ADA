@@ -10,7 +10,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [Generation I roadmap](../ROADMAP.md) | Completed v1.0.0 milestones and scope |
 | [Generation II roadmap](../ROADMAP-V2.md) | Released resilience research, QADA-200–206 and Lean/SPARK |
 | [Generation III roadmap](../ROADMAP-V3.md) | Active persistence research |
-| [Generation IV roadmap](../ROADMAP-V4.md) | Deferred quantum decoder research |
+| [Generation IV roadmap](../ROADMAP-V4.md) | Active quantum decoder research |
 | [QADA-300 Persistence Lab](QADA300_PERSISTENCE_LAB.md) | Bounded recurrence and exact null models |
 | [QADA-301 Compensator](QADA301_COMPENSATOR.md) | Exact GF(3) symmetry sectors and observation partitions |
 | [QADA-302 Dirac Bridge](QADA302_DIRAC_BRIDGE.md) | Finite-field compressed square and coupling controls |
@@ -19,6 +19,7 @@ QEC reference material**. The original QEC documents have not been rewritten.
 | [QADA-305 Newton Engine](QADA305_NEWTON_ENGINE.md) | Bounded continuous refinement and grid comparison |
 | [QADA-306 Adaptive Kernel](QADA306_ADAPTIVE_KERNEL.md) | Matched diagnostic ordering and native full-result gate |
 | [QADA-307 Persistence Engine](QADA307_RELEASE_AUDIT.md) | Held-out qualification and owner release gate |
+| [QADA-400 Decoder Interface](QADA400_DECODER_INTERFACE.md) | Syndrome-only contracts, exact bounded oracle and native adapters |
 | [PHASE1A_DECODER_ROUTING.md](PHASE1A_DECODER_ROUTING.md) | Fixed qutrit decoder, OPT reuse and classical deterministic routing |
 | [PHASE1B_CONFIGURABLE.md](PHASE1B_CONFIGURABLE.md) | Configurable GF(3) stabilizer validation, OPT binding and tests |
 | [PHASE1C_TANNER_SPECTRAL.md](PHASE1C_TANNER_SPECTRAL.md) | Native Tanner/SPECTRAL observations, sonification and Strowger replay |

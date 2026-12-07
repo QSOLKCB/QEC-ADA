@@ -474,3 +474,15 @@ full legacy and independent candidate transcripts, actual archive refusal
 controls and native differential before correctness PASS. Retain negative
 work results, paired class uncertainty, and separately scoped proof evidence.
 Owner alone releases v3.0.0; no production promotion or Generation IV work.
+
+## Generation IV decoder boundary
+
+Owner released v3.0.0; ROADMAP-V4.md is now active. New decoder code
+belongs in dec/, not historical decode/ or codes/. Preserve prior source
+and receipts, negative QADA-104/307 findings and exact native semantics.
+Only admitted model, measured syndrome and allowed prior enter decoder
+APIs. Additive correction must cancel measured syndrome; FOUND is not
+logical success. Evaluator truth is separate. Explicit refusal without
+placeholder correction, independent small-code oracle and native parity.
+Do not promote BP, repeated syndrome or persistence before their gates.
+No automatic merge or release.
