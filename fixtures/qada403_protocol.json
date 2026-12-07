@@ -1,0 +1,112 @@
+{
+  "schema": "qada403-v1",
+  "baseline": "e51330c00b4814f33461e4c26c6f8213da9415fd",
+  "baseline_tree": "6abf971e8f0df9abadd1d393b268e36cc51f942f",
+  "owner_opt_receipt": "8d8b916e819b5741fb75685bc2b83bbe80074ac362a960fff54331b130b384e7",
+  "bun": "1.4.5",
+  "horizons": [
+    2,
+    3
+  ],
+  "rounds": 6,
+  "data_cost": 6,
+  "readout_cost": 3,
+  "exact_history_cap": 60000,
+  "large_cases": 48,
+  "seed": "qada403-frozen-v1",
+  "models": [
+    [
+      "tiny-binary",
+      2
+    ],
+    [
+      "tiny-ternary",
+      2
+    ],
+    [
+      "css4",
+      3
+    ],
+    [
+      "steane7",
+      3
+    ],
+    [
+      "fixed5",
+      3
+    ],
+    [
+      "toric22",
+      3
+    ],
+    [
+      "toric33",
+      2
+    ]
+  ],
+  "policies": [
+    "last_noisy",
+    "terminal_only",
+    "spacetime_bp",
+    "spacetime_osd",
+    "exact_history_small"
+  ],
+  "batch_size": 16,
+  "frozen_blobs": {
+    ".github/workflows/qada-opt001.yml": "1510a0d0ac7b39bac1c325383dac71f0f2e68014",
+    "dec/README.md": "84e18b3863ac41db8ea7a20b0f12fc206dc2e406",
+    "dec/__init__.py": "dc978526782f1f4fe128e46b40ec41c49cd5caba",
+    "dec/baselines.py": "83febe06200759bcc9ee4cddab407afb09bf9922",
+    "dec/bp.py": "ff325d4bf368a488776f547bc6566a9d44ccf278",
+    "dec/bp_models.py": "d025031b674796e353a07e190188c5704533525c",
+    "dec/evaluator.py": "f85bd5455ab2d702856fae21902528d64a958fea",
+    "dec/interface.py": "4a9ecd035a33171112218faf5fc14f9713bbdb50",
+    "dec/joint.py": "d2de9401daf2609a6f0b24f3554961bb9baa73a9",
+    "dec/joint_search.py": "0dd97836c241f6e39b15b3688fa5c3f3ada4f03d",
+    "dec/models.py": "4b4b67aeea844b8a0c64d2233a471f1752a286d4",
+    "dec/native.py": "abd82ec085e79fabc7497b1e070cc2fa655bb51f",
+    "dec/qec_bp_batch.adb": "f3722ed685f5bd0b9febc046bfd803bd20db1574",
+    "dec/qec_bp_cli.adb": "dbd3e9bb64d18216ba3d2c12870b4ae5f66e3bf1",
+    "dec/qec_decoder_cli.adb": "1860a2075a1f0147010ef367727c7a5a28c7f496",
+    "dec/qec_joint_batch.adb": "3ce509b723bbee116fe8de4cf03e2647e5127be3",
+    "dec/qec_joint_cli.adb": "49580f5fefceb51d5a93a2c55888d2fae77c0f81",
+    "dec/reference.py": "25f0b2daca02deafada622492c331df974dcd1fc",
+    "docs/QADA400_DECODER_INTERFACE.md": "d67fc198c0b78e9eb2161271c9509490248ff163",
+    "docs/QADA401_BELIEF_PROPAGATION.md": "9c998160aaf75ee8ff2d616fee4f18f4f6c1cba8",
+    "docs/QADA402_JOINT_DECODER.md": "45bc44c6b9b3b0add8e4447c588f7f5192da2a9a",
+    "docs/QADA_OPT001_TOOLCHAIN.md": "59d9dfae37dcb1bbe2402f47725da4e33baf8221",
+    "fixtures/qada400_protocol.json": "b01a533fd22baea66b806e72ed144f754ba940bf",
+    "fixtures/qada401_protocol.json": "4e7913f724f2a0cea119b085efddf25b5552d984",
+    "fixtures/qada402_protocol.json": "77500a564ab195c676e3129233f1d7fca5436fab",
+    "fixtures/qada_opt001_protocol.json": "7a8d97f9836188a6f9b539dc101d77aaa06ff418",
+    "qec_ada.gpr": "32ac64ab23d13efd953e2695d5cbf16eec47f8f8",
+    "qec_opt.gpr": "42b55cb994368f083944fb7bae6cace245485bff",
+    "research/QADA400_PROTOCOL.md": "7d43b8dcfbe14b1a7d0d8c56bfe335482c5ae161",
+    "research/QADA401_OWNER_RESULTS.md": "ff0b8bd5c1cea2c24232383ba8f4ce61c65ba47f",
+    "research/QADA401_PROTOCOL.md": "85d6a6932b836bb682d681d681c740ae303b041f",
+    "research/QADA402_AMENDMENT_A.md": "0646f68605e67a99becb14382ca7829975bcf317",
+    "research/QADA402_PROTOCOL.md": "e229d43c4c2997f51f132a14a63aebbf751b0b0c",
+    "research/QADA_OPT001_PROTOCOL.md": "544192cc5c435f486ff9f6e0f38df59aa8fc53ed",
+    "research/mine/QADA401_EXCAVATION.json": "94a1c0b8c64abc1eeed2e55c163d11ba8c394bcb",
+    "research/mine/QADA401_EXCAVATION.md": "f831e4c18f3ee7e02058aa7b2fd2e448123612d1",
+    "research/mine/README.md": "3710b413b45f73d85026af71626d08ece4313461",
+    "research/mine/catalogue.json": "2e0c82362929cc3de02c2f6544928119b801f73f",
+    "research/mine/inventory.json": "790464ae22ddbc2693c77ca1e59af9f3fd2247ef",
+    "scripts/qada400_qualify.py": "dfda0e237825d4f118bdb7eaa473dd22a3874752",
+    "scripts/qada401_qualify.py": "6183a42e09c0aaa3971dc3dcacdc981f46da2a3b",
+    "scripts/qada402_qualify.py": "c993878c5728a2370ee226eccf7e44e39e0946e9",
+    "scripts/qada_mine.py": "fa751fba34dc3171be580a985d11ed664fec16ac",
+    "scripts/qada_mine401.py": "bce485ac986b6b7fcc850778a33d0cd245d24d24",
+    "scripts/qada_opt001.py": "1c1b1bf5a6b9eed61de0137efee93ecb5cee3b1d",
+    "scripts/qada_opt_driver.mjs": "179fd2a9f4340d5c9a744fb18919c04b7cd8b094",
+    "scripts/qada_opt_driver.py": "6510632442c4b665c1d49e1808624cee775911db",
+    "scripts/qada_opt_workers.py": "8703d60744f89e8f2d4be6ba839b21b6bbf2d93e",
+    "tests/qada_opt001.test.js": "b8e25cb19dd87de7da62db994edced8addf11eaa",
+    "tests/test_qada400.py": "f6d9f529fbf89cca53df819dc85ee0d68c22cea2",
+    "tests/test_qada401.py": "44477f96e6be468b657ff3ae893f7d4dba09b187",
+    "tests/test_qada402.py": "3b06bbc507768088abb67934d417f78439057258",
+    "tests/test_qada_mine.py": "0099c4918f62d45d32ebcb01bfc9bb57a908d1e9",
+    "tests/test_qada_mine401.py": "e05330f486d990a532f10609231fd021f0b1d915",
+    "tests/test_qada_opt001.py": "24f4d47f987049447883261366612834ed1b14cd"
+  }
+}
