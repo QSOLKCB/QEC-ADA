@@ -3,7 +3,10 @@
 from itertools import product
 from types import MappingProxyType
 from dataclasses import dataclass
-from .interface import answer, digits, require
+from .interface import Code, answer, digits, require, loaded_source
+import sys
+
+LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 
 
 def reference_syndrome(code,error):
@@ -75,6 +78,7 @@ class PreparedDecoder:
     _code_refused: bool
 
     def __init__(self,code,policy):
+        require(type(code) is Code,"expected admitted code")
         require(policy in ("radius_one","exact_small","config_radius_one"),
                 "unsupported decoder policy")
         if policy=="config_radius_one":

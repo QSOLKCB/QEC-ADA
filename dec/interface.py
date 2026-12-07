@@ -1,8 +1,20 @@
 # SPDX-License-Identifier: MPL-2.0
 """Immutable syndrome-only model and result contract; no evaluator truth."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from pathlib import Path
+import sys
 import hashlib
 import json
+
+def loaded_source(path,code):
+    raw=Path(path).read_bytes()
+    if compile(raw,code.co_filename,"exec",dont_inherit=True,
+               optimize=sys.flags.optimize)!=code:
+        raise RuntimeError("loaded decoder source differs: "+str(path))
+    return hashlib.sha256(raw).hexdigest()
+
+
+LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 
 STATUSES=("FOUND","AMBIGUOUS","NO_REPRESENTATIVE","CODE_REFUSED","UNRESOLVED")
 
@@ -47,12 +59,14 @@ def rank(rows,width,p):
     return r
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True,slots=True)
 class Code:
     name: str
     p: int
     n: int
     rows: tuple
+    _rank: int = field(init=False,repr=False,compare=False)
+    _identity: str = field(init=False,repr=False,compare=False)
 
     def __post_init__(self):
         require(type(self.name) is str and 1<=len(self.name)<=64
@@ -66,11 +80,14 @@ class Code:
             digits(row,2*self.n,self.p)
         require(all(pairing(a,b,self.n,self.p)==0 for i,a in enumerate(self.rows)
                     for b in self.rows[i+1:]),"noncommuting stabilizer checks")
-        require(rank(self.rows,2*self.n,self.p)<=self.n,"negative logical dimension")
+        r=rank(self.rows,2*self.n,self.p)
+        require(r<=self.n,"negative logical dimension")
+        object.__setattr__(self,"_rank",r)
+        object.__setattr__(self,"_identity",hashlib.sha256(canonical(self.definition())).hexdigest())
 
     @property
     def rank(self):
-        return rank(self.rows,2*self.n,self.p)
+        return self._rank
 
     @property
     def logical_sites(self):
@@ -81,7 +98,7 @@ class Code:
 
     @property
     def identity(self):
-        return hashlib.sha256(canonical(self.definition())).hexdigest()
+        return self._identity
 
 
 def syndrome(code,error):
@@ -109,6 +126,7 @@ def validate_result(code,target,result):
             and type(result.policy) is str and 1<=len(result.policy)<=64
             and type(result.syndrome) is tuple and result.syndrome==target
             and result.status in STATUSES,"result identity or status mismatch")
+    digits(result.syndrome,len(code.rows),code.p)
     if result.status=="FOUND":
         require(type(result.correction) is tuple,"immutable correction required")
         correction=digits(result.correction,2*code.n,code.p)

@@ -50,6 +50,8 @@ class InterfaceTests(unittest.TestCase):
             validate_result(code,(0,)*4,replace(result,status="AMBIGUOUS"))
         with self.assertRaises(ValueError):
             decoder.decode((True,0,0,0))
+        with self.assertRaises(ValueError):
+            validate_result(code,(0,)*4,replace(result,syndrome=(False,0,0,0)))
 
     def test_zero_syndrome_logical_not_success(self):
         code=Code("one-logical",2,2,((1,0,0,0),))

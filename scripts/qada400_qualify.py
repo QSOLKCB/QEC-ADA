@@ -16,9 +16,9 @@ import time
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from dec.interface import canonical,require,syndrome
+from dec.interface import canonical,require
 from dec.models import inventory
-from dec.reference import PreparedDecoder,radius_candidates,exact_candidates,weight
+from dec.reference import PreparedDecoder,radius_candidates,exact_candidates
 from dec.evaluator import Evaluator
 from dec.baselines import BinaryBaseline
 from dec.native import BINARY,CLASSIFIER,native_batch,binary_classify
@@ -252,6 +252,11 @@ def source_snapshot():
         require(raw==git("cat-file","blob",commit+":"+path),"source differs: "+path)
         hashes[path]=sha(raw)
     require(hashes[SOURCES[0]]==LOADED_SHA,"loaded source mismatch")
+    for name in ("dec","dec.interface","dec.models","dec.reference",
+                 "dec.evaluator","dec.baselines","dec.native"):
+        module=sys.modules[name]
+        path=str(Path(module.__file__).resolve().relative_to(ROOT))
+        require(hashes.get(path)==module.LOADED_SHA,"loaded decoder source mismatch: "+name)
     require(git_id("HEAD")==commit,"Git HEAD changed")
     return {"commit":commit,"tree":tree,"source_sha256":hashes}
 

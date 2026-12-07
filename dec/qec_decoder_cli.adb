@@ -181,7 +181,7 @@ procedure QEC_Decoder_CLI is
          for I in 1 .. N loop
             Put (Image (HX (R,I)));
          end loop;
-         Put_Line ((1 .. N => '0'));
+         Put_Line (String'(1 .. N => '0'));
       end loop;
       for R in HZ'Range (1) loop
          Put ("ROW ");

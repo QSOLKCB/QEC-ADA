@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MPL-2.0
 """Declared small-code fixtures and periodic GF(3) row-gather construction."""
-from .interface import Code, require
+from .interface import Code, require, loaded_source
+import sys
+
+LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 
 
 def fixed(name="fixed5"):

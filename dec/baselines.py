@@ -2,7 +2,9 @@
 """Syndrome-only adapters to frozen binary research comparators."""
 from pathlib import Path
 import sys
-from .interface import answer, digits, require
+from .interface import answer, digits, require, loaded_source
+
+LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 
 # Frozen research modules use script-local absolute imports.
 SCRIPTS=Path(__file__).resolve().parents[1]/"scripts"

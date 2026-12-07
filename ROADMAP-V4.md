@@ -3,8 +3,8 @@
 **Active programme; target v4.0.0.** Candidate milestones are not releases.
 Owner released v3.0.0 at 8aa48f823e0f17e09e420c822f228213495bc657.
 New decoder implementations live in [dec/](dec/); preserve historical decode/.
-QADA-400 is the initial v3.1.0 implementation candidate; see its [protocol](research/QADA400_PROTOCOL.md) and [guide](docs/QADA400_DECODER_INTERFACE.md). If persistence
-hypotheses fail, retain conventional decoder research and negative evidence.
+QADA-400 is the initial v3.1.0 implementation candidate; see its [protocol](research/QADA400_PROTOCOL.md) and [guide](docs/QADA400_DECODER_INTERFACE.md).
+Preserve conventional decoder research and negative persistence evidence.
 
 | Milestone | Candidate | Scope |
 | --- | --- | --- |

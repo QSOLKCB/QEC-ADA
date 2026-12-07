@@ -2,7 +2,10 @@
 """Native batch adapter: input is model definition and syndromes only."""
 from pathlib import Path
 import subprocess
-from .interface import answer, digits, require
+from .interface import answer, digits, require, loaded_source
+import sys
+
+LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 from .models import fixed, toric
 
 ROOT=Path(__file__).resolve().parents[1]

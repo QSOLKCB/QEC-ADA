@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: MPL-2.0
 """Evaluator-only truth boundary; never imported by decoder adapters."""
 from itertools import product
-from .interface import digits, validate_result, require, rank
+from .interface import digits, validate_result, require, rank, loaded_source
+import sys
+
+LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 
 
 class Evaluator:
