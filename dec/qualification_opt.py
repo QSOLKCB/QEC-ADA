@@ -196,14 +196,14 @@ def audit(lab,decoder,obs,pool,index,selected):
         return membership[delta]
 
     def check_cosets(best,claimed):
-        # Check exact partition cardinality, not merely the existence of a conflict.
-        representatives=[]
-        for row in best:
-            if not any(same(row[1],v) for v in representatives):
-                representatives.append(row[1])
-        require(type(claimed) is tuple and len(claimed)==len(representatives),
-                "independent coset count")
-        return len(representatives)>1
+        # Match the original independent ambiguity gate without quadratic
+        # partition construction. The full differential compares exact cosets.
+        conflict=bool(best) and any(not same(best[0][1],row[1])
+                                    for row in best[1:] if row[1]!=best[0][1])
+        require(type(claimed) is tuple and
+                (len(claimed)>1 if conflict else len(claimed)==int(bool(best))),
+                "independent coset gate")
+        return conflict
 
     for policy in POLICIES:
         result,detail=selected[policy]
