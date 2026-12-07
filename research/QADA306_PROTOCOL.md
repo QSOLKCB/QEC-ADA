@@ -18,21 +18,27 @@ guard cases cannot be accepted even if a candidate has the correct bytes.
 Five fixed delta templates (none, single, cancellation, combined kernel,
 quadratic kernel) and last-resort full legacy fallback for eligible cases.
 Every ordering is a permutation; every proposed candidate must match all
-64 trits and the existing eligibility decision. Compare fixed, exact
-history, Markov, HMM, raw measured residual and structural ranking.
+64 trits and the existing eligibility decision. Compare fixed, QADA-300
+recurrence, exact history, Markov, HMM, raw measured residual, commuting
+structural control and noncommuting structural ranking.
 All see matched observations. Archive is freshly provisioned and audited
 through QADA-303; QADA-304 fits only its historical training corpus.
 The label-to-template association is an explicitly synthetic experimental
 construction: period2/single, period3/cancel, iid/quadratic, burst/combined.
-Other fault types use IID side observations. Inject noise/misleading tapes
+Other fault types use IID side observations. A new SHA-256 side-channel
+namespace derives fresh seed identities (observation values may overlap
+history). Inject noise/misleading tapes
 and a six-trit residual readout error deterministically. The policy receives
 neither reference payload, eligibility nor injected fault class.
 The residual is a separately supplied synthetic measurement; do not imply
 that it can be obtained without an observation channel in a physical system.
-Raw and structural use the same six symbols; the structural map uses
-QADA-301 left-swap C/A and QADA-302 bridge-swap D/K. In this commuting
-case K=0, so retain this ablation and do not infer new information.
-History ranks only unambiguous exact historical labels; Markov/HMM use
+Raw and structural use the same six symbols. Both structural maps use
+QADA-302 bridge-swap D/K; the QADA-301 left-swap control commutes (K=0),
+and the kernel-sign involution gives nonzero rank-two K. Both retain C/A
+and do not add independent information. QADA-300 recurrence ranks a
+template only if the union of flagged candidate periods over both nulls
+and all methods is exactly {2} or {3}; otherwise fixed order. History
+ranks only unambiguous exact historical labels; Markov/HMM use
 posterior order even when abstaining (untrusted hints, not admission).
 Retain all attempted candidates, including failures, and full reference
 dispositions. No current evaluation labels enter fitting or ordering.

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from fractions import Fraction
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import MappingProxyType
 
 import qada206_integrated as legacy
 import qada302_dirac_bridge as bridge
@@ -29,17 +31,18 @@ BINARY = ROOT/"build/bin/qec_adaptive_cli"
 MAX_RECEIPT = 8_000_000
 MAX_NATIVE_ROWS = 8192
 PER_CLASS = 10
-POLICIES = ("fixed","history","markov","hmm","raw","structural")
-MASKS = {
+POLICIES = ("fixed","recurrence","history","markov","hmm","raw",
+            "structural_commuting","structural")
+MASKS = MappingProxyType({
     "none": (),
     "single": ((0,1),),
     "cancel": ((0,1),(1,2)),
     "combined_kernel": ((0,1),(10,1),(20,1)),
     "quadratic_kernel": ((0,1),(1,1),(3,1),(50,1),(51,2)),
-}
-LABEL_MASK = dict(zip(("period2","period3","iid","burst"),
-                      ("single","cancel","quadratic_kernel","combined_kernel")))
-FAMILY = {v:k for k,v in LABEL_MASK.items()}
+})
+LABEL_MASK = MappingProxyType(dict(zip(("period2","period3","iid","burst"),
+                      ("single","cancel","quadratic_kernel","combined_kernel"))))
+FAMILY = MappingProxyType({v:k for k,v in LABEL_MASK.items()})
 CANONICAL_IDS = tuple(MASKS)
 canonical,sha = archive.canonical,archive.sha
 git,git_id = archive.git,archive.git_id
@@ -80,7 +83,7 @@ def dense(mask):
     return "".join(map(str,result))
 
 
-DELTAS={name:dense(mask) for name,mask in MASKS.items()}
+DELTAS=MappingProxyType({name:dense(mask) for name,mask in MASKS.items()})
 
 
 def scalar_repair(observed,delta):
@@ -114,6 +117,19 @@ def exact_gate(candidate,expected,eligible):
     trits(expected)
     demand(type(eligible) is bool,"invalid gate flag")
     return eligible and candidate==expected
+
+
+def side_tape(family,seed):
+    # New observation identities, distinct from QADA-303/304 query tapes.
+    demand(family in archive.FAMILIES,"invalid side-channel family")
+    raw=bytes.fromhex(sha((seed+":side:"+family).encode("ascii")))
+    if family in ("period2","period3"):
+        period=int(family[-1])
+        return "".join(str(int(i%period==raw[0]%period)) for i in range(12))
+    if family=="burst":
+        start=raw[0]%10
+        return "".join(str(int(start<=i<start+3)) for i in range(12))
+    return "".join(str(v%2) for v in raw[:12])
 
 
 def fresh_cases():
@@ -153,11 +169,11 @@ def fresh_cases():
                 full+=" REFUSED"
             # Explicit synthetic side-channel association; not real fault inference.
             family=FAMILY.get(kind,"iid")
-            tape=archive.generator(family,index,"query")
+            tape=side_tape(family,seed)
             if index%3==0:
                 tape=hidden.corrupt(tape,64,"qada306",seed)
             if index%5==0:
-                tape=archive.generator("iid",index,"query")
+                tape=side_tape("iid",seed+":misleading")
             # Separate synthetic residual readout. Only the generator sees truth.
             measured=list(delta_for(actual,expected)[:6])
             if index%4==0:
@@ -170,11 +186,17 @@ def fresh_cases():
     return cases
 
 
-def features(residual):
-    x=comp.vector(tuple(map(int,trits(residual,6))))
-    c,a=comp.projectors(comp.models()["left_swap"])
+@lru_cache(maxsize=2)
+def feature_maps(model):
+    demand(model in ("left_swap","kernel_sign"),"unsupported structural model")
+    c,a=comp.projectors(comp.models()[model])
     d,k,_,_=bridge.compression(c,a,bridge.operators()["bridge_swap"])
-    return comp.mv(c,x)+comp.mv(a,x)+comp.mv(d,x)+comp.mv(k,x)
+    return c,a,d,k
+
+
+def features(residual,model="kernel_sign"):
+    x=comp.vector(tuple(map(int,trits(residual,6))))
+    return tuple(v for matrix in feature_maps(model) for v in comp.mv(matrix,x))
 
 
 def distance(a,b):
@@ -182,7 +204,9 @@ def distance(a,b):
 
 
 def prepare():
-    return {name:features(delta[:6]) for name,delta in DELTAS.items()}
+    return {model:MappingProxyType({name:features(delta[:6],model)
+                                    for name,delta in DELTAS.items()})
+            for model in ("left_swap","kernel_sign")}
 
 
 def ordering(policy,tape,residual,history,models,exact,plan):
@@ -192,6 +216,12 @@ def ordering(policy,tape,residual,history,models,exact,plan):
     trits(residual,6)
     if policy=="fixed":
         return CANONICAL_IDS
+    if policy=="recurrence":
+        diagnosis=archive.diagnostic.diagnose(tape)
+        periods={p for group in diagnosis.values() for method in group.values()
+                 if method["flag"] for p in method["periods"]}
+        first={2:"single",3:"cancel"}.get(next(iter(periods))) if len(periods)==1 else None
+        return tuple(sorted(CANONICAL_IDS,key=lambda n:(n!=first,CANONICAL_IDS.index(n))))
     if policy=="history":
         labels=history["labels"] if history["status"]=="HISTORICAL_MATCH" else []
         first=LABEL_MASK[labels[0]] if len(labels)==1 and labels[0] in LABEL_MASK else None
@@ -201,9 +231,10 @@ def ordering(policy,tape,residual,history,models,exact,plan):
         scores={LABEL_MASK[label]:p for label,p in zip(hidden.LABELS,posterior)}
         return tuple(sorted(CANONICAL_IDS,key=lambda n:(-scores.get(n,Fraction(0)),
                                                        CANONICAL_IDS.index(n))))
-    signature=tuple(map(int,residual)) if policy=="raw" else features(residual)
+    model="left_swap" if policy=="structural_commuting" else "kernel_sign"
+    signature=tuple(map(int,residual)) if policy=="raw" else features(residual,model)
     candidates=({n:tuple(map(int,v[:6])) for n,v in DELTAS.items()}
-                if policy=="raw" else plan)
+                if policy=="raw" else plan[model])
     return tuple(sorted(CANONICAL_IDS,key=lambda n:(distance(signature,candidates[n]),
                                                    CANONICAL_IDS.index(n))))
 

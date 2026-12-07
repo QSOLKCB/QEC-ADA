@@ -49,8 +49,8 @@ begin
       declare
          Expected : constant G.Vector := Read_Vector (Line (2 .. 65));
          Observed : constant G.Vector := Read_Vector (Line (66 .. 129));
-         Delta : constant G.Vector := Read_Vector (Line (130 .. 193));
-         Candidate : constant G.Vector := G.Repair (Observed, Delta);
+         Correction : constant G.Vector := Read_Vector (Line (130 .. 193));
+         Candidate : constant G.Vector := G.Repair (Observed, Correction);
          Allowed : constant Boolean :=
            G.May_Publish (Expected, Candidate, Line (1) = '1');
       begin

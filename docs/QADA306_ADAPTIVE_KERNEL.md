@@ -1,9 +1,9 @@
 # QADA-306 — THE ADAPTIVE KERNEL
 
-[Protocol](../research/QADA306_PROTOCOL.md). Six candidate ordering policies
+[Protocol](../research/QADA306_PROTOCOL.md). Eight candidate ordering policies
 on 120 matched synthetic Generation II-compatible inputs. Full 64-trit
 reference and legacy gate are mandatory; the adaptive stage never replaces
-the independent oracle. Reuse of the audited historical corpus, HMM/Markov
+the independent oracle. Reuse of recurrence diagnostics, the audited historical corpus, HMM/Markov
 ranking and raw/structural observations is experimental. QADA-305 continuous
 refinement is a separate replay lane. No physical fault or decoder claim.
 

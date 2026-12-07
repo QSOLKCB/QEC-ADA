@@ -52,7 +52,13 @@ class AdaptiveTests(unittest.TestCase):
             a=tuple((i-j)%3 for i,j in zip(x,c))
             # The pair swap commutes with the left-swap involution, so K=0.
             d=(a[2],a[3],a[0],a[1],a[5],a[4])
-            self.assertEqual(lab.features("".join(map(str,x))),c+a+d+(0,)*6)
+            tape="".join(map(str,x))
+            self.assertEqual(lab.features(tape,"left_swap"),c+a+d+(0,)*6)
+            c=(x[0],x[1],0,0,0,0)
+            a=(0,0,x[2],x[3],x[4],x[5])
+            d=(0,0,0,0,x[5],x[4])
+            k=(0,0,x[2],x[3],0,0)
+            self.assertEqual(lab.features(tape),c+a+d+k)
 
     def test_fresh_cases_and_full_reference(self):
         cases=lab.fresh_cases()
@@ -70,6 +76,7 @@ class AdaptiveTests(unittest.TestCase):
         self.assertFalse(result["native_executed"])
         self.assertIsNone(result["binary_sha256"])
         self.assertEqual(result["native_checks"],0)
+        self.assertEqual(set(result["policies"]),set(lab.POLICIES))
         for policy,items in result["policies"].items():
             summary=result["summary"][policy]
             self.assertEqual(summary["accepted"],80)
@@ -82,6 +89,25 @@ class AdaptiveTests(unittest.TestCase):
                 self.assertEqual(item["result"]["payload"],
                                  case["expected"] if case["eligible"] else None)
         self.assertEqual(result["continuous"]["hypothesis_status"],"EXPERIMENTAL")
+
+    def test_recurrence_history_and_poisoned_order_are_hints(self):
+        tape="01"*6
+        plan=lab.prepare()
+        for periods,expected in (([2],"single"),([3],"cancel"),([2,3],"none"),([],"none")):
+            report={"composition":{"method":{"flag":bool(periods),"periods":periods}}}
+            with patch.object(lab.archive.diagnostic,"diagnose",return_value=report):
+                order=lab.ordering("recurrence",tape,"0"*6,{},None,None,plan)
+                self.assertEqual(order[0],expected)
+                self.assertEqual(set(order),set(lab.CANONICAL_IDS))
+        for history in ({"status":"AMBIGUOUS","labels":["period2","period3"]},
+                        {"status":"HISTORICAL_MATCH","labels":["period3"]}):
+            order=lab.ordering("history",tape,"0"*6,history,None,None,plan)
+            result=lab.search("1"*64,"0"*64,False,order,None)
+            self.assertEqual(result["status"],"REFUSED")
+            self.assertEqual(result["candidate_count"],5)
+            result=lab.search("1"*64,"0"*64,True,order,"0"*64)
+            self.assertEqual(result["selected"],"fallback")
+            self.assertEqual(result["payload"],"0"*64)
 
     def test_native_rejects_invalid_prelaunch(self):
         with patch.object(lab.subprocess,"run") as run:
@@ -101,9 +127,10 @@ class AdaptiveTests(unittest.TestCase):
             rows.append(flag+candidate+observed+delta)
             expected.append(flag+candidate)
             for i in range(64):
-                wrong=candidate[:i]+str((int(candidate[i])+1)%3)+candidate[i+1:]
-                rows.append(flag+wrong+observed+delta)
-                expected.append("0"+candidate)
+                for error in (1,2):
+                    wrong=candidate[:i]+str((int(candidate[i])+error)%3)+candidate[i+1:]
+                    rows.append(flag+wrong+observed+delta)
+                    expected.append("0"+candidate)
         self.assertEqual(lab.native_checks(rows),expected)
         with self.assertRaises(subprocess.CalledProcessError):
             subprocess.run([str(lab.BINARY)],input=b"bad\n",check=True,capture_output=True)
@@ -116,6 +143,9 @@ class AdaptiveTests(unittest.TestCase):
             digest=lab.create(path)
             raw=path.read_bytes()
             self.assertEqual(lab.verify(path),digest)
+            with self.assertRaises(FileExistsError):
+                lab.create(path)
+            self.assertEqual(path.read_bytes(),raw)
             record=json.loads(raw)
             self.assertTrue(record["result"]["native_executed"])
             self.assertGreater(record["result"]["native_checks"],0)
