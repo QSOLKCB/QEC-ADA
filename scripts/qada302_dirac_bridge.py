@@ -20,6 +20,60 @@ SOURCES = ("scripts/qada302_dirac_bridge.py", "scripts/qada301_compensator.py",
            "scripts/qada300_persistence.py", "tests/test_qada302.py",
            "research/QADA302_PROTOCOL.md", "fixtures/qada302_sources.json")
 MANIFEST = SOURCES[-1]
+# Independently inspected donor pins, not derived from the local manifest.
+# CITATION.cff declares a research licence, not a software reuse grant.
+def expected_donor_inventory():
+    return {
+        "schema": "qada302-source-v1",
+        "repository": "Moriarty1982/QuantumSphere-Unfold",
+        "commit": "0730d227c49cc3bef6fc6c6c3331a7a708c1f36d",
+        "tree": "b377c3d59f740da98916e30c7a3caa553eb45398",
+        "attribution": "Marc Brendecke, ORCID 0009-0009-4034-598X",
+        "disposition": (
+            "Read-only H270 result note; donor results reported, not "
+            "independently reproduced; no donor execution or software reuse."
+        ),
+        "sources": [{
+            "path": (
+                "notes/research/hilbert_shift_felder_2026_11_24/"
+                "op2_dirac_nativ_h270/Ergebnis_H270_OP2_Dirac_nativ.md"
+            ),
+            "git_blob": "2fd23f79470bbed7a61e38cd44b19003984f6e14",
+            "sha256": "aba1b375482247f8d6921f0b9ce37dababf9f7af8d38cf0f659167744ee58781",
+            "bytes": 6219,
+        }],
+        "licence_status": {
+            "declared_research_licence": "CC-BY-4.0",
+            "declaration_path": "CITATION.cff",
+            "declaration_git_blob": "cd5c0c09eda627a70f85f3f372339ed03fd14b21",
+            "software_reuse": "NOT_AUTHORIZED",
+            "admission": "READ_ONLY_REFERENCE_METADATA",
+        },
+    }
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate donor inventory key")
+        result[key] = value
+    return result
+
+
+def validate_donor_inventory(raw):
+    if len(raw) > 16384:
+        raise ValueError("donor inventory exceeds bound")
+    try:
+        inventory = json.loads(raw, object_pairs_hook=unique_object)
+        matches = canonical(inventory) == canonical(expected_donor_inventory())
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("invalid donor inventory") from exc
+    if not matches:
+        raise ValueError("donor inventory differs from independently pinned H270 identity")
+    return inventory
+
+
 canonical, sha = comp.canonical, comp.sha
 git, git_id = comp.git, comp.git_id
 execution_provenance = comp.execution_provenance
@@ -250,11 +304,11 @@ def experiment(snapshot=None):
         snapshot = source_snapshot()
     else:
         require_snapshot(snapshot)
-    result = analyze()
     raw = git("cat-file", "blob", snapshot["commit"] + ":" + MANIFEST)
     if sha(raw) != snapshot["source_sha256"][MANIFEST]:
         raise ValueError("manifest differs from pinned source snapshot")
-    donor = json.loads(raw)
+    donor = validate_donor_inventory(raw)
+    result = analyze()
     require_snapshot(snapshot)
     return {"schema": "qada302-v1", "algorithm": "finite-field-compression-v1",
             "baseline": BASELINE, "source_sha256": snapshot["source_sha256"],

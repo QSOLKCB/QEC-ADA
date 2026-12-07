@@ -8,7 +8,11 @@ lane sweeps all 6,561 coefficient pairs and all 6,561 states at fixed
 parameters. Compression identity, rank, collision partitions and negative
 controls distinguish a coupling correction from new observations.
 No physical Dirac equation, general rank-two claim, formal proof, speedup
-or decoder authority. Prior evidence is unchanged.
+or decoder authority. Prior evidence is unchanged. The H270 inventory must
+match the independently inspected pins and explicit licence/admission status;
+a matching local manifest hash alone cannot admit a different donor identity.
+The research licence declaration is not authorization to reuse software.
+Offline replay checks those pins, not a fresh external donor checkout.
 
 From a committed checkout on a POSIX filesystem supporting hard links
 and directory fsync:

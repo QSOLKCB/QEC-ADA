@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import qada302_dirac_bridge as lab
@@ -113,11 +114,68 @@ class DiracBridgeTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(),raw)
             record = json.loads(raw)
             self.assertEqual(record["provenance"]["commit"],lab.git_id("HEAD"))
+            self.assertEqual(record["donor_reference"], lab.expected_donor_inventory())
+            self.assertEqual(record["donor_reference"]["licence_status"]["software_reuse"],
+                             "NOT_AUTHORIZED")
             record["result"]["gf81"]["coefficient_sweep"]["nonzero_K"] = 0
             record["result_sha256"] = lab.sha(lab.canonical(record["result"]))
             path.write_bytes(lab.canonical(record))
             with self.assertRaises(ValueError):
                 lab.verify(path)
+
+    def test_donor_inventory_exact_pins_and_licence(self):
+        raw = (lab.ROOT/lab.MANIFEST).read_bytes()
+        valid = lab.validate_donor_inventory(raw)
+        self.assertEqual(valid["commit"], "0730d227c49cc3bef6fc6c6c3331a7a708c1f36d")
+        self.assertEqual(valid["tree"], "b377c3d59f740da98916e30c7a3caa553eb45398")
+        self.assertEqual(valid["sources"][0]["git_blob"],
+                         "2fd23f79470bbed7a61e38cd44b19003984f6e14")
+        self.assertEqual(valid["sources"][0]["sha256"],
+                         "aba1b375482247f8d6921f0b9ce37dababf9f7af8d38cf0f659167744ee58781")
+        self.assertEqual(valid["sources"][0]["bytes"], 6219)
+        self.assertEqual(valid["licence_status"]["declared_research_licence"], "CC-BY-4.0")
+        for key in ("schema", "repository", "commit", "tree", "attribution", "disposition"):
+            with self.subTest(key=key):
+                bad = json.loads(raw)
+                bad[key] = "0"*40
+                with self.assertRaises(ValueError):
+                    lab.validate_donor_inventory(lab.canonical(bad))
+        for key, wrong in (("path", "wrong.md"), ("git_blob", "0"*40),
+                           ("sha256", "0"*64), ("bytes", 6220), ("bytes", 6219.0)):
+            with self.subTest(key=key, wrong=wrong):
+                bad = json.loads(raw)
+                bad["sources"][0][key] = wrong
+                with self.assertRaises(ValueError):
+                    lab.validate_donor_inventory(lab.canonical(bad))
+        for key in ("licence_status", "sources"):
+            bad = json.loads(raw)
+            del bad[key]
+            with self.assertRaises(ValueError):
+                lab.validate_donor_inventory(lab.canonical(bad))
+        bad = json.loads(raw)
+        bad["licence_status"]["software_reuse"] = "AUTHORIZED"
+        with self.assertRaises(ValueError):
+            lab.validate_donor_inventory(lab.canonical(bad))
+        for invalid in (b'[]', b'{"schema":1,"schema":2}', b'{}', b'x'*16385):
+            with self.assertRaises(ValueError):
+                lab.validate_donor_inventory(invalid)
+
+    def test_matching_manifest_digest_cannot_admit_wrong_donor(self):
+        # Model a committed but incorrect inventory, with a matching local
+        # source hash. The independent pin check must still reject it.
+        bad = lab.expected_donor_inventory()
+        bad["sources"][0]["git_blob"] = "0"*40
+        raw = lab.canonical(bad)
+        snapshot = lab.source_snapshot()
+        snapshot["source_sha256"][lab.MANIFEST] = lab.sha(raw)
+        with (
+            patch.object(lab, "source_snapshot", return_value=snapshot),
+            patch.object(lab, "git", return_value=raw),
+            patch.object(lab, "analyze") as analyze,
+        ):
+            with self.assertRaisesRegex(ValueError, "independently pinned H270"):
+                lab.experiment()
+            analyze.assert_not_called()
 
 
 if __name__ == "__main__":

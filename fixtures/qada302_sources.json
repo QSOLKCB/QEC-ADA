@@ -12,5 +12,12 @@
       "sha256": "aba1b375482247f8d6921f0b9ce37dababf9f7af8d38cf0f659167744ee58781",
       "bytes": 6219
     }
-  ]
+  ],
+  "licence_status": {
+    "declared_research_licence": "CC-BY-4.0",
+    "declaration_path": "CITATION.cff",
+    "declaration_git_blob": "cd5c0c09eda627a70f85f3f372339ed03fd14b21",
+    "software_reuse": "NOT_AUTHORIZED",
+    "admission": "READ_ONLY_REFERENCE_METADATA"
+  }
 }

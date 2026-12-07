@@ -7,6 +7,13 @@ The author reports compression D=ALA, not restriction, and a rank-two
 correction for momenta with directional components. The claimed spectral
 offset identification fails; physical operator choice remains open.
 See the [pinned H270 source inventory](../fixtures/qada302_sources.json).
+The pinned CITATION.cff declares CC-BY-4.0 for the research record; this
+is not a software reuse grant. Inventory admission is read-only metadata,
+with software reuse explicitly unauthorized. Receipt generation checks the
+complete inventory against independently inspected fixed identity fields
+(commit/tree, path, Git blob, SHA-256, byte count, attribution and licence
+status), including strict types and duplicate-key rejection. It does not
+fetch or execute external source bytes during offline replay.
 No donor code executed, copied or qualified for reuse. No physical
 self-adjointness, Clifford, dispersion, spinor or spectral-offset claim here.
 
