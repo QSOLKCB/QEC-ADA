@@ -9,6 +9,14 @@ document as one script. The native CLI and offline GUI have simpler
 requirements than full qualification. Historical research lanes are optional
 and retain their own tool requirements, scope and receipt formats.
 
+## Contents
+
+- [Toolchain](#1-toolchain) · [Clone and pin](#2-clone-and-pin) · [Build](#3-build-every-native-project)
+- [Native and Python examples](#4-run-the-native-decoder-and-python-api) · [Offline GUI](#5-offline-docs-and-gui)
+- [Tests](#6-focused-regression-suites) · [Final qualification](#7-final-release-qualification-accelerated) · [A/B benchmarks](#8-original-runner-and-ab-benchmarks)
+- [Individual Generation IV milestones](#9-individual-generation-iv-milestones) · [SPARK](#10-scoped-spark-proofs) · [Donor audits](#11-knowledge-excavation-and-pinned-donors)
+- [Troubleshooting](#12-troubleshooting) · [Earlier README commands](#13-historical-command-catalogue) · [Generations I–III recipes](#14-historical-milestone-recipes)
+
 ## 1. Toolchain
 
 On Debian/Ubuntu, install the system build prerequisites. Use a GNAT with
@@ -720,5 +728,217 @@ These guides remain the authoritative scope and prerequisite descriptions.
 - [QADA305 NEWTON ENGINE](docs/QADA305_NEWTON_ENGINE.md)
 - [QADA306 ADAPTIVE KERNEL](docs/QADA306_ADAPTIVE_KERNEL.md)
 - [QADA307 RELEASE AUDIT](docs/QADA307_RELEASE_AUDIT.md)
+
+
+### Generation I — algebra, toric, correlation and trust
+
+After the full native build, the following are the bounded algebra and
+toric command examples from the QADA-101/102 guides.
+
+```bash
+./build/bin/qec_algebra rank 3 120 210
+./build/bin/qec_algebra contains 3 210 120
+./build/bin/qec_algebra circuit 3 2 2 forward sum 0 1 1 -1 2
+./build/bin/qec_toric_cli inspect 3 3
+./build/bin/qec_toric_cli syndrome 3 3 opt 100000000000000000 000000000000000000
+./build/bin/qec_toric_cli lookup 3 3 000000000000000000
+./build/bin/qec_toric_cli classify 3 3 000000000000000000 000000000000000000
+./build/bin/qec_proof_probe
+uv run --no-project python -m unittest discover -s tests -p test_qada101.py -v
+uv run --no-project python -m unittest discover -s tests -p test_qada102.py -v
+```
+
+QADA-104 is the historical unpromoted correlation experiment. Supply the
+Phase 1I baseline and the exact NISQEC and Explicit QLDPC donor checkouts
+described in its guide.
+
+```bash
+(
+    set -euo pipefail
+    OUT="$(mktemp -d "$HOME/QEC-ADA-QADA104-XXXXXX")"
+    BASELINE="/absolute/path/to/phase1i/receipt.json"
+    SIMULA="/absolute/path/to/pinned/nisqec"
+    EXPLICIT="/absolute/path/to/pinned/explicit-qldpc"
+    uv run --no-project python -m unittest discover -s tests -p test_qada104.py -v
+    uv run --no-project python scripts/qada104_experiment.py create "$OUT/receipt.json" \
+        --baseline "$BASELINE" --simula "$SIMULA" --explicit "$EXPLICIT"
+    uv run --no-project python scripts/qada104_experiment.py verify "$OUT/receipt.json" \
+        --baseline "$BASELINE" --simula "$SIMULA" --explicit "$EXPLICIT"
+    echo "$OUT"
+)
+```
+
+The QADA-105 trust test explicitly uses cryptography. The original
+reference guide and CI define its separate evidence and proof scope.
+
+```bash
+gprbuild -p -P qec_ada.gpr qec_trust_cli.adb
+uv run --no-project --with cryptography python -m unittest discover -s tests -p test_qada105.py -v
+```
+
+QADA-106 performance observatory:
+
+```bash
+(
+    set -euo pipefail
+    OUT="$(mktemp -d "$HOME/QEC-ADA-QADA106-XXXXXX")"
+    uv run --no-project python scripts/qada106_observatory.py measure "$OUT/receipt.json"
+    uv run --no-project python -m unittest discover -s tests -p test_qada106.py -v
+    uv run --no-project python scripts/qada106_observatory.py verify "$OUT/receipt.json"
+    echo "$OUT"
+)
+```
+
+### Generation II — bridge and resilience laboratories
+
+QADA-200 verifies its source-bound bridge fixtures. For the optional
+separate donor-byte audit, supply the exact companion and interface
+checkouts from the [bridge guide](docs/QADA200_BRIDGE.md).
+
+```bash
+(
+    set -euo pipefail
+    uv run --no-project python scripts/verify_qada200_sources.py
+    uv run --no-project python -m unittest discover -s tests -p test_qada200.py -v
+    OUT="$(mktemp -d "$HOME/QEC-ADA-QADA200-XXXXXX")"
+    uv run --no-project python scripts/qada200_bridge.py create \
+        fixtures/qada200/context.json fixtures/qada200/continue.json "$OUT/receipt.json"
+    uv run --no-project python scripts/qada200_bridge.py verify \
+        fixtures/qada200/context.json fixtures/qada200/continue.json "$OUT/receipt.json"
+    echo "$OUT"
+)
+```
+
+```bash
+uv run --no-project python scripts/verify_qada200_sources.py \
+    --companion /path/to/QuantumSphere-Unfold \
+    --interface /path/to/qam-framework-interface
+```
+
+After building all native mains, the following pairs the documented test
+and receipt commands for QADA-201–205, INV-TOMO-002 and QADA-206. Run a
+single row or the whole optional sequence. These are classical computation
+fault, tomography and routing experiments, not quantum hardware tests.
+
+```bash
+(
+    set -euo pipefail
+    while read -r milestone script testfile; do
+        OUT="$(mktemp -d "$HOME/QEC-ADA-$milestone-XXXXXX")"
+        uv run --no-project python -m unittest discover -s tests -p "$testfile" -v
+        uv run --no-project python "scripts/$script" create "$OUT/receipt.json" \
+            --observations "$OUT/observations.json"
+        uv run --no-project python "scripts/$script" verify "$OUT/receipt.json"
+        (cd "$OUT" && sha256sum receipt.json observations.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+        echo "$milestone: $OUT"
+    done <<'LANES'
+QADA201 qada201_fault_lab.py test_qada201.py
+QADA202 qada202_experiment.py test_qada202.py
+INV-TOMO-002 inv_tomo002.py test_inv_tomo002.py
+QADA203 qada203_network.py test_qada203.py
+QADA204 qada204_router.py test_qada204.py
+QADA205 qada205_compression.py test_qada205.py
+QADA206 qada206_integrated.py test_qada206.py
+LANES
+)
+```
+
+QADA-206 also provides a separate local journal demonstration:
+
+```bash
+(
+    set -euo pipefail
+    OUT="$(mktemp -d "$HOME/QEC-ADA-QADA206-journal-XXXXXX")"
+    uv run --no-project python scripts/qada206_integrated.py init "$OUT/research.sqlite3"
+    uv run --no-project python scripts/qada206_integrated.py resume "$OUT/research.sqlite3"
+    echo "$OUT"
+)
+```
+
+### Generation III — historical inference and release audit
+
+Diagnostic inspections:
+
+```bash
+uv run --no-project python scripts/qada300_persistence.py inspect 010101010101
+uv run --no-project python scripts/qada301_compensator.py inspect 012012
+uv run --no-project python scripts/qada305_newton.py summary
+```
+
+Source-bound experiments (all native mains built for QADA-306/307):
+
+```bash
+(
+    set -euo pipefail
+    while read -r milestone script; do
+        OUT="$(mktemp -d "$HOME/QEC-ADA-QADA$milestone-XXXXXX")"
+        uv run --no-project python -m unittest discover -s tests -p "test_qada${milestone}.py" -v
+        uv run --no-project python "scripts/$script" create "$OUT/receipt.json"
+        uv run --no-project python "scripts/$script" verify "$OUT/receipt.json"
+        (cd "$OUT" && sha256sum receipt.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+        echo "QADA-$milestone: $OUT"
+    done <<'LANES'
+300 qada300_persistence.py
+301 qada301_compensator.py
+302 qada302_dirac_bridge.py
+304 qada304_hidden_state.py
+305 qada305_newton.py
+306 qada306_adaptive.py
+307 qada307_qualify.py
+LANES
+)
+```
+
+QADA-303 uses a separate bounded SQLite archive. Create a fresh database;
+do not silently recreate or overwrite existing history.
+
+```bash
+(
+    set -euo pipefail
+    OUT="$(mktemp -d "$HOME/QEC-ADA-QADA303-XXXXXX")"
+    DB="$OUT/history.sqlite3"
+    uv run --no-project python -m unittest discover -s tests -p test_qada303.py -v
+    uv run --no-project python scripts/qada303_archive.py init "$DB"
+    uv run --no-project python scripts/qada303_archive.py load-history "$DB"
+    uv run --no-project python scripts/qada303_archive.py lookup "$DB" 010101010101
+    uv run --no-project python scripts/qada303_archive.py audit "$DB"
+    uv run --no-project python scripts/qada303_archive.py benchmark "$DB"
+    uv run --no-project python scripts/qada303_archive.py create-receipt "$DB" "$OUT/receipt.json"
+    uv run --no-project python scripts/qada303_archive.py verify-receipt "$DB" "$OUT/receipt.json"
+    echo "$OUT"
+)
+```
+
+### Historical strict proof commands
+
+Run only with compatible GNATprove; the proof scope is the named unit.
+The original proof workflow is the authoritative record of all separate
+proof invocations. These commands do not establish whole-decoder proof.
+
+```bash
+(
+    set -euo pipefail
+    while read -r project unit; do
+        gnatprove -P "$project" -u "$unit" --mode=all --level=2 \
+            --report=all --checks-as-errors=on --warnings=error --output=oneline -f
+    done <<'PROOFS'
+spark/qec_gate.gpr qec_gate_step.adb
+spark/qec_trust.gpr qec_trust_gate.adb
+spark/qec_recovery.gpr qec_recovery_gate.adb
+spark/qec_dixon.gpr qec_dixon_primitives.adb
+spark/qec_tomo.gpr qec_tomo_primitives.adb
+spark/qec_hilbert.gpr qec_hilbert_primitives.adb
+spark/qec_zero_router.gpr qec_zero_router_gate.adb
+spark/qec_codec.gpr qec_codec_primitives.adb
+spark/qec_resilient.gpr qec_resilient_gate.adb
+spark/qec_adaptive.gpr qec_adaptive_gate.adb
+PROOFS
+)
+```
+
+For the original isolated field, production and Generation IV cost
+proofs, see section 10. To reproduce the complete historical job
+dependencies and flags, use the pinned [correctness](.github/workflows/validate.yml)
+and [proof](.github/workflows/proof.yml) workflow definitions.
 
 **QSOL-IMC — Correctness outranks speed.**
