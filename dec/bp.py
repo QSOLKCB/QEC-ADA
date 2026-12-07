@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 """QADA-401 split-CSS syndrome-only BP; fixed integer flooding semantics."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import subprocess
 import sys
@@ -20,6 +20,7 @@ class Request:
     target: tuple
     priors: tuple
     rounds: int=12
+    _edges: tuple=field(init=False,repr=False,compare=False)
 
     def __post_init__(self):
         require(type(self.p) is int and self.p in (2,3),"field")
@@ -29,7 +30,10 @@ class Request:
         for row in self.rows:
             require(type(row) is tuple,"immutable rows")
             digits(row,len(self.priors),self.p)
-        require(sum(bool(x) for row in self.rows for x in row)<=2048,"edge capacity")
+        edges=tuple((c,v,a) for c,row in enumerate(self.rows)
+                    for v,a in enumerate(row) if a)
+        require(len(edges)<=2048,"edge capacity")
+        object.__setattr__(self,"_edges",edges)
         require(type(self.target) is tuple,"immutable target")
         digits(self.target,len(self.rows),self.p)
         for prior in self.priors:
@@ -39,8 +43,7 @@ class Request:
 
     @property
     def edges(self):
-        return tuple((c,v,a) for c,row in enumerate(self.rows)
-                     for v,a in enumerate(row) if a)
+        return self._edges
 
 
 def prepare(code,target,rounds=12,priors=None):
@@ -71,8 +74,10 @@ def message_line(values):
 
 
 def satisfied(request,hard):
-    return all(sum(a*b for a,b in zip(row,hard))%request.p==s
-               for row,s in zip(request.rows,request.target))
+    sums=[0]*len(request.rows)
+    for c,v,a in request.edges:
+        sums[c]+=a*hard[v]
+    return tuple(s%request.p for s in sums)==request.target
 
 
 def encode(request):
