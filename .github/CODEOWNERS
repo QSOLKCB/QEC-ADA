@@ -299,3 +299,11 @@
 /docs/QADA406_ADAPTIVE_DECODER.md @EmergentMonk
 /qec_release.gpr @EmergentMonk
 /.github/workflows/qada406.yml @EmergentMonk
+
+/dec/qualification_opt.py @EmergentMonk
+/scripts/qada_opt002.py @EmergentMonk
+/tests/test_qada_opt002.py @EmergentMonk
+/fixtures/qada_opt002_protocol.json @EmergentMonk
+/research/QADA_OPT002_PROTOCOL.md @EmergentMonk
+/docs/QADA_OPT002_QUALIFICATION.md @EmergentMonk
+/.github/workflows/qada-opt002.yml @EmergentMonk

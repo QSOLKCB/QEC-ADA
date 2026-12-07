@@ -540,3 +540,7 @@ logical-coset comparator; no production promotion.
 adds the integrated adaptive API, exact zero-history route and separate
 experimental consensus policy, with final logical/performance/proof
 qualification. This is a candidate, not a published v4.0.0 release.
+
+[QADA-OPT-002 — Qualification Acceleration](docs/QADA_OPT002_QUALIFICATION.md)
+provides an alternate source-bound final qualification path with shared
+request-local work, independent evaluation and live stderr progress.

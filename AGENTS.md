@@ -554,3 +554,12 @@ before exact zero-history routing; zero observation is not zero true error.
 Require full geometry equivalence, independent consensus coset checks,
 matched family holdouts, actual native timing and separate scoped proof
 report. No automatic promotion, merge, tag or publication.
+
+## QADA-OPT-002 qualification boundary
+
+Preserve the frozen QADA-406 runner and all decoder/proof sources. The new
+qualification-only materialization must maintain separate candidate and
+independent evaluator calculations, exact observation-local keys, all
+native/adaptive controls and complete semantic result parity. Report
+progress on stderr and compare actual original/optimized execution.
+No automatic promotion or publication.
