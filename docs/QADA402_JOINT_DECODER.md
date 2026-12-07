@@ -53,3 +53,7 @@ original component priors; this is a policy comparison, not an isolated
 factor-graph ablation. Resource timing includes process startup and
 trace I/O. No performance promotion, hardware, threshold or new proof
 claim. QADA-403 repeated noisy syndrome is separate.
+
+The paired logical-outcome reference is frozen split BP. Complete-state
+recurrence is reported as a diagnostic only, not a termination or correction
+rule. All bounded search candidates are generated regardless of recurrence.

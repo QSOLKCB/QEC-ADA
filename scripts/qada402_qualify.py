@@ -29,6 +29,7 @@ import qada401_qualify as previous
 BASELINE="20b25b176c8f718eeb37116198ccf5b8511138b4"
 PROTOCOL=ROOT/"fixtures/qada402_protocol.json"
 PROTOCOL_BLOB="77500a564ab195c676e3129233f1d7fca5436fab"
+AMENDMENT_BLOB="0646f68605e67a99becb14382ca7829975bcf317"
 MAX_RECEIPT=4_000_000
 SOURCES=("scripts/qada402_qualify.py","tests/test_qada402.py",
          "fixtures/qada402_protocol.json","research/QADA402_PROTOCOL.md",
@@ -49,6 +50,8 @@ LOADED_SHA=loaded_source(__file__,sys._getframe().f_code)
 def protocol():
     raw=PROTOCOL.read_bytes()
     require(previous.previous.blob(raw)==PROTOCOL_BLOB,"frozen joint protocol changed")
+    require(previous.previous.blob((ROOT/"research/QADA402_AMENDMENT_A.md").read_bytes())
+            ==AMENDMENT_BLOB,"frozen amendment changed")
     p=json.loads(raw)
     require(p["baseline"]==BASELINE,"wrong baseline")
     for path,expected in p["frozen_blobs"].items():
@@ -151,7 +154,7 @@ def analyze():
         exact=exact_weighted(code,priors) if small else None
         times={"prepare_ns":time.perf_counter_ns()-start,
                "reference_ns":0,"joint_native_ns":0,"search_ns":0,"split_native_ns":0}
-        tables={k:{} for k in ("radius_one","split_bp","joint_bp","joint_osd")}
+        tables={k:{} for k in ("split_bp","radius_one","joint_bp","joint_osd")}
         if small:
             tables["exact_joint_small"]={}
         counter=Counter()
@@ -170,6 +173,9 @@ def analyze():
             counter["joint_residue_pairs"]+=got["work"]
             counter["reference_residue_pairs"]+=ref["work"]
             counter["rounds"]+=req.rounds
+            period=previous.recurrence(got["trace"])
+            if period:
+                counter["fixed_point_targets" if period==1 else "cyclic_targets"]+=1
             start=time.perf_counter_ns()
             split,_=split_decode(code,target,"native",rounds=12)
             tables["split_bp"][target]=answer(code,"split_bp",target,split.status,split.correction)
@@ -252,6 +258,7 @@ def experiment(snapshot=None):
     result,timing=analyze()
     require_snapshot(snapshot)
     return {"schema":"qada402-v1","baseline":BASELINE,"protocol_blob":PROTOCOL_BLOB,
+            "amendment_blob":AMENDMENT_BLOB,
             "source_sha256":snapshot["source_sha256"],"result":result,
             "result_sha256":sha(canonical(result)),"observations":timing}
 
