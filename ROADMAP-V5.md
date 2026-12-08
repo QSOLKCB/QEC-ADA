@@ -109,3 +109,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-503 implementation candidate
 
 [Protocol](research/QADA503_PROTOCOL.md) · [Geometry engine guide](docs/QADA503_NEXUS_ENGINE.md). Native reversible lattice, atlas walk, full state parity and synthetic matched-marginal experiments; qualification pending. QADA-504 prospective.
+
+## QADA-504 implementation candidate
+
+[Protocol](research/QADA504_PROTOCOL.md) · [Switching engine guide](docs/QADA504_SWITCHING_ENGINE.md). Six bounded classical transport models with exact native/reference replay and independent receiver checks; qualification pending. QADA-505 prospective.
