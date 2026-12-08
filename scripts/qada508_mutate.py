@@ -54,10 +54,10 @@ def run(root,algebra_expected,trace_expected,census_hash):
             exe=work/"build/bin"/binary
             require(exe.is_file(),"mutant executable missing")
             if name=="compiled_field_ring":
-                result=subprocess.run([str(exe),"inverse","gf4.v1","2"],capture_output=True,timeout=30)
-                require(result.returncode==0 and result.stdout==b" 0\n","unexpected ring substitution witness")
-                killed=result.stdout!=b" 3\n"
-                reason="GF(4) inverse of 2 must be 3, not ring-square 0"
+                result=subprocess.run([str(exe),"compose","gf4.v1","0","0","2","gf4.v1","0","2","0"],capture_output=True,timeout=30)
+                require(result.returncode==0 and result.stdout==b" 0 2 2\n","unexpected ring substitution witness")
+                killed=result.stdout!=b" 2 2 2\n"
+                reason="GF(4) trace pairing for 2*2 requires phase 2, not ring phase 0"
                 observed=hashlib.sha256(result.stdout).hexdigest()
             elif n==501:
                 result=subprocess.run([str(exe),"dump"],capture_output=True,timeout=30)
