@@ -1,0 +1,56 @@
+name: QADA-508 inquisition
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inquisition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/HERESY-SOFA
+          ref: 13d0b4330e949d3c8841607d3f2eb250cf7f6dea
+          path: .donors/HERESY-SOFA
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Hostile witnesses and actual compiler parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_qada508.py -v
+          python3 scripts/qada508_build.py
+          mkdir -p evidence/qada508
+          args=(--build O0=build/qada508/O0 --build O2=build/qada508/O2 --donor .donors/HERESY-SOFA)
+          python3 scripts/qada508_verify.py "${args[@]}" > evidence/qada508/inquisition.json
+          python3 -O scripts/qada508_verify.py "${args[@]}" --verify evidence/qada508/inquisition.json
+          cp build/qada508/build.json evidence/qada508/
+          for level in O0 O2; do
+            mkdir -p evidence/qada508/$level
+            cp build/qada508/$level/*.log evidence/qada508/$level/
+          done
+          python3 - <<'PY'
+          import json
+          r=json.load(open("evidence/qada508/inquisition.json"))
+          print({k:v for k,v in r.items() if k not in ("mutations","provider_jobs","compiler_transcripts","donor_objects","circuits")})
+          PY
+          (cd evidence/qada508 && sha256sum inquisition.json build.json O0/*.log O2/*.log > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain hostile evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada508-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada508/
+          if-no-files-found: error
+          retention-days: 30

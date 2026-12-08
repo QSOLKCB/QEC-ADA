@@ -125,3 +125,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-507 implementation candidate
 
 [Protocol](research/QADA507_PROTOCOL.md) · [Adaptive guide](docs/QADA507_ADAPTIVE_QUQUART.md). Native fixed-code exact joint and temporal likelihoods, bounded reference BP/OSD and same-pool controls. Candidate only; circuit-level and whole-code-family evaluation remain deferred, no decoder promotion.
+
+## QADA-508 implementation candidate
+
+[Protocol](research/QADA508_PROTOCOL.md) · [Inquisition guide](docs/QADA508_INQUISITION.md). Hostile transcript and receipt mutations, whole-unitary QASM/QIR witness, actual compiler optimization parity and frozen provider inventory. Qualification pending; QADA-509 prospective.
