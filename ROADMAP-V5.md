@@ -101,3 +101,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-501 implementation candidate
 
 [Protocol](research/QADA501_PROTOCOL.md) · [Native algebra guide](docs/QADA501_FOURTH_STATE.md). Separate field, ring, phase-bearing packed Pauli and word kernels; independent exact and optional QuTiP comparisons. Owner qualification and scoped proof pending. QADA-502 remains prospective.
+
+## QADA-502 implementation candidate
+
+[Protocol](research/QADA502_PROTOCOL.md) · [Native oracle and quantum recovery guide](docs/QADA502_QUQUART_ORACLE.md). Fixed packed code, full native differential and numerical quantum recovery; qualification pending. QADA-503 remains prospective.

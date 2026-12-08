@@ -1,0 +1,44 @@
+name: QADA-502 ququart oracle
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native and independent numerical toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild python3-numpy python3-scipy
+      - name: Full per-pattern native differential and quantum recovery
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada502.py -v
+          python3 -O -m unittest discover -s tests -p test_qada502.py -v
+          mkdir -p evidence/qada502
+          python3 scripts/qada502_verify.py --native build/bin/qec_ququart_oracle_cli > evidence/qada502/exact.json
+          python3 -O scripts/qada502_verify.py --native build/bin/qec_ququart_oracle_cli > evidence/qada502/replay.json
+          cmp evidence/qada502/exact.json evidence/qada502/replay.json
+          /usr/bin/python3 scripts/qada502_quantum.py --native build/bin/qec_ququart_oracle_cli --backend scipy > evidence/qada502/quantum.json
+          (cd evidence/qada502 && sha256sum exact.json replay.json quantum.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada502-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada502/
+          if-no-files-found: error
+          retention-days: 30
