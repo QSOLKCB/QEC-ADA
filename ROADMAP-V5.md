@@ -97,3 +97,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-500 implementation candidate
 
 [Protocol](research/QADA500_PROTOCOL.md) · [Guide and FER commands](docs/QADA500_EXCAVATION.md). Static source inventory and independent exact/sampled packed FER reference implemented; owner donor-object qualification and missing original evidence remain pending. QADA-501 not implemented.
+
+## QADA-501 implementation candidate
+
+[Protocol](research/QADA501_PROTOCOL.md) · [Native algebra guide](docs/QADA501_FOURTH_STATE.md). Separate field, ring, phase-bearing packed Pauli and word kernels; independent exact and optional QuTiP comparisons. Owner qualification and scoped proof pending. QADA-502 remains prospective.
