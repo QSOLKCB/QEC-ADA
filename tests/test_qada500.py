@@ -33,10 +33,11 @@ class FerTests(unittest.TestCase):
                 for b in lane:
                     self.assertEqual(fer.classify(states[a],states[b]),0)
     def test_probability(self):
+        self.assertEqual(fer.probability('1e-3'),Fraction(1,1000))
         self.assertEqual(fer.exact(Fraction(0)),(1,0,0))
         self.assertEqual(sum(fer.exact(Fraction(1,10))),1)
         self.assertEqual(sum(fer.exact(Fraction(1))[1:]),Fraction(745470,759375))
-        for value in ("-1","1.01","NaN","1/0","0.0000000000001"):
+        for value in ("-1","1.01","NaN","1/0","0.0000000000001","1e999999999","1e-99"):
             with self.assertRaises((ValueError,ZeroDivisionError)):
                 fer.probability(value)
     def test_monte_carlo_replay(self):

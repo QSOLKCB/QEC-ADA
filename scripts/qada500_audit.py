@@ -31,7 +31,7 @@ def catalogue():
         require("LICENSE" in r["files"] and len(r["files"]) >= 2, "license/source anchor")
         for path,sha in r["files"].items():
             p = PurePosixPath(path)
-            require(not p.is_absolute() and ".." not in p.parts and p.as_posix() == path and HEX.fullmatch(sha), "unsafe path or blob")
+            require(not p.is_absolute() and ".." not in p.parts and p.as_posix() == path and re.fullmatch(r'[A-Za-z0-9_./-]+', path) and HEX.fullmatch(sha), "unsafe path or blob")
     return rows
 
 def git(repo,*args):
@@ -53,6 +53,14 @@ def verify_row(row, repo):
     return files
 
 def archive():
+    # Freeze the predecessor archive, not merely a self-consistent rehash.
+    for name, expected in {
+        "SHA256SUMS.available": "69edf1bfb3ffb8dcd436c0ca3e9d6f6604894aa6",
+        "jobs.json": "e790df14a7e024f55a47184e3cbebca70773b343",
+        "qir-result.transcribed.json": "e89180bdef224357104249b14df9357da20a7fbc",
+    }.items():
+        data = (ARCHIVE/name).read_bytes()
+        require(hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==expected, "predecessor mismatch: "+name)
     lines=(ARCHIVE/"SHA256SUMS.available").read_text().splitlines()
     paths=[]
     for line in lines:

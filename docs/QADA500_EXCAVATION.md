@@ -34,3 +34,5 @@ All six historical weight rows reproduced in an authoring-environment Python run
 ## Evidence addendum
 
 Owner verified all six archived SHA256SUMS.available entries and ran the packaged QIR audit on 8 December at 15:20 Adelaide time, detached at da62273bb2850e659bcaac67f96eecd9e5657afb. Max residual 3.209075962780508e-16, basis order q2 q1 q0, dominant outcome 100. See [owner receipt](../research/fourth-state/evidence/2026-12-08/OWNER-REPLAY-001.md). Three original source/lock files and twelve other completed job counts remain NOT_RUN. No further paid jobs required.
+
+The dedicated QADA-500 workflow runs the focused tests in normal and optimized Python, compares two fresh FER reports byte-for-byte, and retains SHA-256 evidence. Its donor rows are NOT_RUN unless a separate local object audit is executed; it requires no remote quantum service.

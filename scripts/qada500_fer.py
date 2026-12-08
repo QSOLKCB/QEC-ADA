@@ -1,10 +1,10 @@
 """Independent, bounded packed [[5,1,3]]_4 FER reference; no donor imports."""
 import argparse
 import hashlib
-import itertools
 import json
 import math
 import random
+import re
 from fractions import Fraction
 from functools import lru_cache
 
@@ -60,8 +60,8 @@ def census():
     return result
 
 def probability(text):
-    if len(text)>40:
-        raise ValueError('probability too long')
+    if not re.fullmatch(r'(?:[0-9]{1,12}(?:\.[0-9]{1,12})?|\.[0-9]{1,12})(?:[eE][+-]?[0-9]{1,2})?|[0-9]{1,12}/[0-9]{1,13}', text):
+        raise ValueError('expected a bounded decimal, scientific notation or fraction')
     p = Fraction(text)
     if not 0 <= p <= 1 or p.denominator > 10**12:
         raise ValueError('probability must be in [0,1], denominator <= 10^12')
