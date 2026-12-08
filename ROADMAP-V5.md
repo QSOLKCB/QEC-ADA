@@ -121,3 +121,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-506 implementation candidate
 
 [Protocol](research/QADA506_PROTOCOL.md) · [Information engine guide](docs/QADA506_INFORMATION_ENGINE.md). Conditional observation fibres, exact coset census, ambiguity/refusal diagnostics, finite information counterexamples and harmonic witnesses. Qualification pending; QADA-507 prospective.
+
+## QADA-507 implementation candidate
+
+[Protocol](research/QADA507_PROTOCOL.md) · [Adaptive guide](docs/QADA507_ADAPTIVE_QUQUART.md). Native fixed-code exact joint and temporal likelihoods, bounded reference BP/OSD and same-pool controls. Candidate only; circuit-level and whole-code-family evaluation remain deferred, no decoder promotion.

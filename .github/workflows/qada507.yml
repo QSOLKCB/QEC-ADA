@@ -1,0 +1,45 @@
+name: QADA-507 adaptive ququart
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adaptive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Joint, bounded search and temporal parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada507.gpr -cargs:Ada -O2
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada507.py -v
+          mkdir -p evidence/qada507
+          args=(--native build/bin/qec_adaptive_507_cli --decoder build/bin/qec_ququart_oracle_cli)
+          python3 scripts/qada507_verify.py "${args[@]}" > evidence/qada507/adaptive.json
+          python3 -O scripts/qada507_verify.py "${args[@]}" --verify evidence/qada507/adaptive.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("evidence/qada507/adaptive.json"))
+          for k in ("status","native_rows","pool_count","max_pool_patterns","nexus_counts","temporal_counts","exact_static","sha256"):
+              print(k,r[k])
+          PY
+          (cd evidence/qada507 && sha256sum adaptive.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada507-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada507/
+          if-no-files-found: error
+          retention-days: 30
