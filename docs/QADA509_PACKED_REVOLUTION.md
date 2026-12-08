@@ -11,7 +11,7 @@ uv run --no-project python -O scripts/qada509_release.py --donor "$HOME/OPT" --o
 (cd evidence/qada509 && sha256sum *.json *.log *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
 ```
 
-Use a clean empty output directory, Python 3.11+, GNAT/GPRbuild and GNU time. The runner force-builds QADA-502 and QADA-509 with O2 and assertions. No dependencies beyond standard library. Donor option checks local Git objects only; CI and owner use it for matching semantic digests. Replay requires the same source and native binaries, reconstructs complete semantic results, and checks retained performance/package identities; it does not repeat timings. Separate fresh output directory for another timing trial. Package is source-only, not a runnable binary release.
+Use a clean empty output directory, Python 3.11+, GNAT/GPRbuild and GNU time. The runner force-builds QADA-502 and QADA-509 with O2 and assertions. No dependencies beyond standard library. Donor option checks local Git objects only; CI and owner use it for matching semantic digests. Replay requires the same source and native binaries, reconstructs complete semantic results, and checks the source archive against freshly generated Git bytes and recomputes the timing summaries from retained samples; it does not repeat timings or authenticate the measurement environment. Separate fresh output directory for another timing trial. Package is source-only, not a runnable binary release.
 
 ## Native batch interface
 

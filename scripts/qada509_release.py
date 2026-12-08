@@ -1,6 +1,6 @@
 """QADA-509 correctness-gated packed benchmark and source release candidate."""
 import argparse
-from collections import Counter
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -95,11 +95,15 @@ def check_build(out,record):
 
 def word_pair(a,b):
     return algebra.word_result(a,b)
-def word_reference(data):
+@lru_cache(maxsize=1)
+def word_table():
     # Independent GF(4) polynomial reduction on each symbol; a small byte
     # table accelerates the Python oracle without using the Ada bit planes.
-    table=bytes(sum(algebra.field_mul((a>>(2*i))&3,(b>>(2*i))&3)<<(2*i) for i in range(4))
+    return bytes(sum(algebra.field_mul((a>>(2*i))&3,(b>>(2*i))&3)<<(2*i) for i in range(4))
                 for a in range(256) for b in range(256))
+
+def word_reference(data):
+    table=word_table()
     out=bytearray()
     for a,b in struct.iter_unpack("<QQ",data):
         p=sum(table[((a>>(8*i))&255)*256+((b>>(8*i))&255)]<<(8*i) for i in range(8))
@@ -233,13 +237,33 @@ def performance(native,baseline,semantic,repeats):
             "repeats":repeats,"cases":results,"targets_exploratory_percent":[15,30,50],
             "ternary_claim":"NOT_EVALUATED","simd":"NOT_RUN","speed_gate":"NONE"}
 
-def package(out,source):
+def validate_performance(perf,sem):
+    require(perf["schema"]=="qada509.performance.v1" and perf["semantic_sha256"]==sem["sha256"],"timing binding")
+    require(perf["speed_gate"]=="NONE" and perf["ternary_claim"]=="NOT_EVALUATED" and perf["simd"]=="NOT_RUN","timing scope")
+    repeats=perf["repeats"]
+    require(type(repeats) is int and 2<=repeats<=8 and repeats%2==0,"timing repeat bound")
+    require([x["case"] for x in perf["cases"]]==["syndrome-full","syndrome-large","word-large"],"timing case inventory")
+    for case in perf["cases"]:
+        row=next(x for x in sem["cases"] if x["case"]==case["case"])
+        require(case["records"]==row["records"],"timing workload")
+        require([x["mode"] for x in case["warmup"]]==list(MODES),"warmup inventory")
+        expected=[(p,m) for p in range(repeats) for m in (MODES if p%2==0 else MODES[::-1])]
+        require([(x["pair"],x["mode"]) for x in case["trials"]]==expected,"trial order")
+        for sample in case["warmup"]+case["trials"]:
+            require(sample["output_sha256"]==row["output_sha256"],"timed output identity")
+            require(all(type(sample[k]) is int and sample[k]>=0 for k in ("setup_ns","kernel_ns","write_ns","wall_ns","rss_kib")),"timing sample range")
+            require(sample["wall_ns"]>=sample["setup_ns"]+sample["kernel_ns"]+sample["write_ns"],"timing interval inconsistency")
+        require(case["summary"]==summarize(case["trials"]),"timing summary mismatch")
+
+def package(out,source,verify=False):
     path=out/"QEC-ADA-v5-candidate.zip"
     command=("archive","--format=zip","--prefix=QEC-ADA-v5-candidate/",source["commit"])
     # Archive is sourced from Git objects, not working-tree files.
     raw=git(*command)
     require(raw==git(*command),"source package nondeterminism")
-    path.write_bytes(raw)
+    if verify:
+        require(path.read_bytes()==raw,"package is not the exact source archive")
+    else:path.write_bytes(raw)
     expected=inventory(source["commit"]);seen=set()
     with zipfile.ZipFile(path) as z:
         require(len(z.namelist())==len(set(z.namelist())),"duplicate zip entry")
@@ -253,6 +277,16 @@ def package(out,source):
     require(seen==set(expected),"package inventory")
     return {"file":path.name,"sha256":sha(raw),"bytes":len(raw),"tracked_files":len(seen),
             "kind":"offline source snapshot; not a binary release"}
+
+def candidate(out,source,sem,pack):
+    return {"schema":"qada509.release-candidate.v1","status":"PASS","source":source,
+       "semantic_sha256":sem["sha256"],"build_sha256":sha((out/"build.json").read_bytes()),
+       "performance_sha256":sha((out/"performance.json").read_bytes()),"package":pack,
+       "release_authorized":False,"production_promotion":False,"formal_proof":"NOT_RUN",
+       "gates":{"qada509_local":"PASS","full_exact_head_ci":"EXTERNAL_REVIEW_REQUIRED",
+                "owner_qualification":"REQUIRED","owner_release_approval":"REQUIRED",
+                "prior_proofs":"UNCHANGED_SCOPE","circuit_level":"NOT_RUN","whole_code_family_holdout":"NOT_RUN",
+                "provider_counts":"INCOMPLETE"}}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -271,25 +305,21 @@ def main():
         sem=correctness(native,baseline,a.donor)
         require(seal.canonical(sem)==seal.canonical(load_json(out/"semantic.json")) and
                 sem["sha256"]==r["semantic_sha256"],"semantic replay mismatch")
-        require(sha((out/r["package"]["file"]).read_bytes())==r["package"]["sha256"],"package bytes")
-        require(sha((out/"performance.json").read_bytes())==r["performance_sha256"],"performance bytes")
-        require(r["release_authorized"] is False and r["production_promotion"] is False,"unauthorized promotion")
+        pack=package(out,source,verify=True)
+        perf=load_json(out/"performance.json")
+        validate_performance(perf,sem)
+        require(seal.canonical(r)==seal.canonical(candidate(out,source,sem,pack)),"candidate receipt mismatch")
+        require(source_identity()==source,"source changed during replay")
         print("PASS: source-bound semantic replay; timing not replayed")
         return
     out.mkdir(parents=True,exist_ok=True)
     require(not any(out.iterdir()),"output directory must be empty")
     record=build(out);write_json(out/"build.json",record);check_build(out,record)
     sem=correctness(native,baseline,a.donor);write_json(out/"semantic.json",sem)
-    perf=performance(native,baseline,sem,a.repeats);write_json(out/"performance.json",perf)
+    perf=performance(native,baseline,sem,a.repeats);validate_performance(perf,sem);write_json(out/"performance.json",perf)
     pack=package(out,source)
-    r={"schema":"qada509.release-candidate.v1","status":"PASS","source":source,
-       "semantic_sha256":sem["sha256"],"build_sha256":sha((out/"build.json").read_bytes()),
-       "performance_sha256":sha((out/"performance.json").read_bytes()),"package":pack,
-       "release_authorized":False,"production_promotion":False,"formal_proof":"NOT_RUN",
-       "gates":{"qada509_local":"PASS","full_exact_head_ci":"EXTERNAL_REVIEW_REQUIRED",
-                "owner_qualification":"REQUIRED","owner_release_approval":"REQUIRED",
-                "prior_proofs":"UNCHANGED_SCOPE","circuit_level":"NOT_RUN","whole_code_family_holdout":"NOT_RUN",
-                "provider_counts":"INCOMPLETE"}}
+    require(source_identity()==source,"source changed during qualification")
+    r=candidate(out,source,sem,pack)
     write_json(out/"release-candidate.json",r)
     print(json.dumps({"status":"PASS","source":source,"semantic_sha256":sem["sha256"],"cases":len(sem["cases"]),
                      "negative_controls":sem["negative_controls"],"package":pack,
