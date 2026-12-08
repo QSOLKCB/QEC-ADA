@@ -53,7 +53,13 @@ def run(root,algebra_expected,trace_expected,census_hash):
             require(build.returncode==0,"mutant did not compile: "+name+" "+build.stderr.decode(errors="replace"))
             exe=work/"build/bin"/binary
             require(exe.is_file(),"mutant executable missing")
-            if n==501:
+            if name=="compiled_field_ring":
+                result=subprocess.run([str(exe),"inverse","gf4.v1","2"],capture_output=True,timeout=30)
+                require(result.returncode==0 and result.stdout==b" 0\n","unexpected ring substitution witness")
+                killed=result.stdout!=b" 3\n"
+                reason="GF(4) inverse of 2 must be 3, not ring-square 0"
+                observed=hashlib.sha256(result.stdout).hexdigest()
+            elif n==501:
                 result=subprocess.run([str(exe),"dump"],capture_output=True,timeout=30)
                 require(result.returncode==0,"algebra mutant did not produce transcript: "+name)
                 killed=result.stdout!=algebra_expected
