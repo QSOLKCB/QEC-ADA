@@ -20,6 +20,7 @@ import qada504_verify as seal
 import qada505_verify as acoustic
 import qada506_verify as info
 import qada507_verify as adaptive
+import qada508_mutate as compiled
 
 ROOT=Path(__file__).resolve().parents[1]
 ARCHIVE=archive.ARCHIVE
@@ -357,8 +358,24 @@ def run(path,*args,input=None,ok=True):
 
 def compiler_audit(dirs,expected):
     # Actual executable outputs, not compiler-option labels as proof.
+    require(sorted(label for label,_ in dirs)==["O0","O2"],"exact build labels required")
+    roots=[root.resolve().parent for _,root in dirs]
+    require(roots[0]==roots[1],"build manifest directory mismatch")
+    manifest=json.loads((roots[0]/"build.json").read_text())
     transcripts={}
     for label,root in dirs:
+        expected_names={"qec_four_state_cli","qec_ququart_oracle_cli","qec_nexus_503_cli",
+                        "qec_switch_504_cli","qec_harmonic_505_cli","qec_information_506_cli","qec_adaptive_507_cli"}
+        entries=manifest["builds"][label]
+        require(set(entries)==expected_names,"build manifest inventory")
+        for name,entry in entries.items():
+            cmd=entry["command"]
+            require(cmd[-2:]==["-cargs:Ada","-"+label] and cmd[:4]==["gprbuild","-f","-p","-P"],"build command identity")
+            path=root/name
+            require(path.is_file() and not path.is_symlink() and path.stat().st_size==entry["bytes"] and
+                    digest(path.read_bytes())==entry["sha256"],"executable identity mismatch")
+            log=root/(Path(cmd[4]).stem+".log")
+            require(digest(log.read_bytes())==entry["log_sha256"],"build log identity mismatch")
         require(label not in transcripts,"duplicate build label")
         b=lambda name:root/name
         actual=run(b("qec_four_state_cli"),"dump")
@@ -404,6 +421,8 @@ def report(dirs,donor=None):
     old=archive.archive()
     cir=circuit_audit();expected,al=algebra_audit()
     mutations=cir.pop("mutations")+al+logical_audit()+receipt_audit()
+    trace="".join("".join(map(str,r))+"\n" for r in nexus.trace(2,4,7,0,1)).encode()
+    mutations+=compiled.run(ROOT,expected.encode(),trace,"55a1b2792b225294e363c31f5447b8cea45eacc1492ce9a3a080c1fa0aefba0b")
     require(len({m["id"] for m in mutations})==len(mutations),"duplicate mutation")
     jobs=json.loads((ARCHIVE/"jobs.json").read_text())["jobs"]
     job_rows=[{"job_id":j["job_id"],"submission":"OWNER_REPORTED_JOB_ID",
