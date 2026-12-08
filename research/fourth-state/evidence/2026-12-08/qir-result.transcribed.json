@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETED",
+  "cost": "0",
+  "timeStamps": {
+    "createdAt": "2026-12-08T04:21:04Z",
+    "endedAt": "2026-12-08T04:21:04Z",
+    "executionDuration": 47
+  },
+  "resultData": {
+    "measurementCounts": {
+      "100": 1000
+    },
+    "seed": null
+  }
+}

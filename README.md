@@ -22,7 +22,7 @@
 [![OPT-002](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt002.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt002.yml)
 [![Scoped SPARK proof](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/proof.yml/badge.svg)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/proof.yml)
 
-[**Getting started**](GETTING_STARTED.md) · [**v4.0.0 release notes**](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0) · [**Documentation**](docs/README.md) · [**Generation IV roadmap**](ROADMAP-V4.md) · [**Research catalogue**](research/mine/README.md)
+[**Getting started**](GETTING_STARTED.md) · [**v4.0.0 release notes**](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0) · [**Documentation**](docs/README.md) · [**Generation IV roadmap**](ROADMAP-V4.md) · [**Generation V roadmap (proposed)**](ROADMAP-V5.md) · [**Research catalogue**](research/mine/README.md)
 
 The seven execution badges track main. The separate SPARK badge tracks the
 latest applicable proof workflow (relevant PRs or manual dispatch), not
