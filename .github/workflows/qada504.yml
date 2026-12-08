@@ -1,0 +1,53 @@
+name: QADA-504 switching engine
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  switching:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/QEC
+          ref: c514a4ecd2a9bd815558010e1b3f7821f3bce588
+          path: .donor-qec504
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Full transport differential, fault controls and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada504.gpr -cargs:Ada -O2
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada504.py -v
+          python3 -O -m unittest discover -s tests -p test_qada504.py -v
+          mkdir -p evidence/qada504
+          args=(--native build/bin/qec_switch_504_cli --decoder build/bin/qec_ququart_oracle_cli --donor .donor-qec504)
+          python3 scripts/qada504_verify.py "${args[@]}" > evidence/qada504/switching.json
+          python3 -O scripts/qada504_verify.py "${args[@]}" --verify evidence/qada504/switching.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("evidence/qada504/switching.json"))
+          print({k:v for k,v in r.items() if k not in ("batches","readout_evaluator","donor_objects")})
+          PY
+          (cd evidence/qada504 && sha256sum switching.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain complete transport receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada504-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada504/
+          if-no-files-found: error
+          retention-days: 30
