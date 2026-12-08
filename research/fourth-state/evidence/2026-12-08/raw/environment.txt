@@ -1,0 +1,31 @@
+
+QuTiP: Quantum Toolbox in Python
+================================
+Copyright (c) QuTiP team 2011 and later.
+Current admin team: Alexander Pitchford, Nathan Shammah, Shahnawaz Ahmed, Neill Lambert, Eric Giguère, Boxi Li, Simon Cross, Asier Galicia, Paul Menczel, and Patrick Hopf.
+Board members: Daniel Burgarth, Robert Johansson, Anton F. Kockum, Franco Nori and Will Zeng.
+Original developers: R. J. Johansson & P. D. Nation.
+Previous lead developers: Chris Granade & A. Grimsmo.
+Currently developed through wide collaboration. See https://github.com/qutip for details.
+
+QuTiP Version:      5.3.1
+Numpy Version:      2.5.5
+Scipy Version:      1.18.1
+Cython Version:     None
+Matplotlib Version: 3.11.2
+Python Version:     3.13.14
+Number of CPUs:     32
+BLAS Info:          scipy-openblas
+INTEL MKL Ext:      None
+Platform Info:      Linux (x86_64)
+Installation path:  /home/trent/QEC-QUQUART-LAB/.venv/lib/python3.13/site-packages/qutip
+
+Installed QuTiP family packages
+-------------------------------
+
+No QuTiP family packages installed.
+
+================================================================================
+Please cite QuTiP in your publication.
+================================================================================
+For your convenience a bibtex reference can be easily generated using `qutip.cite()`

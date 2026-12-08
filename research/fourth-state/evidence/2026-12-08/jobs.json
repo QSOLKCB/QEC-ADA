@@ -1,0 +1,196 @@
+{
+  "schema": "qada.fourth-state.owner-transcription.v1",
+  "date": "2026-12-08",
+  "source": "owner chat metadata; no provider API retrieval",
+  "jobs": [
+    {
+      "job_id": "qbraid:qbraid:sim:gpu-tn-d525-qjob-6b177eaa844ff531c8b8a720",
+      "circuit": "QTIP-QBRAID-001",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 1490,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:21:14+10:30",
+      "ended_local": "2026-12-08T14:21:15+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "rigetti:rigetti:qpu:cepheus-1-108q-d525-qjob-6b177ebb844ff531c8b8a73b",
+      "circuit": "QTIP-QBRAID-001",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 216,
+      "cost_credits": 43.38,
+      "created_local": "2026-12-08T14:21:27+10:30",
+      "ended_local": "2026-12-08T14:21:28+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "rigetti:rigetti:qpu:cepheus-1-108q-d525-qjob-6b177f9139f175cf75c673e4",
+      "circuit": "QTIP-QBRAID-002",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 218,
+      "cost_credits": 43.62,
+      "created_local": "2026-12-08T14:25:02+10:30",
+      "ended_local": "2026-12-08T14:28:04+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "aws:aws:sim:sv1-d525-qjob-6b17805f844ff531c8b8a9a1",
+      "circuit": "QTIP-QBRAID-002",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 3,
+      "cost_credits": 0.38,
+      "created_local": "2026-12-08T14:28:25+10:30",
+      "ended_local": "2026-12-08T14:28:26+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "qbraid:qbraid:sim:gpu-sv-d525-qjob-6b17809d844ff531c8b8a9b9",
+      "circuit": "QTIP-QBRAID-002",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 1100,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:29:27+10:30",
+      "ended_local": "2026-12-08T14:29:28+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "ionq:ionq:sim:simulator-d525-qjob-6b1780bf844ff531c8b8a9bf",
+      "circuit": "QTIP-QBRAID-002",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 124,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:29:59+10:30",
+      "ended_local": "2026-12-08T14:30:11+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "qbraid:qbraid:sim:gpu-sv-d525-qjob-6b17829a844ff531c8b8aa9c",
+      "circuit": "QTIP-QBRAID-003",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 1200,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:37:56+10:30",
+      "ended_local": "2026-12-08T14:37:57+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "qbraid:qbraid:sim:gpu-tn-d525-qjob-6b178281844ff531c8b8aa8c",
+      "circuit": "QTIP-QBRAID-003",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 1610,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:37:30+10:30",
+      "ended_local": "2026-12-08T14:37:32+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "openquantum:iqm:qpu:emerald-d525-qjob-6b1782ae844ff531c8b8aac9",
+      "circuit": null,
+      "status": "FAILED",
+      "requested_shots": 1000,
+      "reported_duration_ms": null,
+      "cost_credits": null,
+      "created_local": "2026-12-08T14:38:14+10:30",
+      "ended_local": "2026-12-08T14:38:14+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "openquantum:aqt:qpu:ibex-q1-d525-qjob-6b178386844ff531c8b8abff",
+      "circuit": null,
+      "status": "FAILED",
+      "requested_shots": 1000,
+      "reported_duration_ms": null,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:41:50+10:30",
+      "ended_local": "2026-12-08T14:41:50+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "openquantum:ionq:qpu:forte-1-d525-qjob-6b17839c844ff531c8b8ac3d",
+      "circuit": null,
+      "status": "FAILED",
+      "requested_shots": 1000,
+      "reported_duration_ms": null,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:42:12+10:30",
+      "ended_local": "2026-12-08T14:42:12+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "openquantum:ionq:qpu:forte-enterprise-d525-qjob-6b1783f147304e1363f53485",
+      "circuit": null,
+      "status": "FAILED",
+      "requested_shots": 1000,
+      "reported_duration_ms": null,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:43:37+10:30",
+      "ended_local": "2026-12-08T14:43:37+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "aws:aws:sim:dm1-d525-qjob-6b1783da844ff531c8b8ad1e",
+      "circuit": "QTIP-QBRAID-004",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 52,
+      "cost_credits": 0.38,
+      "created_local": "2026-12-08T14:43:25+10:30",
+      "ended_local": "2026-12-08T14:45:07+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "aws:aws:sim:sv1-d525-qjob-6b178580844ff531c8b8ae2e",
+      "circuit": "QTIP-QBRAID-005",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 4,
+      "cost_credits": 0.38,
+      "created_local": "2026-12-08T14:50:18+10:30",
+      "ended_local": "2026-12-08T14:50:19+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "aws:aws:sim:dm1-d525-qjob-6b178587844ff531c8b8ae3d",
+      "circuit": "QTIP-QBRAID-005",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 5,
+      "cost_credits": 0.38,
+      "created_local": "2026-12-08T14:50:24+10:30",
+      "ended_local": "2026-12-08T14:50:25+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "qbraid:qbraid:sim:gpu-tn-d525-qjob-6b178598844ff531c8b8ae4e",
+      "circuit": "QTIP-QBRAID-005",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 1590,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:50:41+10:30",
+      "ended_local": "2026-12-08T14:50:43+10:30",
+      "measurement_counts": null
+    },
+    {
+      "job_id": "qbraid:qbraid:sim:qir-sv-d525-qjob-6b1785ae844ff531c8b8ae55",
+      "circuit": "QTIP-QBRAID-005",
+      "status": "COMPLETED",
+      "requested_shots": 1000,
+      "reported_duration_ms": 47,
+      "cost_credits": 0,
+      "created_local": "2026-12-08T14:51:04+10:30",
+      "ended_local": "2026-12-08T14:51:04+10:30",
+      "measurement_counts": {
+        "100": 1000
+      }
+    }
+  ]
+}

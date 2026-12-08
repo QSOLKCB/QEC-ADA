@@ -1,0 +1,33 @@
+PASS: X unitary
+PASS: Z unitary
+PASS: X^4 = I
+PASS: Z^4 = I
+PASS: ZX = iXZ
+PASS: Native Weyl basis orthogonality
+PASS: Packed Pauli basis orthogonality
+PASS: Native X is not a packed Pauli
+
+QuTiP version: 5.3.1
+Hilbert dimension: 4
+Native Weyl operators: 16
+Packed Pauli operators: 16
+Maximum normalised overlap: 0.5
+PASS: Native channel CPTP at p=0.0
+PASS: Packed channel CPTP at p=0.0
+PASS: Depolarising equivalence at p=0.0
+PASS: Native channel CPTP at p=0.001
+PASS: Packed channel CPTP at p=0.001
+PASS: Depolarising equivalence at p=0.001
+PASS: Native channel CPTP at p=0.01
+PASS: Packed channel CPTP at p=0.01
+PASS: Depolarising equivalence at p=0.01
+PASS: Native channel CPTP at p=0.1
+PASS: Packed channel CPTP at p=0.1
+PASS: Depolarising equivalence at p=0.1
+PASS: Native channel CPTP at p=0.5
+PASS: Packed channel CPTP at p=0.5
+PASS: Depolarising equivalence at p=0.5
+PASS: Native channel CPTP at p=1.0
+PASS: Packed channel CPTP at p=1.0
+PASS: Depolarising equivalence at p=1.0
+PASS: Structured channels are distinguishable

@@ -1,0 +1,115 @@
+PASS: X unitary
+PASS: Z unitary
+PASS: X^4 = I
+PASS: Z^4 = I
+PASS: ZX = iXZ
+PASS: Native Weyl basis orthogonality
+PASS: Packed Pauli basis orthogonality
+PASS: Native X is not a packed Pauli
+
+QuTiP version: 5.3.1
+Hilbert dimension: 4
+Native Weyl operators: 16
+Packed Pauli operators: 16
+Maximum normalised overlap: 0.5
+PASS: Native channel CPTP at p=0.0
+PASS: Packed channel CPTP at p=0.0
+PASS: Depolarising equivalence at p=0.0
+PASS: Native channel CPTP at p=0.001
+PASS: Packed channel CPTP at p=0.001
+PASS: Depolarising equivalence at p=0.001
+PASS: Native channel CPTP at p=0.01
+PASS: Packed channel CPTP at p=0.01
+PASS: Depolarising equivalence at p=0.01
+PASS: Native channel CPTP at p=0.1
+PASS: Packed channel CPTP at p=0.1
+PASS: Depolarising equivalence at p=0.1
+PASS: Native channel CPTP at p=0.5
+PASS: Packed channel CPTP at p=0.5
+PASS: Depolarising equivalence at p=0.5
+PASS: Native channel CPTP at p=1.0
+PASS: Packed channel CPTP at p=1.0
+PASS: Depolarising equivalence at p=1.0
+PASS: Structured channels are distinguishable
+
+=== QTIP-002: GF(4) DISPLACEMENTS ===
+PASS: Trace belongs to GF(2)
+PASS: Trace is additive
+PASS: All GF(4) displacements are unitary
+PASS: GF(4) commutation relation
+PASS: GF(4) operator orthogonality
+PASS: GF(4) and packed Pauli bijection
+PASS: GF(4) and cyclic Weyl bases differ
+
+GF(4) to packed Pauli mapping:
+X(0) Z(0) -> II
+X(0) Z(1) -> ZI
+X(0) Z(2) -> ZZ
+X(0) Z(3) -> IZ
+X(1) Z(0) -> IX
+X(1) Z(1) -> ZX
+X(1) Z(2) -> ZY
+X(1) Z(3) -> IY
+X(2) Z(0) -> XI
+X(2) Z(1) -> YI
+X(2) Z(2) -> YZ
+X(2) Z(3) -> XZ
+X(3) Z(0) -> XX
+X(3) Z(1) -> YX
+X(3) Z(2) -> YY
+X(3) Z(3) -> XY
+
+Shared GF(4)/packed operators: 16
+Shared GF(4)/cyclic operators: 4
+
+GF(4) / packed overlap matrix:
+[[1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1.]
+ [0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0.]
+ [0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0. 0. 0.]]
+
+GF(4) / cyclic overlap matrix:
+[[1.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    0.
+  0.    0.    0.    0.   ]
+ [0.    0.707 0.    0.707 0.    0.    0.    0.    0.    0.    0.    0.
+  0.    0.    0.    0.   ]
+ [0.    0.707 0.    0.707 0.    0.    0.    0.    0.    0.    0.    0.
+  0.    0.    0.    0.   ]
+ [0.    0.    1.    0.    0.    0.    0.    0.    0.    0.    0.    0.
+  0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.    0.
+  0.5   0.    0.5   0.   ]
+ [0.    0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.
+  0.    0.5   0.    0.5  ]
+ [0.    0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.
+  0.    0.5   0.    0.5  ]
+ [0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.    0.
+  0.5   0.    0.5   0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    1.    0.    0.    0.
+  0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.707 0.    0.707
+  0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.707 0.    0.707
+  0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.    0.    0.    0.    0.    0.    1.    0.
+  0.    0.    0.    0.   ]
+ [0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.    0.
+  0.5   0.    0.5   0.   ]
+ [0.    0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.
+  0.    0.5   0.    0.5  ]
+ [0.    0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.
+  0.    0.5   0.    0.5  ]
+ [0.    0.    0.    0.    0.5   0.    0.5   0.    0.    0.    0.    0.
+  0.5   0.    0.5   0.   ]]
