@@ -23,3 +23,7 @@ Open http://127.0.0.1:8765/gui/qada505/ . No runtime external dependencies or ne
 ## QADA-504 owner receipt (transcribed)
 
 PR #55 merged at 1a7697b902c6930ca65ad7943ea97eb135d87772. Owner tested df2331a3d1fd6f8b3b1a438d9d3fd452b8d5a106, tree cdd283f6c3c057aa253f03d1155ca0998b8e039f, 174 batches, 4110 requests, 1943 delivered, all ten outcome classes, 14 native malformed controls, seven tests, complete replay and three owner-verified hashes. Canonical receipt 1370efc28a185489c185dde6c7feca1f7f2ef205c8284d68dd4b1a7b1a6555c0 matches prior CI. Nonblocking request-array warning retained; prior source not changed. Raw owner JSON not supplied; no new independent hash verification.
+
+## Optional browser acceptance
+
+With an existing Playwright Python environment and Chromium installed, run `uv run --no-project --with playwright==1.62.1 python scripts/qada505_browser.py --receipt evidence/qada505/observer.json`. The browser uses a loopback-only HTTP server and blocks external requests. If using an existing system Chromium, pass `--executable /path/to/chromium`. This lane is optional and separate from native CI; do not claim browser acceptance until it runs successfully.
