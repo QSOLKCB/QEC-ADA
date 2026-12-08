@@ -1,0 +1,43 @@
+name: QADA-509 packed revolution
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packed-release-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/OPT
+          ref: 130eb90c1889d89bab19df27b3afd68e5f06796c
+          path: .donor-opt509
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild time
+      - name: Exact parity before alternating A/B trials and source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_qada509.py -v
+          python3 scripts/qada509_release.py --donor .donor-opt509 --output evidence/qada509
+          python3 -O scripts/qada509_release.py --donor .donor-opt509 --output evidence/qada509 --verify
+          (cd evidence/qada509 && sha256sum *.json *.log *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain qualification and offline candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada509-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada509/
+          if-no-files-found: error
+          retention-days: 30
