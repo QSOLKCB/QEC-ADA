@@ -1,0 +1,61 @@
+name: QADA-506 information engine
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  information:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/UFT-ID-3.0
+          ref: b7f51590985e60920c8b09fc9238b8aec6cfa3bc
+          path: .donors/UFT-ID-3.0
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/HERESY-SOFA
+          ref: 13d0b4330e949d3c8841607d3f2eb250cf7f6dea
+          path: .donors/HERESY-SOFA
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Finite witnesses, native fibre parity and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada506.gpr -cargs:Ada -O2
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2
+          gprbuild -p -P qada505.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada506.py -v
+          python3 -O -m unittest discover -s tests -p test_qada506.py -v
+          mkdir -p evidence/qada506
+          args=(--native build/bin/qec_information_506_cli --decoder build/bin/qec_ququart_oracle_cli --harmonic build/bin/qec_harmonic_505_cli --donor-root .donors)
+          python3 scripts/qada506_verify.py "${args[@]}" > evidence/qada506/information.json
+          python3 -O scripts/qada506_verify.py "${args[@]}" --verify evidence/qada506/information.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("evidence/qada506/information.json"))
+          print({k:v for k,v in r.items() if k not in ("fibre_rows","information","intersection_rows","harmonic","finite_witnesses","donor_objects")})
+          print("full syndrome:", [(x["domain"],x["states"],x["unique_coset_fibres"],x["eligible_fibres"]) for x in r["information"] if x["mask"]==255])
+          PY
+          (cd evidence/qada506 && sha256sum information.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain exact evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada506-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada506/
+          if-no-files-found: error
+          retention-days: 30

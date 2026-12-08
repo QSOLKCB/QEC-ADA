@@ -117,3 +117,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-505 implementation candidate
 
 [Protocol](research/QADA505_PROTOCOL.md) · [Harmonic observer guide](docs/QADA505_HARMONIC_OBSERVER.md). Native PCM receiver, independent replay and offline viewer; qualification pending. QADA-506 prospective.
+
+## QADA-506 implementation candidate
+
+[Protocol](research/QADA506_PROTOCOL.md) · [Information engine guide](docs/QADA506_INFORMATION_ENGINE.md). Conditional observation fibres, exact coset census, ambiguity/refusal diagnostics, finite information counterexamples and harmonic witnesses. Qualification pending; QADA-507 prospective.
