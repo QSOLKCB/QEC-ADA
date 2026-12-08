@@ -33,15 +33,15 @@ class SwitchTests(unittest.TestCase):
         for rows in ([[0,0,0,0,True,0]],[[1,0,0,0,0,0],[0,0,0,0,0,0]],[[0,0,0,0,256,0]],[]):
             with self.assertRaises(ValueError): v.validate(batch(rows=rows))
     def test_rehashed_forgery(self):
-        # Small local receipt witness; full replay is exercised by CI.
-        b=batch()
-        r=v.simulate(b)
+        r=v.make_report()
         forged=copy.deepcopy(r)
-        forged["admission"][0]["status"]="drop"
+        item=forged["batches"][0]
+        item["admission"][0]["status"]="drop"
+        item["sha256"]=v.sha({k:x for k,x in item.items() if k!="sha256"})
         forged["sha256"]=v.sha({k:x for k,x in forged.items() if k!="sha256"})
-        self.assertNotEqual(v.canonical(forged),v.canonical(v.simulate(b)))
+        with self.assertRaises(ValueError): v.verify_report(forged)
     def test_corpus(self):
         report=v.make_report()
         self.assertEqual(report["native"],"NOT_RUN")
-        self.assertEqual(report["batch_count"],168)
-        self.assertEqual(report["request_count"],3990)
+        self.assertEqual(report["batch_count"],174)
+        self.assertEqual(report["request_count"],4110)

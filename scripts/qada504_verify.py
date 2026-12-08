@@ -194,6 +194,13 @@ def simulate(batch,native=None):
             "admission":receive(batch,alloc,wire)}
     return {**result,"sha256":sha(result)}
 
+def readout_cases():
+    _,synd,_,_,_=qec.model()
+    for p in (0,1,3,1026,2**20-1):
+        true=synd[p&1023]+16*synd[p>>10]
+        for mask in (0,1,128,255):
+            yield p,true,mask,true^mask
+
 def campaign():
     """Prespecified bounded coverage: every byte, all fault classes and pressure."""
     for m,mode in enumerate(MODES):
@@ -215,19 +222,53 @@ def campaign():
                    "requests":[[tick,rng.randrange(4),rng.randrange(4),rng.randrange(2),
                                 rng.randrange(256),rng.randrange(7)] for tick in ticks]}
 
-def readout_demo(decoder):
+        # Real measured syndrome bytes, isolated from the evaluator's planted truth.
+        yield {"mode":mode,"epoch":m*100+50,"capacity":2,"ttl":16,
+               "requests":[[8*i,i%4,i%4,int(mask!=0),measured,0]
+                           for i,(_,_,mask,measured) in enumerate(readout_cases())]}
+
+def readout_demo(decoder,batches):
     # Truth only in this separate evaluator; transport sees measured bytes.
-    _,synd,_,_,expected=qec.model()
-    if decoder is not None:
-        require(qec.native_table(decoder)==expected,"decoder table drift")
+    _,_,_,_,expected=qec.model()
+    table=qec.native_table(decoder) if decoder is not None else expected
+    require(table==expected,"decoder table drift")
     result=[]
-    for p in (0,1,3,1026,2**20-1):
-        true=synd[p&1023]+16*synd[p>>10]
-        for mask in (0,1,128,255):
-            measured=true^mask
-            result.append({"pattern_evaluator_only":p,"ideal_syndrome":true,"readout_mask":mask,
-                           "measured_syndrome":measured,"decoder_decision":expected.get(measured)})
+    for batch in batches:
+        if batch["input"]["epoch"]%100!=50: continue
+        for (p,true,mask,measured),admission in zip(readout_cases(),batch["admission"]):
+            require(admission["status"]=="delivered","readout transport refused")
+            received=int(admission["envelope"]["syndrome_hex"],16)
+            require(received==measured and admission["observations"][0][6]==measured,"readout byte changed")
+            require(admission["envelope"]["readout"]==("imperfect" if mask else "ideal"),"readout identity changed")
+            result.append({"mode":batch["input"]["mode"],"pattern_evaluator_only":p,
+                           "ideal_syndrome":true,"readout_mask":mask,"measured_syndrome":measured,
+                           "received_syndrome":received,"decoder_decision":table.get(received)})
+    require(len(result)==120,"readout coverage")
     return result
+
+def native_negatives(native):
+    if native is None: return {"status":"NOT_RUN","cases":0}
+    cases=[
+        "6 0 1 2 16\n0 0 0 0 0 0\n",
+        "0 0 0 2 16\n",
+        "0 0 65 2 16\n",
+        "0 0 1 5 16\n0 0 0 0 0 0\n",
+        "0 0 1 2 0\n0 0 0 0 0 0\n",
+        "0 0 1 2 16\n0 0 0 0 256 0\n",
+        "0 0 1 2 16\n0 4 0 0 0 0\n",
+        "0 0 1 2 16\n0 0 0 0 0 7\n",
+        "0 0 1 2 16\n0 0 0 0 00 0\n",
+        "0 0 1 2 16\n0 0 0 0 -1 0\n",
+        "0 0 2 2 16\n1 0 0 0 0 0\n0 0 0 0 0 0\n",
+        "0 0 1 2 16\n0 0 0 0 0 0\nextra\n",
+        "0 0 1 2 16\n",
+        "0 0 1 2 16\n0 0 0 0 0 0 "+("1"*200)+"\n",
+    ]
+    for case in cases:
+        p=subprocess.run([str(Path(native).resolve())],input=case,text=True,
+                         capture_output=True,timeout=10,check=False)
+        require(p.returncode!=0 and not p.stdout,"native malformed input admitted")
+    return {"status":"PASS","cases":len(cases)}
 
 def make_report(native=None,decoder=None,donor=None):
     batches=[simulate(b,native) for b in campaign()]
@@ -242,7 +283,8 @@ def make_report(native=None,decoder=None,donor=None):
             require(all(r["status"]=="delivered" for r in b["admission"]),"clean byte coverage")
     result={"schema":"qada504.transport.v1","status":"PASS","batches":batches,"batch_count":len(batches),
             "request_count":sum(len(b["admission"]) for b in batches),"counts":counts,
-            "outcomes":dict(sorted(all_counts.items())),"readout_evaluator":readout_demo(decoder),
+            "outcomes":dict(sorted(all_counts.items())),"readout_evaluator":readout_demo(decoder,batches),
+            "native_negative_controls":native_negatives(native),
             "native":"PASS" if native is not None else "NOT_RUN",
             "decoder_table":"PASS" if decoder is not None else "NOT_RUN",
             "donor_objects":qada500_audit.verify_row(PIN,donor) if donor is not None else None,
@@ -262,7 +304,13 @@ def main():
     args=p.parse_args()
     if args.verify:
         require(args.verify.stat().st_size<=32*1024*1024,"oversize receipt")
-        verify_report(json.loads(args.verify.read_text()),args.native,args.decoder,args.donor)
+        def unique(pairs):
+            out={}
+            for k,v in pairs:
+                require(k not in out,"duplicate receipt key")
+                out[k]=v
+            return out
+        verify_report(json.loads(args.verify.read_text(),object_pairs_hook=unique),args.native,args.decoder,args.donor)
         print("PASS: complete receipt replay")
     else:
         print(json.dumps(make_report(args.native,args.decoder,args.donor),sort_keys=True,indent=2,allow_nan=False))

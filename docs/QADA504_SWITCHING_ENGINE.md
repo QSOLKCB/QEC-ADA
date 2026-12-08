@@ -18,7 +18,7 @@ Native stdin example (mode 5 packet, epoch 504, two requests, queue bound 2, TTL
 ```sh
 printf '5 504 2 2 16\n0 0 0 0 17 0\n4 0 0 1 33 0\n' | ./build/bin/qec_switch_504_cli
 ```
-Rows A: request ID, allocation status (0 reserved, 1 busy, 2 queue full, 3 deadline), start, finish, route, resource mask; W: request ID, epoch, source, destination, observation kind, arrival tick, byte. Refusal uses -1 for start/finish/route and zero mask. These are logical ticks, not time measurements. Use the Python verifier for admission, receipt and continuity; raw wire delivery is not verified observation admission. Donor option checks local Git objects only; omit it for an offline synthetic run without donor objects. All prior source and evidence preserved; no proof discharge.
+Rows A: request ID, allocation status (0 reserved, 1 busy, 2 queue full, 3 deadline), start, finish, route, resource mask; W: request ID, epoch, source, destination, observation kind, arrival tick, byte. Refusal uses -1 for start/finish/route and zero mask. These are logical ticks, not time measurements. Use the Python verifier for admission, receipt and continuity; raw wire delivery is not verified observation admission. The six clean readout batches transport actual QADA-502 ideal and intentionally perturbed syndrome bytes. The separate evaluator verifies all 120 byte and kind identities before consulting the native decoder table; no planted truth enters transport. The 14 malformed native inputs and a rehashed full-receipt forgery are rejection controls. Donor option checks local Git objects only; omit it for an offline synthetic run without donor objects. All prior source and evidence preserved; no proof discharge.
 
 ## QADA-503 owner qualification (transcribed)
 
