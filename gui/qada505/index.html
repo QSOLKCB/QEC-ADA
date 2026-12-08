@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>QADA-505 · Harmonic Observer</title><link rel="stylesheet" href="observer.css"></head>
+<body><main><h1>THE HARMONIC OBSERVER</h1><p>Offline research viewer · classical synthetic PCM · no physical measurement or decoder authority</p>
+<section><h2>Four-state operator</h2><label>Model <select id="model"><option value="gf4">GF(4)</option><option value="cyclic">Cyclic Z4</option><option value="pauli">Packed Pauli</option></select></label>
+<label>X <input id="x" type="number" min="0" max="3" value="1"></label><label>Z <input id="z" type="number" min="0" max="3" value="1"></label><pre id="matrix"></pre></section>
+<section><h2>Exact FER reference</h2><label>Per-site probability (millionths) <input id="p" type="number" min="0" max="1000000" value="10000"></label><pre id="fer"></pre></section>
+<section><h2>Local evidence inspection</h2><p>Import QADA-505 observer, QADA-503 history, QADA-502 exact or QADA-504 transport JSON. Display only: run the repository replay verifier to qualify evidence. No uploaded file is executed.</p>
+<input id="file" type="file" accept=".json,application/json"><p id="status" role="status"></p><label>Record <input id="index" type="number" min="0" max="0" value="0"></label><canvas id="wave" width="960" height="240" aria-label="Original, noisy and filtered PCM waveform"></canvas><pre id="details"></pre></section></main><script src="observer.js"></script></body></html>

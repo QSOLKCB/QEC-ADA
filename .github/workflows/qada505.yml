@@ -1,0 +1,66 @@
+name: QADA-505 harmonic observer
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/QEC
+          ref: 178077246e615bbada8589d0637ac75157cdc2f0
+          path: .donors/QEC
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/SONIFICATION
+          ref: 2ca65c6540d7051a77ed571b83f5a9df453094ec
+          path: .donors/SONIFICATION
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/SPECTRAL
+          ref: 9287041aebf93b7d33a5bea0a138c7f79024c596
+          path: .donors/SPECTRAL
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Exact PCM differential and observation replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada505.gpr -cargs:Ada -O2
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada505.py -v
+          python3 -O -m unittest discover -s tests -p test_qada505.py -v
+          mkdir -p evidence/qada505
+          args=(--native build/bin/qec_harmonic_505_cli --decoder build/bin/qec_ququart_oracle_cli --donor-root .donors)
+          python3 scripts/qada505_verify.py "${args[@]}" --wav-dir evidence/qada505/wav > evidence/qada505/observer.json
+          python3 -O scripts/qada505_verify.py "${args[@]}" --verify evidence/qada505/observer.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("evidence/qada505/observer.json"))
+          print({k:v for k,v in r.items() if k!="rows"})
+          PY
+          (cd evidence/qada505 && sha256sum observer.json wav/*.wav > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain observation evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada505-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada505/
+          if-no-files-found: error
+          retention-days: 30

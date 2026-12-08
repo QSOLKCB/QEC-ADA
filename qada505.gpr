@@ -1,0 +1,10 @@
+project Qada505 is
+   for Source_Dirs use ("dec");
+   for Source_Files use ("qec_harmonic_505_cli.adb");
+   for Main use ("qec_harmonic_505_cli.adb");
+   for Object_Dir use "build/qada505-obj";
+   for Exec_Dir use "build/bin";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata", "-gnatwa");
+   end Compiler;
+end Qada505;
