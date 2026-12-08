@@ -1,0 +1,311 @@
+{
+  "schema": "qada500.discovery.v1",
+  "scope": "static anchors only; not execution closure or reuse grant",
+  "entries": [
+    {
+      "repository": "QEC",
+      "ref": "v166.3",
+      "commit": "8183ff8a8455667fc552fe7a28961fde0b6f5cab",
+      "tree": "d87c2094da8cc38955a3dc573bcb6e33d17d65d6",
+      "license": "CC-BY-4.0",
+      "files": {
+        "LICENSE": "a8b518fe8e41aec1f620b114047ccf2d7ecf89f5",
+        "src/qec/analysis/decoder_optimization_contracts.py": "5a6f274f27ec4e1ce311425a1d023fdcac31da03"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v167.0",
+      "commit": "f136075d75d9019c5a28f086396b926e66dca71e",
+      "tree": "aacff635d9d4186992d3d208d639eccbc121d530",
+      "license": "CC-BY-4.0",
+      "files": {
+        "LICENSE": "a8b518fe8e41aec1f620b114047ccf2d7ecf89f5",
+        "src/qec/sonify/events.py": "dee2fd31aaeadfb5c70ad618f1d19a24bbf51424"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v169.6.9",
+      "commit": "78a6b808229ef44ef2ec905606870b768686c3c4",
+      "tree": "4e093047079d58bf33cf0932f34ea868c0522e6e",
+      "license": "CC-BY-4.0",
+      "files": {
+        "LICENSE": "a8b518fe8e41aec1f620b114047ccf2d7ecf89f5",
+        "src/qec/decoder/qutrit/gf3.py": "abf227cdbae4ce7574eaa53fcab838cf5cc9ad62",
+        "src/qec/decoder/qutrit/stabilizer.py": "38556b49b68a652cf907f09661270d712ec37b27",
+        "src/qec/decoder/qutrit/exact.py": "0f9c4bf25f458670cd82f3a05be495e6f381bd2f"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v170.0.0",
+      "commit": "157563b804e283012cc83ca6467a7cf19038ded8",
+      "tree": "009ff32f03b110ec00337c0eef1ac91236d36147",
+      "license": "CC-BY-4.0",
+      "files": {
+        "LICENSE": "a8b518fe8e41aec1f620b114047ccf2d7ecf89f5",
+        "src/qec/decoder/ququart/codes.py": "c0f8ca7f371f77878e40114699e3e1670af65656",
+        "src/qec/decoder/ququart/exact.py": "b08388d0e58af7e85c74c0def31982e0e1690fba",
+        "src/qec/decoder/ququart/packed.py": "e857376667dd3a7608b3150225d37ebec4bb9bcb",
+        "src/qec/decoder/ququart/gates.py": "e8e138ca781d5cb984059ff8fc61c166a868cf1b",
+        "src/qec/decoder/ququart/gf2.py": "cfd33685e1e6c3b867bedb44f88fd91b06d1c1f1",
+        "src/qec/decoder/ququart/syndrome.py": "a6b564205eab065b5db150d666f908d142e775e9",
+        "src/qec/decoder/ququart/__init__.py": "c3e51c4a3c97da77fd927dfec10a3d0d581c700f",
+        "src/qec/decoder/ququart/cycle.py": "db186511d1eac2031e1e884bfc034dc33ec944e3",
+        "src/qec/decoder/ququart/demo.py": "762e8fb1d6bab14d69a4a7649e3349a1fbc494bc",
+        "src/qec/sonify/ququart_harmonics.py": "a6f97d6074e9f735ac6f73b0c321001b452a066c",
+        "docs/QUQUART_FOUR_STATE_QEC.md": "27d9a167a730b500f07348f71c4865f53049cad4"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v170.1.0",
+      "commit": "32fdf9c88f4ac1b873c8acc4d3d54c50f87d6e0a",
+      "tree": "2d2b210976e8ad36a566c0710932739a7ad20946",
+      "license": "CC-BY-4.0",
+      "files": {
+        "LICENSE": "a8b518fe8e41aec1f620b114047ccf2d7ecf89f5",
+        "src/qec/decoder/ququart/codes.py": "c0f8ca7f371f77878e40114699e3e1670af65656",
+        "src/qec/decoder/ququart/exact.py": "b08388d0e58af7e85c74c0def31982e0e1690fba",
+        "src/qec/decoder/ququart/packed.py": "e857376667dd3a7608b3150225d37ebec4bb9bcb",
+        "src/qec/decoder/ququart/gates.py": "e8e138ca781d5cb984059ff8fc61c166a868cf1b",
+        "src/qec/decoder/ququart/gf2.py": "cfd33685e1e6c3b867bedb44f88fd91b06d1c1f1",
+        "src/qec/decoder/ququart/syndrome.py": "a6b564205eab065b5db150d666f908d142e775e9",
+        "src/qec/decoder/ququart/__init__.py": "c3e51c4a3c97da77fd927dfec10a3d0d581c700f",
+        "src/qec/decoder/ququart/cycle.py": "db186511d1eac2031e1e884bfc034dc33ec944e3",
+        "src/qec/decoder/ququart/demo.py": "762e8fb1d6bab14d69a4a7649e3349a1fbc494bc",
+        "src/qec/sonify/ququart_harmonics.py": "a6f97d6074e9f735ac6f73b0c321001b452a066c",
+        "docs/QUQUART_FOUR_STATE_QEC.md": "27d9a167a730b500f07348f71c4865f53049cad4",
+        "src/qec/__init__.py": "9b0a396ffce2181d68c18f49cdf92351f755aa16",
+        "src/qec/decoder/__init__.py": "f582bed9d9d5abc06f2ab4a24b73b451f20a5773",
+        "src/qec/benchmark/__init__.py": "aaa6cd50582012b2a520e0f75953f480bfab60b4",
+        "src/qec/benchmark/ququart_battery/__init__.py": "1e828d4ae0bb26c7acbab85f1c1e152ac5b3bfc2",
+        "src/qec/benchmark/ququart_battery/oracle.py": "7886ab31d0c702e435f6964ade38e8392a32a912",
+        "src/qec/benchmark/ququart_battery/channels.py": "20ebad1a1ee0eba6d06891cbfa3383a319fd713e",
+        "src/qec/benchmark/ququart_battery/harmonic.py": "44e376400b3c7e34615031701eec574d21b15912",
+        "src/qec/benchmark/ququart_battery/report.py": "4d925a380ba6ddbd2a541b8e58d2d0a7b6789f61",
+        "src/qec/sonify/canonical.py": "6c6d9745143a2bce87497ff4f217950766757a30",
+        "pyproject.toml": "d19adb0b3f2cbddff1bd83266085922ba9865037",
+        "docs/QUQUART_FER_BATTERY.md": "868c8ecc8764049c239a73bc00c4c44d417ab3cd",
+        "tests/test_ququart_fer_oracle.py": "6fde32b3406ca09698fbb16ba78ccb282ef3e286"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v170.2.0",
+      "commit": "1f9c108b8da60b6b2eb1466aa66d1e232d8084f2",
+      "tree": "5fb54484c317f68ea9492d6a5d0763c5e38e7343",
+      "license": "CC-BY-4.0",
+      "files": {
+        "LICENSE": "a8b518fe8e41aec1f620b114047ccf2d7ecf89f5",
+        "src/qec/adapters/nexus/contract.py": "164f828149e8f4f6ee3af56e9bde4a6fb3fee728",
+        "src/qec/adapters/nexus/evidence.py": "f257ad1fc770e341f16905b7aadf095fe5b4ac5c"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v170.2.1",
+      "commit": "6e7dc3fb33d6b668012f5327ad58b9268f309d3b",
+      "tree": "49ca34a30af3d7714cbfadb14b8480072757c2c6",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/adapters/nexus/replication.py": "ec78f30dcfccae55e30a848efa149f3a4fa7dc0b"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v172.3",
+      "commit": "504391f936ad14a3077a59a0261b461eaa3fccaf",
+      "tree": "43fd46409e1493df368730b5d001362ca9e743a3",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/routing/crossbar/contention.py": "c1933e14136cee59d332c853867fcb4591144db7"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v172.4",
+      "commit": "52b1819472c8a1fd44bab33f3cba1fd75c876917",
+      "tree": "0500890bc1fc2258d55b0e8f522784e5a4e3f0dc",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/routing/crossbar/continuity.py": "493096d0939482a284c96438ef0c08023940bf5d"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v172.5",
+      "commit": "d80fbb1c020f03034297d612917b05bfac4a6e90",
+      "tree": "14c2e3c23b46ecfd4baca362495b01acca2f21b4",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/routing/crossbar/cli.py": "b8daf661f1350209efbba9d55786c36cf18e2498"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v173.0",
+      "commit": "2c94351e667bc05aba26fe101dcf41fa8d4c9735",
+      "tree": "8923839146008c7aa243753517e451bcfac957f7",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/routing/ess/core.py": "90092e05e4b278b5ffa54926782a72b50a3622cb"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v176.5",
+      "commit": "c514a4ecd2a9bd815558010e1b3f7821f3bce588",
+      "tree": "98b9818bd1043fd784a0f5336059b764536344dc",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/routing/packet/core.py": "bb2c2627c8efdc7d8da97c53815407c4c39f02f5",
+        "src/qec/routing/ess/lifecycle.py": "8d496a165fcffb0401c815ceb77f6cb75ff7df59"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v177.0",
+      "commit": "178077246e615bbada8589d0637ac75157cdc2f0",
+      "tree": "b73f8995c08c6589a43fe5540e2dd7115f5c4472",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/experiments/acoustic/receiver.py": "e38a3cc69667ef9663d1ca348c57515fe410f049",
+        "src/qec/experiments/acoustic/transport.py": "b32ba8242efde7a6733e85deb302c23ea601f970"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v177.1",
+      "commit": "ae85f98d877f982525a600f432bfafba71b3a5cc",
+      "tree": "b038c77745a3ac572005582bf5d4ec9c842733a6",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/decoder/qutrit/gf3.py": "abf227cdbae4ce7574eaa53fcab838cf5cc9ad62",
+        "src/qec/decoder/qutrit/stabilizer.py": "38556b49b68a652cf907f09661270d712ec37b27",
+        "src/qec/decoder/qutrit/exact.py": "fa69e730390e9b36b32f211fed5787883438ac15"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "QEC",
+      "ref": "v177.2",
+      "commit": "27bbc798c4e38138ca5b0fff70b15c3271a1917d",
+      "tree": "256aa5a6bc60105ff5bd634ba3ecc6c0947262d9",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "453a36ac037066d6506ae380d55d3e4a24674f1d",
+        "LICENSE_POLICY.md": "f7bb6c5930c861c04fabc417229fbbaf6a42a58d",
+        "src/qec/decoder/qutrit/gf3.py": "abf227cdbae4ce7574eaa53fcab838cf5cc9ad62",
+        "src/qec/decoder/qutrit/stabilizer.py": "38556b49b68a652cf907f09661270d712ec37b27",
+        "src/qec/decoder/qutrit/exact.py": "fa69e730390e9b36b32f211fed5787883438ac15"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "NEXUS",
+      "ref": "v1.0.0",
+      "commit": "24c7b5bb8b158d84e08b10ccc8fdd16b6889b7e4",
+      "tree": "77b25e6c53b8f946cabcceb16bd81ea1d0fc5831",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "d0a1fa1482eea82e19510e7920cbe3a03e41f691",
+        "src/ve/atlas.rs": "2e1923cc2568232a8a1eafad70d166c155188344",
+        "src/ve/lattice.rs": "ea4e22529a8b09bc6b24f58c0d5db0db17e0444d",
+        "Cargo.toml": "62a27443c246e19c80c1e225ec04d40af91a32de"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "SONIFICATION",
+      "ref": "main snapshot",
+      "commit": "2ca65c6540d7051a77ed571b83f5a9df453094ec",
+      "tree": "96257d5a3beedfc34615226e6f2127d2fb77d2ac",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "52d135112eeb402d23eeabbcd23513d389553ddd",
+        "docs/SPARK_002_SPEC.md": "b8649690aa6be2788640c3b1768807cc2be6e9bf"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "SPECTRAL",
+      "ref": "main snapshot",
+      "commit": "9287041aebf93b7d33a5bea0a138c7f79024c596",
+      "tree": "b75768962d8e32b987bb2f99de8e5177fbb61fdb",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "dd98972e9c44df350487fe63f6e9a97c93ef1ab1",
+        "QEC/APP/README.md": "93ee3afa0d4a010c87286cc3baeedff0d8eb756c",
+        "QEC/APP/docs/SCIENTIFIC_BOUNDARIES.md": "ed1267af0296960cc500702933351bed05dd5567"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "UFT-ID-3.0",
+      "ref": "v3.0.0",
+      "commit": "b7f51590985e60920c8b09fc9238b8aec6cfa3bc",
+      "tree": "966bdf47596832f792e77d619b33222f4cf60c8d",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "fbf3c76b9815faca9dd7a7846e6de532d3c2f155",
+        "theory/FINITE_RESULTS.md": "d688ed12b6b60714ae2a56d832b1a1edf392d551"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "HERESY-SOFA",
+      "ref": "main snapshot",
+      "commit": "13d0b4330e949d3c8841607d3f2eb250cf7f6dea",
+      "tree": "f215a3591b3875c34c9dfa0742612e1acd782a2f",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "d0a1fa1482eea82e19510e7920cbe3a03e41f691",
+        "challenges/FUNCTIONAL-GRAPH-001/README.md": "86ca8304f62775fb0206915821e824e668b37532"
+      },
+      "execution": "NOT_AUTHORIZED"
+    },
+    {
+      "repository": "OPT",
+      "ref": "main snapshot",
+      "commit": "130eb90c1889d89bab19df27b3afd68e5f06796c",
+      "tree": "c9816e14b8cdc76d125cfda7a97fe4c0de22e5bf",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "scripts/benchmark_invariant_elision.py": "e885d9c457a40a41bfa30eafa47ad9c7bc87d7ee"
+      },
+      "execution": "NOT_AUTHORIZED"
+    }
+  ]
+}

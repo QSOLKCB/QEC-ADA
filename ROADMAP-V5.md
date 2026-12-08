@@ -93,3 +93,7 @@ Scalar Ada is mandatory baseline; investigate table, packed 64-bit XOR, bit-slic
 - Archive data must be inert, SHA-256-bound, append-only and independently reconstructed when possible. Full provenance requires original sources and lock; receipts are not authentication by themselves. No fabricated counts, source identities, proof or physical claims.
 
 Release requires each mission reviewed, source-bound evidence accepted, exact-head CI and owner qualification, explicit unresolved research limitations, and independently verified logical outcomes. Not every research hypothesis needs to succeed; every claim needs its declared gate.
+
+## QADA-500 implementation candidate
+
+[Protocol](research/QADA500_PROTOCOL.md) · [Guide and FER commands](docs/QADA500_EXCAVATION.md). Static source inventory and independent exact/sampled packed FER reference implemented; owner donor-object qualification and missing original evidence remain pending. QADA-501 not implemented.

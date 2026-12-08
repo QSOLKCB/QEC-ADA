@@ -1,0 +1,39 @@
+name: QADA-500 excavation and FER reference
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Offline regression and deterministic replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_qada500.py -v
+          python3 -O -m unittest discover -s tests -p test_qada500.py -v
+          mkdir -p evidence/qada500
+          python3 scripts/qada500_audit.py > evidence/qada500/audit.json
+          python3 scripts/qada500_fer.py --p 0 0.001 0.01 0.1 1 --trials 10000 --seed 500 > evidence/qada500/fer.json
+          python3 scripts/qada500_fer.py --p 0 0.001 0.01 0.1 1 --trials 10000 --seed 500 > evidence/qada500/replay.json
+          cmp evidence/qada500/fer.json evidence/qada500/replay.json
+          (cd evidence/qada500 && sha256sum audit.json fer.json replay.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain exact and sampled research receipts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada500-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada500/
+          if-no-files-found: error
+          retention-days: 30
