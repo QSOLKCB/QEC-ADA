@@ -26,4 +26,4 @@ PR #55 merged at 1a7697b902c6930ca65ad7943ea97eb135d87772. Owner tested df2331a3
 
 ## Optional browser acceptance
 
-With an existing Playwright Python environment and Chromium installed, run `uv run --no-project --with playwright==1.62.1 python scripts/qada505_browser.py --receipt evidence/qada505/observer.json`. The browser uses a loopback-only HTTP server and blocks external requests. If using an existing system Chromium, pass `--executable /path/to/chromium`. This lane is optional and separate from native CI; do not claim browser acceptance until it runs successfully.
+With an existing Playwright Python environment and Chromium installed, run `uv run --no-project --python 3.12 --with playwright==1.62.0 python scripts/qada505_browser.py --receipt evidence/qada505/observer.json`. The browser uses a loopback-only HTTP server and blocks external requests. If using an existing system Chromium, pass `--executable /path/to/chromium`. This lane is optional and separate from native CI; do not claim browser acceptance until it runs successfully.
