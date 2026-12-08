@@ -129,3 +129,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-508 implementation candidate
 
 [Protocol](research/QADA508_PROTOCOL.md) · [Inquisition guide](docs/QADA508_INQUISITION.md). Hostile transcript and receipt mutations, whole-unitary QASM/QIR witness, actual compiler optimization parity and frozen provider inventory. Qualification pending; QADA-509 prospective.
+
+## QADA-509 implementation candidate
+
+[Protocol](research/QADA509_PROTOCOL.md) · [Packed Revolution candidate guide](docs/QADA509_PACKED_REVOLUTION.md). Native scalar/packed batch parity, correctness-gated alternating A/B measurements and offline source archive. Release approval remains with owner; earlier negative outcomes and proof scopes preserved.
