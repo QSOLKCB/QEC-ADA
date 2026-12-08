@@ -113,3 +113,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-504 implementation candidate
 
 [Protocol](research/QADA504_PROTOCOL.md) · [Switching engine guide](docs/QADA504_SWITCHING_ENGINE.md). Six bounded classical transport models with exact native/reference replay and independent receiver checks; qualification pending. QADA-505 prospective.
+
+## QADA-505 implementation candidate
+
+[Protocol](research/QADA505_PROTOCOL.md) · [Harmonic observer guide](docs/QADA505_HARMONIC_OBSERVER.md). Native PCM receiver, independent replay and offline viewer; qualification pending. QADA-506 prospective.
