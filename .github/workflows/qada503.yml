@@ -1,0 +1,53 @@
+name: QADA-503 NEXUS geometry
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nexus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: QSOLKCB/NEXUS
+          ref: 24c7b5bb8b158d84e08b10ccc8fdd16b6889b7e4
+          path: .donor-nexus503
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Full state differential, matched marginal control, replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada503.gpr -cargs:Ada -O2
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada503.py -v
+          python3 -O -m unittest discover -s tests -p test_qada503.py -v
+          mkdir -p evidence/qada503
+          python3 scripts/qada503_verify.py --native build/bin/qec_nexus_503_cli --decoder build/bin/qec_ququart_oracle_cli --donor .donor-nexus503 > evidence/qada503/nexus.json
+          python3 -O scripts/qada503_verify.py --native build/bin/qec_nexus_503_cli --decoder build/bin/qec_ququart_oracle_cli --donor .donor-nexus503 > evidence/qada503/replay.json
+          cmp evidence/qada503/nexus.json evidence/qada503/replay.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open("evidence/qada503/nexus.json"))
+          print({k:v for k,v in r.items() if k not in ("structured","shuffled")})
+          PY
+          (cd evidence/qada503 && sha256sum nexus.json replay.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain complete experiment and replay
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada503-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada503/
+          if-no-files-found: error
+          retention-days: 30

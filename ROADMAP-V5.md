@@ -105,3 +105,7 @@ Release requires each mission reviewed, source-bound evidence accepted, exact-he
 ## QADA-502 implementation candidate
 
 [Protocol](research/QADA502_PROTOCOL.md) · [Native oracle and quantum recovery guide](docs/QADA502_QUQUART_ORACLE.md). Fixed packed code, full native differential and numerical quantum recovery; qualification pending. QADA-503 remains prospective.
+
+## QADA-503 implementation candidate
+
+[Protocol](research/QADA503_PROTOCOL.md) · [Geometry engine guide](docs/QADA503_NEXUS_ENGINE.md). Native reversible lattice, atlas walk, full state parity and synthetic matched-marginal experiments; qualification pending. QADA-504 prospective.
