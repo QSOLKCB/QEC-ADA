@@ -12,7 +12,7 @@ procedure Qec_Ququart_Oracle_Cli is
       N : Natural := 0;
       D : Natural;
    begin
-      if S'Length = 0 or S'Length > 7 or else
+      if S'Length = 0 or else S'Length > 7 or else
         (S'Length > 1 and then S (S'First) = '0')
       then
          raise Constraint_Error;

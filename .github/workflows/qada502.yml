@@ -33,7 +33,7 @@ jobs:
           python3 scripts/qada502_verify.py --native build/bin/qec_ququart_oracle_cli > evidence/qada502/exact.json
           python3 -O scripts/qada502_verify.py --native build/bin/qec_ququart_oracle_cli > evidence/qada502/replay.json
           cmp evidence/qada502/exact.json evidence/qada502/replay.json
-          python3 scripts/qada502_quantum.py --native build/bin/qec_ququart_oracle_cli --backend scipy > evidence/qada502/quantum.json
+          /usr/bin/python3 scripts/qada502_quantum.py --native build/bin/qec_ququart_oracle_cli --backend scipy > evidence/qada502/quantum.json
           (cd evidence/qada502 && sha256sum exact.json replay.json quantum.json > SHA256SUMS && sha256sum -c SHA256SUMS)
       - name: Retain evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
