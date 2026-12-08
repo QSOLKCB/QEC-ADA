@@ -1,0 +1,41 @@
+name: QADA-501 four-state algebra
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  algebra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Install native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Exact reference, native parity and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada501.gpr -cargs:Ada -O2
+          python3 -m unittest discover -s tests -p test_qada501.py -v
+          python3 -O -m unittest discover -s tests -p test_qada501.py -v
+          python3 -m unittest discover -s tests -p test_qada500.py -v
+          mkdir -p evidence/qada501
+          python3 scripts/qada501_verify.py --native build/bin/qec_four_state_cli > evidence/qada501/algebra.json
+          python3 -O scripts/qada501_verify.py --native build/bin/qec_four_state_cli > evidence/qada501/replay.json
+          cmp evidence/qada501/algebra.json evidence/qada501/replay.json
+          (cd evidence/qada501 && sha256sum algebra.json replay.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - name: Retain evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada501-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada501/
+          if-no-files-found: error
+          retention-days: 30
