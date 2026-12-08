@@ -60,13 +60,13 @@ begin
          R : constant Natural := Natural (Number (3));
          Seed : constant U32 := Number (4);
          Slot : constant Natural := Natural (Number (5));
-         Delta : constant Natural := Natural (Number (6));
+         Increment : constant Natural := Natural (Number (6));
          S : State := Seeded (C, Seed);
       begin
-         if R = 0 or else R > Max_Rounds or else Slot >= S'Length or else Delta > 3 then
+         if R = 0 or else R > Max_Rounds or else Slot >= S'Length or else Increment > 3 then
             raise Constraint_Error;
          end if;
-         S (Slot) := Add (S (Slot), Z4'Val (Delta));
+         S (Slot) := Add (S (Slot), Z4'Val (Increment));
          Print_State (S);
          for I in 0 .. R - 1 loop
             Step (S, Seed, I); Print_State (S);

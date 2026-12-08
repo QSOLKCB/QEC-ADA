@@ -52,7 +52,7 @@ package body Qec_Nexus_503 is
          end loop;
       end Couple;
       procedure Local is
-         A, B, Delta, W : Natural;
+         A, B, Increment, W : Natural;
       begin
          for C in 0 .. Cells - 1 loop
             for J in Edge loop
@@ -61,8 +61,8 @@ package body Qec_Nexus_503 is
                   B := 12 * C + E (J) ((if Flip then 1 else 2));
                   W := Natural (Mix (Seed + U32 (Round) * 16#27D4_EB2F# +
                      U32 (C) * 16#1656_67B1# + U32 (Owner (J)) * 16#9E37_79B1#) mod 3);
-                  Delta := 1 + (Z4'Pos (S (A)) + W + J + C) mod 3;
-                  S (B) := Add (S (B), Z4'Val (if Inverse then 4 - Delta else Delta));
+                  Increment := 1 + (Z4'Pos (S (A)) + W + J + C) mod 3;
+                  S (B) := Add (S (B), Z4'Val (if Inverse then 4 - Increment else Increment));
                end if;
             end loop;
          end loop;
