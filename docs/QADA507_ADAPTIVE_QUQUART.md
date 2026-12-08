@@ -14,7 +14,15 @@ git rev-parse 'HEAD^{tree}' > evidence/qada507/tree.txt
 (cd evidence/qada507 && sha256sum adaptive.json commit.txt tree.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
 ```
 
-Native `static 0` or `static 1` emits 4096 class ID / least representative / exact mass rows. `history 2 0 1 3` emits 16 terminal-only then 16 history-conditioned rows for terminal syndrome 3. Repeated readout uses known ideal terminal; no correction from untrusted harmonic candidate. Optional --performance path records total campaign elapsed ns and Python traced allocation peak separately; tracemalloc changes timing, no native speed claim. Guard is a baseline-compatible refusal filter, not a proof of correctness. Fixed code, no whole-code-family holdout or circuit-level result. No physical leakage simulation.
+Native `policy 0` emits 256 syndrome/class/representative rows; ties refuse. `query 0 0 1` refuses a heralded leakage flag; admission 0 declares trusted terminal, 1 leakage, 2 unverified acoustic, 3 absent terminal. These are declared test flags, not authentication. Native `static 0` or `static 1` emits 4096 class ID / least representative / exact mass rows. `history 2 0 1 3` emits 16 terminal-only then 16 history-conditioned rows for terminal syndrome 3. Repeated readout uses known ideal terminal; no correction from untrusted harmonic candidate. Optional --performance path records total campaign elapsed ns and Python traced allocation peak separately; tracemalloc changes timing, no native speed claim. Guard is a baseline-compatible refusal filter, not a proof of correctness. Fixed code, no whole-code-family holdout or circuit-level result. Bounded numerical leakage channel below, not a physical hardware model.
+
+## Numerical recovery and leakage witness
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ~/QEC-QUQUART-LAB/.venv/bin/python scripts/qada507_quantum.py --native build/bin/qec_adaptive_507_cli --decoder build/bin/qec_ququart_oracle_cli --backend qutip > evidence/qada507/qutip.json
+```
+
+SciPy CI and optional QuTiP owner run construct the encoding isometry, check the full syndrome basis and evaluate actual native MAP correction classes on 75 cyclic Weyl and ten coherent channels, with the frozen scalar baseline. Report minimum logical entanglement fidelity including refusal; never postselect. A distinct 5x4 local erasure channel models leakage into an orthogonal fifth level, tests Kraus completeness and explicit heralded erasure over five sites at two rates. It is not a device model. Retain quantum JSON in a separate checksum manifest or add it to the owner manifest.
 
 ## QADA-506 owner qualification (transcribed)
 

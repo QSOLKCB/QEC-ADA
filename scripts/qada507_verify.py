@@ -157,8 +157,12 @@ def bp_osd(s,profile):
     if s in base:candidates.add(base[s])
     require(len(candidates)<=12,"pool bound")
     def cost(e):
-        return sum(costs[v][next(l for l in range(16) if local(v,l)&e==local(v,l) and
-               local(v,l)==e&sum(local(v,1<<j) for j in range(4)))] for v in range(5))
+        total=0
+        for v in range(5):
+            x=2*((e>>v)&1)+((e>>(v+10))&1)
+            z=2*((e>>(v+5))&1)+((e>>(v+15))&1)
+            total+=costs[v][x+4*z]
+        return total
     low=min(map(cost,candidates)); winners={cls(e) for e in candidates if cost(e)==low}
     return {"pool":sorted({cls(e) for e in candidates}),"patterns":sorted(candidates),
             "selected":next(iter(winners)) if len(winners)==1 else None,"rounds":3}
@@ -171,6 +175,11 @@ def native_mass(native,command,*args):
     rows=[tuple(map(int,r.split())) for r in p.stdout.splitlines()]
     require(all(len(r)==3 for r in rows),"native row")
     return rows
+
+def native_policy(native,profile):
+    rows=native_mass(native,"policy",profile)
+    require([x[0] for x in rows]==list(range(256)),"policy coverage")
+    return {s:(c,e) for s,c,e in rows}
 
 def classify(error,c):
     cls,reps,_,_,span=model()
@@ -209,6 +218,20 @@ def report(native=None,decoder=None):
         if native:
             require(native_mass(native,"static",p)==[(i,reps[i],v) for i,v in enumerate(m)],"native static mass")
             native_rows+=4096
+    policy_rows=0
+    admission_checks=0
+    if native:
+        for p,m in enumerate(tables):
+            policy=native_policy(native,p)
+            for s in range(256):
+                c=choose(m,s)
+                require(policy[s]==((-1,-1) if c is None else (c,reps[c])),"native MAP selection")
+            policy_rows+=256
+            for admission in range(4):
+                for s in (0,17,255):
+                    c=choose(m,s) if admission==0 else None
+                    require(run(native,"query",p,s,admission).stdout==str(-1 if c is None else c)+"\n","native admission control")
+                    admission_checks+=1
     # Fixed BP/OSD pool and full joint MAP under exactly the same priors/observations.
     pools={(p,s):bp_osd(s,p) for p in range(2) for s in range(256)}
     exact=[]
@@ -281,7 +304,7 @@ def report(native=None,decoder=None):
     negatives=0
     if native:
         for args in (("static",2),("static","01"),("history",4,0,0,0),("history",0,256,0,0),
-                     ("history",0,0,-1,0),("history",0,0,0),("unknown",)):
+                     ("history",0,0,-1,0),("history",0,0,0),("query",0,0,4),("query",0,256,0),("unknown",)):
             r=run(native,*args,check=False)
             require(r.returncode!=0 and not r.stdout,"malformed admitted")
             negatives+=1
@@ -289,7 +312,7 @@ def report(native=None,decoder=None):
     harmonic=info.harmonic_witnesses()
     require(len(harmonic["predecessor_substitutions"])==6,"lost harmonic refusal")
     result={"schema":"qada507.adaptive.v1","status":"PASS","native":"PASS" if native else "NOT_RUN",
-      "decoder_table":"PASS" if decoder else "NOT_RUN","native_rows":native_rows,"negative_controls":negatives,
+      "decoder_table":"PASS" if decoder else "NOT_RUN","native_rows":native_rows,"native_policy_rows":policy_rows,"native_admission_checks":admission_checks,"negative_controls":negatives,
       "classes":4096,"patterns":1048576,"bp_rounds":3,"osd_free_limit":4,"osd_order":2,
       "pool_count":len(pools),"max_pool_patterns":max(len(x["patterns"]) for x in pools.values()),
       "pools":[{"profile":p,"syndrome":s,**x} for (p,s),x in pools.items()],
@@ -297,7 +320,7 @@ def report(native=None,decoder=None):
       "nexus_train_counts":[[k,v] for k,v in sorted(train.items())],"nexus_rows":rows,"nexus_counts":counts(rows),
       "temporal_rows":temporal_rows,"temporal_counts":counts(temporal_rows),
       "temporal_by_readout":{k:counts([r for r in temporal_rows if r["readout"]==k]) for k in ("ideal","phenomenological")},
-      "harmonic_refusals":harmonic["predecessor_substitutions"],"heralded_leakage":{"status":"REFUSE","model":"out-of-domain flag, not simulated leakage"},
+      "harmonic_refusals":harmonic["predecessor_substitutions"],"heralded_leakage":{"status":"REFUSE" if native else "NOT_RUN","model":"out-of-domain flag, separately tested native query"},
       "formal_proof":"NOT_RUN","circuit_level":"NOT_RUN","whole_code_family_holdout":"NOT_RUN",
       "correction_authority":"EXPERIMENTAL_ONLY","physical_claim":False}
     return {**result,"sha256":seal.sha(result)}

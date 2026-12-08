@@ -140,12 +140,50 @@ procedure Qec_Adaptive_507_Cli is
          Put_Line (Img (Mass (C)) & " " & Img (Mass (R(C))) & " " & Img (A(C)));
       end loop;
    end Emit;
+   function Select_Class (A : Distribution; S : Natural) return Integer is
+      Best : Mass := 0;
+      Selected : Integer := -1;
+   begin
+      for L in 0 .. 15 loop
+         declare
+            C : constant Class_Id := Class_Id (16*S+L);
+         begin
+            if A(C) > Best then
+               Best := A(C); Selected := Integer(C);
+            elsif A(C) = Best then
+               Selected := -1;
+            end if;
+         end;
+      end loop;
+      return Selected;
+   end Select_Class;
    P : Natural;
 begin
    if Argument_Count = 2 and then Argument (1) = "static" then
       P := N (Argument (2),1);
       declare A : constant Distribution := Static(P); begin
          for S in 0 .. 255 loop Emit (A,S); end loop;
+      end;
+   elsif Argument_Count = 2 and then Argument (1) = "policy" then
+      P := N (Argument (2),1);
+      declare
+         A : constant Distribution := Static(P);
+      begin
+         for S in 0 .. 255 loop
+            declare C : constant Integer := Select_Class(A,S); begin
+               Put_Line (Img(Mass(S)) & " " & Trim(Integer'Image(C),Both) &
+                  " " & Trim(Integer'Image(if C < 0 then -1 else R(Class_Id(C))),Both));
+            end;
+         end loop;
+      end;
+   elsif Argument_Count = 4 and then Argument (1) = "query" then
+      P := N (Argument (2),1);
+      declare
+         S : constant Natural := N (Argument (3),255);
+         Admission : constant Natural := N (Argument (4),3);
+         C : constant Integer := (if Admission = 0 then Select_Class(Static(P),S) else -1);
+      begin
+         Put_Line (Trim(Integer'Image(C),Both));
       end;
    elsif Argument_Count = 5 and then Argument (1) = "history" then
       P := N (Argument (2),3);
