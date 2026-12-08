@@ -1,0 +1,3 @@
+# QADA-502 protocol
+
+Baseline 788bb030d81d219390cf791133c88c4804a650c9, tree fb027c7f97ce621c5fc26357565600d5c2f2f279. Freeze QADA-500/501. Fixed packed code only, no donor execution. Require commutation/rank/distance, 256 syndrome decisions and 1,048,576 complete records, exact weight and FER agreement, refusal controls. Quantum recovery must be syndrome-conditioned and trace preserving with explicit erasures. Require 76 error-space KL witness, logical isometry, complete measured syndrome basis, 75+75 local basis errors, coherent and damping controls at all sites, identity and two weight-two negative outcomes. Numerical tolerance 1e-10, no postselection. Separate SciPy CI and optional QuTiP owner results, no proof or physical claim. No performance promotion.

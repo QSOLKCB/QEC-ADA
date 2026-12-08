@@ -1,0 +1,12 @@
+project Qada502 is
+   for Source_Dirs use ("dec");
+   for Source_Files use ("qec_four_state.ads", "qec_four_state.adb",
+                         "qec_ququart_oracle.ads", "qec_ququart_oracle.adb",
+                         "qec_ququart_oracle_cli.adb");
+   for Main use ("qec_ququart_oracle_cli.adb");
+   for Object_Dir use "build/qada502-obj";
+   for Exec_Dir use "build/bin";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata", "-gnatwa");
+   end Compiler;
+end Qada502;
