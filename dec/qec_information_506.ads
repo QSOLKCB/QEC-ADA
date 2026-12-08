@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MPL-2.0
 with Qec_Ququart_Oracle; use Qec_Ququart_Oracle;
 package Qec_Information_506 is
-   type Domain is (Unrestricted, Radius_One, Radius_One_Cosets);
+   type Domain is (Unrestricted, Radius_One, Radius_One_Cosets, Shifted_Radius_One, Refused_Singleton);
    type Summary is record
       States, Cosets : Natural;
       Representative : Integer;

@@ -11,6 +11,9 @@ class InformationTests(unittest.TestCase):
         self.assertEqual(v.inspect(0,255,0),(4096,16,0,1))
         self.assertEqual(v.inspect(1,255,0),(1,1,0,5))
         self.assertEqual(v.inspect(2,255,0),(256,1,0,5))
+        self.assertEqual(v.inspect(3,255,0),(1,1,31,4))
+        _,_,_,synd,_=v.universe()
+        self.assertEqual(v.inspect(4,255,synd[2]+16*synd[1]),(1,1,1026,3))
     def test_intersections(self):
         self.assertEqual(v.intersect(0,15,1,15,2),(0,0,-1,0))
         self.assertEqual(v.intersect(0,15,0,240,0),v.inspect(0,255,0))

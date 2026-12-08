@@ -13,7 +13,7 @@ import qada505_verify as acoustic
 import qada504_verify as seal
 
 MASKS=(0,15,85,170,240,255)
-DOMAINS=("unrestricted","radius_one","radius_one_cosets")
+DOMAINS=("unrestricted","radius_one","radius_one_cosets","shifted_radius_one","refused_singleton")
 STATUS=("empty","ambiguous_coset","incomplete_observation","baseline_refused","baseline_incompatible","conditionally_eligible")
 PINS={
  "UFT-ID-3.0":{"commit":"b7f51590985e60920c8b09fc9238b8aec6cfa3bc","tree":"966bdf47596832f792e77d619b33222f4cf60c8d","files":{
@@ -64,14 +64,16 @@ def universe():
             groups[0][(s,c)].append(e)
             if (masks[a]|masks[b]).bit_count()<=1: groups[1][(s,c)].append(e)
             if c in eligible: groups[2][(s,c)].append(e)
-    require([sum(map(len,g.values())) for g in groups]==[1048576,76,19456],"domain size")
-    require(len(groups[0])==4096 and len(groups[1])==len(groups[2])==76,"quotient size")
+            if (masks[a^31]|masks[b]).bit_count()<=1: groups[3][(s,c)].append(e)
+            if e==1026: groups[4][(s,c)].append(e)
+    require([sum(map(len,g.values())) for g in groups]==[1048576,76,19456,76,1],"domain size")
+    require(len(groups[0])==4096 and len(groups[1])==len(groups[2])==len(groups[3])==76 and len(groups[4])==1,"quotient size")
     # Immutable compressed independent classes: count and least representative.
     compact=tuple(tuple((s,c,len(es),min(es)) for (s,c),es in sorted(g.items())) for g in groups)
     return compact,table,quotient,synd,span
 
 def inspect(domain,mask,value):
-    require(type(domain) is int and 0<=domain<3 and type(mask) is int and 0<=mask<=255
+    require(type(domain) is int and 0<=domain<len(DOMAINS) and type(mask) is int and 0<=mask<=255
             and type(value) is int and 0<=value<=255 and value&~mask==0,"observation bounds")
     groups,table,quotient,_,_=universe()
     subset=[(s,c,n,e) for s,c,n,e in groups[domain] if s&mask==value]
@@ -95,7 +97,7 @@ def run(native,*args,check=True):
     return subprocess.run([str(Path(native).resolve()),*map(str,args)],capture_output=True,text=True,timeout=30,check=check)
 
 def census_rows():
-    for d,m in itertools.product(range(3),MASKS):
+    for d,m in itertools.product(range(len(DOMAINS)),MASKS):
         for v in range(256):
             if not v&~m: yield (d,m,v,*inspect(d,m,v))
 
@@ -104,7 +106,7 @@ def collision_count(sizes):
 
 def information_rows(rows):
     out=[]
-    for d,m in itertools.product(range(3),MASKS):
+    for d,m in itertools.product(range(len(DOMAINS)),MASKS):
         r=[x for x in rows if x[:2]==(d,m)]
         sizes=[x[3] for x in r if x[3]]
         n=sum(sizes)
@@ -113,7 +115,7 @@ def information_rows(rows):
         # needed: entropy is the expression log2(n)-sum c*log2(c)/n.
         histogram=dict(sorted(Counter(sizes).items()))
         out.append({"domain":DOMAINS[d],"mask":m,"states":n,"image":len(sizes),
-                    "collision_pairs":collision_count(sizes),"fibre_size_histogram":histogram,
+                    "collision_pairs":collision_count(sizes),"fibre_size_histogram":{str(k):v for k,v in histogram.items()},
                     "unique_state_fibres":sum(x[3]==1 for x in r),
                     "unique_coset_fibres":sum(x[4]==1 for x in r),
                     "eligible_fibres":sum(x[6]==5 for x in r),
@@ -203,8 +205,11 @@ def report(native=None,decoder=None,harmonic=None,donor_root=None):
     require(sum(r[-1]==5 for r in rows if r[0]==0)==0,"unrestricted unsafe eligibility")
     require(sum(r[-1]==5 for r in rows if r[0]==1)==76,"radius one eligibility")
     require(sum(r[-1]==5 for r in rows if r[0]==2)==76,"coset eligibility")
+    require(sum(r[-1]==4 for r in rows if r[0]==3)==76,"incompatible baseline witness")
+    require(sum(r[-1]==3 for r in rows if r[0]==4)==1,"refused baseline witness")
+    require(not any(r[-1]==5 for r in rows if r[0]>=3),"negative domain promoted")
     intersections=[]
-    for d in range(3):
+    for d in range(len(DOMAINS)):
         for m1,v1,m2,v2 in [(15,0,240,0),(15,1,15,2),(85,0,170,0),(255,0,255,1),
                               (15,1,240,16),(0,0,255,0)]:
             result=intersect(d,m1,v1,m2,v2)
@@ -214,7 +219,7 @@ def report(native=None,decoder=None,harmonic=None,donor_root=None):
     negatives=0
     if native:
         require(run(native,"audit").stdout==expected,"native fibre transcript mismatch")
-        for args in [("query",3,255,0),("query",0,256,0),("query",0,0,1),("query",0,255,-1),
+        for args in [("query",5,255,0),("query",0,256,0),("query",0,0,1),("query",0,255,-1),
                      ("query",0,255,"00"),("intersect",0,0,1,255,0),("query",0,255),("unknown",)]:
             r=run(native,*args,check=False)
             require(r.returncode!=0 and not r.stdout,"invalid observation admitted")

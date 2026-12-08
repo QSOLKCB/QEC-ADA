@@ -41,9 +41,9 @@ begin
          end loop;
       end loop;
    elsif Argument_Count = 4 and then Argument (1) = "query" then
-      Emit (Inspect (Domain'Val (N (2, 2)), Syndrome (N (3, 255)), Syndrome (N (4, 255))));
+      Emit (Inspect (Domain'Val (N (2, 4)), Syndrome (N (3, 255)), Syndrome (N (4, 255))));
    elsif Argument_Count = 6 and then Argument (1) = "intersect" then
-      Emit (Intersect (Domain'Val (N (2, 2)), Syndrome (N (3, 255)), Syndrome (N (4, 255)),
+      Emit (Intersect (Domain'Val (N (2, 4)), Syndrome (N (3, 255)), Syndrome (N (4, 255)),
                        Syndrome (N (5, 255)), Syndrome (N (6, 255))));
    else
       raise Constraint_Error;

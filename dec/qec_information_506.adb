@@ -45,6 +45,8 @@ package body Qec_Information_506 is
          Add (Unrestricted, E, K);
          if Weight (E) <= 1 then Add (Radius_One, E, K); end if;
          if Eligible (K) then Add (Radius_One_Cosets, E, K); end if;
+         if Weight (E xor 31) <= 1 then Add (Shifted_Radius_One, E, K); end if;
+         if E = 1026 then Add (Refused_Singleton, E, K); end if;
       end loop;
       return R;
    end Build;
