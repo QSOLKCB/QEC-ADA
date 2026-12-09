@@ -1,0 +1,151 @@
+{
+  "schema": "qada605.owner-transcript.v1",
+  "source": "Owner-supplied terminal transcript; raw JSON not supplied",
+  "commit": "00bd18ceb36a71679c8b2322b671fb9328d0dc3b",
+  "tree": "a0b6e826e905d951210f8eac8ef9bcb46855afa3",
+  "native_sha256": "9e66c30265da8af44779e830914b7a8e398ece2637f4d69809c34157d60f8a91",
+  "experiment_file_sha256": "039270b434cb7bad9821b0a5e4907022e73eed9f316753a99efc1d791dff49ca",
+  "observed_file_sha256": "39340975d333409a57afcd5a102513ae070a419b63e88e0e9fc13b40c197dda3",
+  "tests": {
+    "normal": {
+      "passed": 5,
+      "seconds": "0.532"
+    },
+    "optimized": {
+      "passed": 5,
+      "seconds": "0.537"
+    },
+    "observation_replay": "PASS",
+    "experiment_replay": "PASS"
+  },
+  "counts": {
+    "development": {
+      "biased4": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "markov4": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "periodic7": {
+        "friedman": {
+          "CORRECT": 4
+        },
+        "kasiski": {
+          "CORRECT": 4
+        }
+      },
+      "periodic7-matched-shuffle": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "uniform4": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "FALSE_ALARM": 1,
+          "TRUE_NEGATIVE": 3
+        }
+      }
+    },
+    "holdout": {
+      "biased16": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "markov16": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "masked12": {
+        "friedman": {
+          "CORRECT": 4
+        },
+        "kasiski": {
+          "CORRECT": 3,
+          "MISSED": 1
+        }
+      },
+      "masked12-matched-shuffle": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "periodic11": {
+        "friedman": {
+          "CORRECT": 4
+        },
+        "kasiski": {
+          "CORRECT": 4
+        }
+      },
+      "periodic11-matched-shuffle": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "regime16": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "TRUE_NEGATIVE": 4
+        }
+      },
+      "sparse256": {
+        "friedman": {
+          "CORRECT": 4
+        },
+        "kasiski": {
+          "CORRECT": 4
+        }
+      },
+      "sparse256-matched-shuffle": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "INSUFFICIENT": 3,
+          "TRUE_NEGATIVE": 1
+        }
+      },
+      "uniform16": {
+        "friedman": {
+          "TRUE_NEGATIVE": 4
+        },
+        "kasiski": {
+          "INSUFFICIENT": 1,
+          "TRUE_NEGATIVE": 3
+        }
+      }
+    }
+  }
+}
