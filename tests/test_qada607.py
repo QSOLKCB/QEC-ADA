@@ -182,6 +182,43 @@ class SupervisorTests(unittest.TestCase):
                 sup.supervise((forged,),native,plan(3,(7,)))
             self.assertEqual([x.args[0].syndrome for x in call.call_args_list],[0])
 
+    def test_all_historical_wires_preflight_before_replay(self):
+        native = fixture_native()
+        with patch.object(glass, "execute", side_effect=fixture_execute) as call:
+            a = capture(native, 1, (0,))
+            b = capture(native, 2, (7, 9))
+            future = plan(3, (101,))
+            wrong_plan = json.loads(b.wire)
+            wrong_plan["plan_sha256"] = glass.digest(a.plan)
+            unknown_id = json.loads(b.wire)
+            unknown_id["frames"][-1]["id"] = 65535
+            invalid_payload = json.loads(b.wire)
+            invalid_payload["frames"][-1]["payload_hex"] = "gg"
+            unordered = json.loads(b.wire)
+            unordered["frames"].reverse()
+            bad_wires = (
+                ("missing fields", b"{}\n"),
+                ("wrong plan binding", glass.canonical(wrong_plan)),
+                ("unknown request", glass.canonical(unknown_id)),
+                ("malformed last frame", glass.canonical(invalid_payload)),
+                ("unordered frames", glass.canonical(unordered)),
+                ("noncanonical bytes", b.wire + b" "),
+            )
+            for label, wire in bad_wires:
+                with self.subTest(label=label):
+                    invalid = obs.Source(b.plan, wire, b.receipt)
+                    call.reset_mock()
+                    with self.assertRaises(ValueError):
+                        sup.supervise((a, invalid), native, future)
+                    call.assert_not_called()
+            # A well-formed wire containing a genuine transport fault is admissible.
+            dropped = capture(native, 2, (7, 9), {2: "drop"})
+            call.reset_mock()
+            result = sup.supervise((a, dropped), native, future)
+            self.assertEqual([x.args[0].syndrome for x in call.call_args_list], [0, 7])
+            self.assertEqual(result["state"]["mode"], "WATCH")
+            self.assertEqual(result["diagnostic"]["input"]["slots"], [0, 7, None])
+
     def test_prior_owner_evidence(self):
         a = json.loads((ROOT/"fixtures/qada605_owner_outcomes.json").read_text())
         b = json.loads((ROOT/"fixtures/qada606_owner_qualification.json").read_text())

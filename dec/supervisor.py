@@ -114,9 +114,14 @@ def supervise(sources, native, future=None):
     require(type(sources) is tuple and 1 <= len(sources) <= obs.MAX_HISTORY
             and all(type(x) is obs.Source for x in sources), "history bound")
     require(type(native) is glass.Native, "trusted native required")
-    epochs = [sw.decode_plan(x.plan)[0] for x in sources]
+    plans = [sw.decode_plan(x.plan) for x in sources]
+    epochs = [epoch for epoch, _ in plans]
     require(all(a < b for a,b in zip(epochs, epochs[1:])), "history order")
     parsed = _future(future, epochs[-1])
+    # Admit every historical wire before any source can launch native replay.
+    # Valid transport faults remain observations; do not require clean delivery.
+    for source, (_, rows) in zip(sources, plans, strict=True):
+        sw.decode_wire(source.plan, source.wire, rows)
     history, diagnostic, invariant = evidence(sources, native)
     state = State()
     trace = []
