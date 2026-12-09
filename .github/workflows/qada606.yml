@@ -1,0 +1,44 @@
+name: QADA-606 spectral invariant
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spectral-invariant:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Exact lag and Fourier qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2 -gnata
+          export QADA606_NATIVE="$PWD/build/bin/qec_ququart_oracle_cli"
+          test -x "$QADA606_NATIVE"
+          mkdir -p evidence/qada606
+          QADA606_OBSERVED="$PWD/evidence/qada606/observed.json" python3 -m unittest discover -s tests -p test_qada606.py -v 2>&1 | tee evidence/qada606/normal.log
+          QADA606_OBSERVED="$PWD/evidence/qada606/observed-opt.json" python3 -O -m unittest discover -s tests -p test_qada606.py -v 2>&1 | tee evidence/qada606/optimized.log
+          cmp evidence/qada606/observed.json evidence/qada606/observed-opt.json
+          python3 -m scripts.qada606_experiment --output evidence/qada606/experiment.json
+          python3 -O -m scripts.qada606_experiment --verify evidence/qada606/experiment.json
+          python3 -c 'import json; r=json.load(open("evidence/qada606/experiment.json")); print({k:r[k] for k in ("owner_counts_match","owner_file_digest_matches","regenerated_qada605_file_sha256","numeric_bins_compared")})' | tee evidence/qada606/summary.log
+          git rev-parse HEAD > evidence/qada606/commit.txt
+          git rev-parse 'HEAD^{tree}' > evidence/qada606/tree.txt
+          sha256sum "$QADA606_NATIVE" > evidence/qada606/native.sha256
+          (cd evidence/qada606 && sha256sum *.json *.log *.txt native.sha256 > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada606-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada606/
+          if-no-files-found: error
+          retention-days: 30
