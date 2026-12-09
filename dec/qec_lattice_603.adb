@@ -1,5 +1,4 @@
 -- SPDX-License-Identifier: MPL-2.0
-with Qec_Four_State;
 package body Qec_Lattice_603 is
    use type Qec_Four_State.Word;
 
@@ -21,10 +20,11 @@ package body Qec_Lattice_603 is
       return X + N * Y + N * N * Z;
    end Index_Of;
 
-   procedure Check_Lengths (S : Shape; K : Encoding; P, M : Words) is
+   procedure Check_Lengths (S : Shape; K : Encoding;
+                            P_First, P_Length, M_First, M_Length : Natural) is
    begin
-      if P'First /= 1 or M'First /= 1 or
-        P'Length /= Payload_Count (S, K) or M'Length /= Mask_Count (S)
+      if P_First /= 1 or M_First /= 1 or
+        P_Length /= Payload_Count (S, K) or M_Length /= Mask_Count (S)
       then
          raise Constraint_Error with "noncanonical array bounds";
       end if;
@@ -61,7 +61,7 @@ package body Qec_Lattice_603 is
 
    procedure Validate (S : Shape; K : Encoding; P, M : Words) is
    begin
-      Check_Lengths (S, K, P, M);
+      Check_Lengths (S, K, P'First, P'Length, M'First, M'Length);
       if (P (P'Last) and not Low_Mask ((Cells (S) * Width (K)) mod 64)) /= 0 or
         (M (M'Last) and not Low_Mask (Cells (S) mod 64)) /= 0
       then
@@ -78,7 +78,7 @@ package body Qec_Lattice_603 is
    type Axis_Order is array (Natural range 0 .. 2) of Natural;
    type Orders is array (Natural range 0 .. 5) of Axis_Order;
    Permutations : constant Orders :=
-     ((0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0));
+     [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
 
    procedure Transform (S : Shape; K : Encoding; T : Symmetry;
                         P, M : Words; Result_P, Result_M : out Words) is
@@ -87,12 +87,13 @@ package body Qec_Lattice_603 is
       J : Natural;
    begin
       Validate (S, K, P, M);
-      Check_Lengths (S, K, Result_P, Result_M);
-      Result_P := (others => 0);
-      Result_M := (others => 0);
+      Check_Lengths (S, K, Result_P'First, Result_P'Length,
+                     Result_M'First, Result_M'Length);
+      Result_P := [others => 0];
+      Result_M := [others => 0];
       for I in 0 .. Cells (S) - 1 loop
          if Present (M, I) then
-            C := (I mod N, (I / N) mod N, I / (N * N));
+            C := [I mod N, (I / N) mod N, I / (N * N)];
             for A in 0 .. 2 loop
                D (A) := C (Permutations (T / 8) (A));
                if ((T mod 8) / 2 ** A) mod 2 = 1 then
@@ -114,9 +115,10 @@ package body Qec_Lattice_603 is
          raise Constraint_Error with "projection target must be 3 or 5";
       end if;
       Validate (S8, K, P, M);
-      Check_Lengths (Target, K, Result_P, Result_M);
-      Result_P := (others => 0);
-      Result_M := (others => 0);
+      Check_Lengths (Target, K, Result_P'First, Result_P'Length,
+                     Result_M'First, Result_M'Length);
+      Result_P := [others => 0];
+      Result_M := [others => 0];
       for I in 0 .. Cells (Target) - 1 loop
          X := I mod N;
          Y := (I / N) mod N;

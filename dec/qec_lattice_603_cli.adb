@@ -43,7 +43,7 @@ procedure Qec_Lattice_603_Cli is
       raise Constraint_Error;
    end Nibble;
    function Parse_Words (S : String; Count : Positive) return Words is
-      R : Words (1 .. Count) := (others => 0);
+      R : Words (1 .. Count) := [others => 0];
       J : Positive := S'First;
    begin
       if S'Length /= 16 * Count then raise Constraint_Error; end if;
@@ -79,8 +79,8 @@ begin
       if Mode = "transform" then
          declare
             T : constant Symmetry := Symmetry (Decimal (Argument (4)));
-            RP : Words (1 .. Payload_Count (S, K)) := (others => 0);
-            RM : Words (1 .. Mask_Count (S)) := (others => 0);
+            RP : Words (1 .. Payload_Count (S, K)) := [others => 0];
+            RM : Words (1 .. Mask_Count (S)) := [others => 0];
          begin
             Transform (S, K, T, P, M, RP, RM);
             Show (RP); Put (" "); Show (RM); New_Line;
@@ -88,8 +88,8 @@ begin
       elsif Mode = "project" and S = S8 then
          declare
             Target : constant Shape := Parse_Shape (Argument (4));
-            RP : Words (1 .. Payload_Count (Target, K)) := (others => 0);
-            RM : Words (1 .. Mask_Count (Target)) := (others => 0);
+            RP : Words (1 .. Payload_Count (Target, K)) := [others => 0];
+            RM : Words (1 .. Mask_Count (Target)) := [others => 0];
          begin
             Project (Target, K, P, M, RP, RM);
             Show (RP); Put (" "); Show (RM); New_Line;
