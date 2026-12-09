@@ -1,0 +1,44 @@
+name: QADA-605 coincidence engine
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coincidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Exact diagnostics, source replay and frozen corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2 -gnata
+          export QADA605_NATIVE="$PWD/build/bin/qec_ququart_oracle_cli"
+          test -x "$QADA605_NATIVE"
+          mkdir -p evidence/qada605
+          QADA605_OBSERVED="$PWD/evidence/qada605/observed.json" python3 -m unittest discover -s tests -p test_qada605.py -v 2>&1 | tee evidence/qada605/normal.log
+          QADA605_OBSERVED="$PWD/evidence/qada605/observed-opt.json" python3 -O -m unittest discover -s tests -p test_qada605.py -v 2>&1 | tee evidence/qada605/optimized.log
+          cmp evidence/qada605/observed.json evidence/qada605/observed-opt.json
+          python3 -m scripts.qada605_experiment --output evidence/qada605/experiment.json
+          python3 -O -m scripts.qada605_experiment --verify evidence/qada605/experiment.json
+          python3 -c 'import json; print(json.dumps(json.load(open("evidence/qada605/experiment.json"))["counts"],indent=2))' | tee evidence/qada605/counts.log
+          git rev-parse HEAD > evidence/qada605/commit.txt
+          git rev-parse 'HEAD^{tree}' > evidence/qada605/tree.txt
+          sha256sum "$QADA605_NATIVE" > evidence/qada605/native.sha256
+          (cd evidence/qada605 && sha256sum *.json *.log *.txt native.sha256 > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada605-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada605/
+          if-no-files-found: error
+          retention-days: 30
