@@ -1,0 +1,106 @@
+{
+  "schema": "qada600.sources.v1",
+  "discovery": "GitHub commit/tree/file metadata; selected source inspection, not full dependency closure",
+  "sources": [
+    {
+      "id": "qec-v137",
+      "repository": "QSOLKCB/QEC",
+      "commit": "37c39996bc89539bc1362822fd8ecd4e70c4e21b",
+      "tree": "c71bca1b307589d7ff9718d61aa4c93c8d9ea17e",
+      "rights": "Historical reference only; no reuse or execution in this mission.",
+      "files": {
+        "ROADMAP.md": "e8686fabe3dd7281626d14e4d1637036c68e2e80",
+        "src/qec/analysis/conceptual_branch_v137.py": "de2de9e05426b3a1a21f60e024518802cc39bd6e"
+      }
+    },
+    {
+      "id": "qec-v147",
+      "repository": "QSOLKCB/QEC",
+      "commit": "7b4e1c8998c4504e70413b6b50b6aaa0f894aad4",
+      "tree": "9d32911ef5de14058856b4bf1362df6a5837e270",
+      "rights": "Historical reference only; no reuse or execution in this mission.",
+      "files": {
+        "src/qec/analysis/retro_trace_forecast_lattice_kernel.py": "4397cd6139d6313fc7585b93fb96bc34bd52e652"
+      }
+    },
+    {
+      "id": "qec-v74",
+      "repository": "QSOLKCB/QEC",
+      "commit": "429288cd5d1e208ff5354868cf598368e8e09510",
+      "tree": "08d60bf9d2eb9e3ba960b60b6e6ab25faf8778d1",
+      "rights": "Historical reference only; no reuse or execution in this mission.",
+      "files": {
+        "src/qec/experiments/sonic_visualizer.py": "8bf65a0b6fd5efbde62f5734fc0872482f7c9dd7"
+      }
+    },
+    {
+      "id": "companion",
+      "repository": "Moriarty1982/QuantumSphere-Unfold",
+      "commit": "acc2771316e6db59870c2e7d0595ccdfdefda237",
+      "tree": "015d160ee3401355d830e06d17a3775521fbae5c",
+      "rights": "Publication metadata is not a software licence; no donor execution or redistribution authorized.",
+      "files": {
+        ".zenodo.json": "a103e4a4a7f63adcaa3cda797d69b5afa058a2bc",
+        "tools/krypto/METHODEN.md": "04712e0aacd2bde840313076449a3a785e822b93",
+        "tools/krypto/beispiel_k419_strom.txt": "a5be4276214ddaf786d99bde6ce9ac09da35227a",
+        "tools/krypto/beispiel_k419_report.txt": "b46f6ff116292af637270c76e7e0bd6c21e6fd37",
+        "tools/krypto/krypto_scan.py": "e646e2e551902ba7a849566ea2ddd14f341e165a",
+        "tools/krypto/vergleich/README.md": "5db5d008713f65fec988bff25d64fdac16a2b285",
+        "tools/krypto/vergleich/Vorab_Friedman_gegen_Kasiski.md": "2955418467f3c7c625db05de752bf52d6b8011c8",
+        "tools/krypto/vergleich/friedman_kasiski.py": "1fe1c235ecc5df8b4115af3e3a1ecd80730d84b3",
+        "tools/krypto/vergleich/friedman_kasiski_nachtrag.py": "2b9e4f9c6e8522764c260fb1da76a74d7cf90d35",
+        "tools/krypto/methoden/spektrum.py": "488d125fe5ca8093180a49e77ed952f06ab7d132",
+        "tools/wortsuche/README.md": "523a50672349750988156e27ec5b4669cfabf97d",
+        "tools/wortsuche/wortsuche/exakt.py": "4194764be5274dbb21ebd385993f846c447f29ff",
+        "formal/QSFormal/Dixon.lean": "442ae6005f4a3de53f1c35483398f92d8e4b00ac"
+      }
+    },
+    {
+      "id": "qam",
+      "repository": "Moriarty1982/qam-framework-interface",
+      "commit": "78e00951c66364e58481fa51c5721f48a1e2fbd9",
+      "tree": "ab12bd9c6cac89bf502691167a4c2d3a18bc4566",
+      "rights": "Handoff requires coordination on attribution, software licensing and redistribution. No reuse or execution.",
+      "files": {
+        "README.md": "363c11dc1fd93d39b9e4a0a6db2a98a48f1cb5b3",
+        "scripts/qsc_audit/QEC_HANDOFF.md": "c268340c0a253942a58daad3123b47a6c459396f",
+        "scripts/qsc_audit/framework_interface.py": "d65f58f14fa934b01e15c84c5398cb69a2fffb51",
+        "scripts/qsc_audit/tensor_grammar_check.py": "089f36ca23ac180ff434c95a806cfb9a5da43c05",
+        "scripts/qsc_audit/rule_catalog.json": "b2eb465e2ac4e6ad947761a08214045f85321cb9"
+      }
+    },
+    {
+      "id": "deformation",
+      "repository": "Moriarty1982/market-deformation-geometry",
+      "commit": "9ce3ae38fbeea8cb46bad74b013a30c0dc16da53",
+      "tree": "4566d79e23937d0da4c3b66a3cd5f4df5eeba82f",
+      "rights": "Publication reference only; no software redistribution.",
+      "files": {
+        "README.md": "a57d7a24826db6ebf8aaaa31c2d5200a4f87370f",
+        ".zenodo.json": "4ce3126c38c08ea9408dd252855f1726fdd39fee",
+        "market-deformation-geometry.tex": "cbbaa065c5688deefe8d0bd97531e81da5cb088b"
+      }
+    },
+    {
+      "id": "ada-v5",
+      "repository": "QSOLKCB/QEC-ADA",
+      "commit": "ca13751c91d5b8116c41dc5f9f099e91414dee89",
+      "tree": "9e59a099bda392e2ac305a18555ad663ffef46cb",
+      "rights": "Existing QEC-ADA baseline; preserve original bytes.",
+      "files": {
+        "docs/QADA400_DECODER_INTERFACE.md": "d67fc198c0b78e9eb2161271c9509490248ff163",
+        "docs/QADA504_SWITCHING_ENGINE.md": "ee5d71ec9fe8471e6075028885afd1b848b94bab",
+        "docs/QADA507_ADAPTIVE_QUQUART.md": "5a113931cca3a3c761d1b4159df700b64c148fb4",
+        "docs/QADA509_PACKED_REVOLUTION.md": "6794b0932e5781841e5177c140aeedb52ca7cc24"
+      }
+    }
+  ],
+  "duplicate_fork": {
+    "repository": "Moriarty1982/QEC",
+    "upstream": "QSOLKCB/QEC",
+    "commit": "27bbc798c4e38138ca5b0fff70b15c3271a1917d",
+    "tree": "256aa5a6bc60105ff5bd634ba3ecc6c0947262d9"
+  },
+  "donor_execution": "NOT_RUN",
+  "software_reuse": false
+}
