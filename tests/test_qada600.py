@@ -54,5 +54,52 @@ class ExcavationTests(unittest.TestCase):
             self.assertEqual(audit.audit_source({**source, "tree": "0"*40}, root)["status"], "FAIL")
             self.assertEqual(audit.audit_source({**source, "commit": "0"*40}, root)["status"], "NOT_RUN")
 
+    def test_missing_objects_and_identity_controls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-C", tmp, *args], stderr=subprocess.DEVNULL
+                ).decode().strip()
+
+            git("init", "--object-format=sha1")
+            (root / "nested").mkdir()
+            (root / "nested" / "a.txt").write_text("original")
+            git("add", "nested/a.txt")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                "-c", "commit.gpgsign=false", "commit", "-m", "fixture")
+            source = {"id": "test", "commit": git("rev-parse", "HEAD"),
+                      "tree": git("rev-parse", "HEAD^{tree}"),
+                      "files": {"nested/a.txt": git("rev-parse", "HEAD:nested/a.txt")}}
+            subtree = git("rev-parse", "HEAD:nested")
+            blob = source["files"]["nested/a.txt"]
+            self.assertEqual(audit.audit_source(source, root)["status"], "PASS")
+
+            for kind, oid in (("commit", source["commit"]), ("root tree", source["tree"]),
+                              ("subtree", subtree), ("blob", blob)):
+                with self.subTest(kind=kind):
+                    obj = root / ".git" / "objects" / oid[:2] / oid[2:]
+                    original = obj.read_bytes()
+                    obj.unlink()
+                    try:
+                        self.assertEqual(audit.audit_source(source, root)["status"], "NOT_RUN")
+                        if kind == "root tree":
+                            self.assertEqual(audit.audit_source(
+                                {**source, "tree": "0"*40}, root)["status"], "FAIL")
+                    finally:
+                        obj.write_bytes(original)
+                    self.assertEqual(audit.audit_source(source, root)["status"], "PASS")
+
+            self.assertEqual(audit.audit_source(
+                {**source, "files": {"nested/missing.txt": blob}}, root)["status"], "FAIL")
+            self.assertEqual(audit.audit_source(
+                {**source, "files": {"nested/a.txt": subtree}}, root)["status"], "FAIL")
+            self.assertEqual(audit.audit_source(
+                {**source, "commit": blob}, root)["status"], "FAIL")
+            self.assertEqual(audit.audit_source(
+                {**source, "commit": "bad-id"}, root)["status"], "FAIL")
+
+
 if __name__ == "__main__":
     unittest.main()

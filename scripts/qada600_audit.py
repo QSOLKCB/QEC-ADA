@@ -12,22 +12,60 @@ import subprocess
 CATALOG = Path(__file__).resolve().parents[1] / "fixtures/qada600_sources.json"
 HEX = re.compile(r"[0-9a-f]{40}")
 
-def git(root, *args):
-    return subprocess.run(
+class MissingObject(Exception):
+    """An exact object is absent from the offline store."""
+
+
+def git(root, *args, input_data=None, check_stderr=False):
+    result = subprocess.run(
         ["git", "--no-replace-objects", "-C", str(root), *args],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+        input=input_data, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
         env={**__import__("os").environ, "GIT_NO_LAZY_FETCH": "1"},
         timeout=30,
-    ).stdout
+    )
+    if check_stderr and result.stderr:
+        raise ValueError("Git object inspection reported an error")
+    return result.stdout
+
 
 def object_bytes(root, kind, oid):
     if not HEX.fullmatch(oid):
         raise ValueError("invalid object ID")
-    data = git(root, "cat-file", kind, oid)
+    info = git(root, "cat-file", "--batch-check=%(objectname) %(objecttype)",
+               input_data=(oid + "\n").encode("ascii"), check_stderr=True)
+    if info == (oid + " missing\n").encode("ascii"):
+        raise MissingObject(kind + " unavailable: " + oid)
+    if info != (oid + " " + kind + "\n").encode("ascii"):
+        raise ValueError("object type/identity mismatch: " + oid)
+    data = git(root, "cat-file", kind, oid, check_stderr=True)
     digest = hashlib.sha1(kind.encode() + b" " + str(len(data)).encode() + b"\0" + data).hexdigest()
     if digest != oid:
         raise ValueError("object digest mismatch")
     return data
+
+
+def check_path(root, tree, path, oid):
+    """Follow only the selected path, verifying each required tree object."""
+    parts = path.split("/")
+    if any(part in ("", ".", "..") for part in parts) or not HEX.fullmatch(oid):
+        raise ValueError("invalid path/blob anchor: " + path)
+    for i, part in enumerate(parts):
+        object_bytes(root, "tree", tree)
+        entries = git(root, "ls-tree", "-z", tree, check_stderr=True).split(b"\0")
+        matches = [entry.split(b"\t", 1)[0].split()
+                   for entry in entries if b"\t" in entry
+                   and entry.split(b"\t", 1)[1] == part.encode("utf-8")]
+        if len(matches) != 1:
+            raise ValueError("path/blob mismatch: " + path)
+        mode, kind, actual = matches[0]
+        if i == len(parts) - 1:
+            if mode not in (b"100644", b"100755") or kind != b"blob" or actual != oid.encode("ascii"):
+                raise ValueError("path/blob mismatch: " + path)
+        else:
+            if mode != b"040000" or kind != b"tree":
+                raise ValueError("path/tree mismatch: " + path)
+            tree = actual.decode("ascii")
+
 
 def packing(n, bits):
     if type(n) is not int or n not in (3, 5, 8) or type(bits) is not int or bits not in (2, 4):
@@ -56,25 +94,14 @@ def audit_source(source, root):
     try:
         commit = source["commit"]
         tree = source["tree"]
-        # Resolve the exact commit without relying on the working tree.
-        try:
-            git(root, "cat-file", "-e", commit + "^{commit}")
-        except subprocess.CalledProcessError:
-            return {"status": "NOT_RUN", "reason": "commit unavailable"}
         body = object_bytes(root, "commit", commit)
         if body.splitlines()[0] != b"tree " + tree.encode("ascii"):
             raise ValueError("commit/tree mismatch")
         object_bytes(root, "tree", tree)
         result = {}
         for path, oid in sorted(source["files"].items()):
-            entry = git(root, "ls-tree", "-z", commit, "--", path)
-            if entry not in [f"{mode} blob {oid}\t{path}\0".encode()
-                             for mode in ("100644", "100755")]:
-                raise ValueError("path/blob mismatch: " + path)
-            try:
-                data = object_bytes(root, "blob", oid)
-            except subprocess.CalledProcessError:
-                return {"status": "NOT_RUN", "reason": "blob unavailable: " + path}
+            check_path(root, tree, path, oid)
+            data = object_bytes(root, "blob", oid)
             result[path] = oid
             if source["id"] == "companion" and path == "tools/krypto/beispiel_k419_strom.txt":
                 stats = example(data)
@@ -82,6 +109,8 @@ def audit_source(source, root):
         if source["id"] == "companion" and "tools/krypto/beispiel_k419_strom.txt" in result:
             out["example"] = stats
         return out
+    except MissingObject as exc:
+        return {"status": "NOT_RUN", "reason": str(exc)}
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         return {"status": "FAIL", "reason": str(exc)}
 
