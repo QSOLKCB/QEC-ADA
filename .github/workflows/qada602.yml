@@ -1,0 +1,41 @@
+name: QADA-602 switchboard
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  switchboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Exact route equivalence and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2 -gnata
+          export QADA602_NATIVE="$PWD/build/bin/qec_ququart_oracle_cli"
+          test -x "$QADA602_NATIVE"
+          mkdir -p evidence/qada602
+          QADA602_EVIDENCE="$PWD/evidence/qada602/normal.json" python3 -m unittest discover -s tests -p test_qada602.py -v 2>&1 | tee evidence/qada602/normal.log
+          QADA602_EVIDENCE="$PWD/evidence/qada602/optimized.json" python3 -O -m unittest discover -s tests -p test_qada602.py -v 2>&1 | tee evidence/qada602/optimized.log
+          cmp evidence/qada602/normal.json evidence/qada602/optimized.json
+          git rev-parse HEAD > evidence/qada602/commit.txt
+          git rev-parse 'HEAD^{tree}' > evidence/qada602/tree.txt
+          sha256sum "$QADA602_NATIVE" > evidence/qada602/native.sha256
+          (cd evidence/qada602 && sha256sum *.json *.log *.txt native.sha256 > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada602-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada602/
+          if-no-files-found: error
+          retention-days: 30
