@@ -1,0 +1,23 @@
+{
+  "schema": "qada606.owner-transcript.v1",
+  "source": "Owner terminal transcript; raw files not supplied",
+  "commit": "7f663bc33fb40bc4c0a30064dc83d18ea78148da",
+  "tree": "31586a6074e501a5f89653c484612cbb5e75e5dd",
+  "native_sha256": "9e66c30265da8af44779e830914b7a8e398ece2637f4d69809c34157d60f8a91",
+  "experiment_sha256": "d86f17fbc1da9026305ca2e0fe33c931af0bb217d64f352779a0a215fdc05fec",
+  "observed_sha256": "06765848380a7075fe513b1dc5d30975f5571e8413282293359b8e1991858bd2",
+  "normal": {
+    "passed": 6,
+    "seconds": "1.088"
+  },
+  "optimized": {
+    "passed": 6,
+    "seconds": "1.086"
+  },
+  "observation_replay": "PASS",
+  "spectral_replay": "PASS",
+  "owner_counts_match": true,
+  "owner_file_digest_matches": true,
+  "regenerated_qada605_file_sha256": "039270b434cb7bad9821b0a5e4907022e73eed9f316753a99efc1d791dff49ca",
+  "numeric_bins_compared": 18240
+}
