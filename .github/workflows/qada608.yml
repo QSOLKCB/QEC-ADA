@@ -1,0 +1,44 @@
+name: QADA-608 second inquisition
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inquisition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Adversarial qualification and exact replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada608
+          gprbuild -p -P qada502.gpr -cargs:Ada -O2 -gnata 2>&1 | tee evidence/qada608/build.log
+          export QADA608_NATIVE="$PWD/build/bin/qec_ququart_oracle_cli"
+          test -x "$QADA608_NATIVE"
+          python3 -m unittest discover -s tests -p test_qada608.py -v 2>&1 | tee evidence/qada608/normal.log
+          python3 -O -m unittest discover -s tests -p test_qada608.py -v 2>&1 | tee evidence/qada608/optimized.log
+          python3 -m scripts.qada608_inquisition --native "$QADA608_NATIVE" --output evidence/qada608/inquisition.json
+          python3 -O -m scripts.qada608_inquisition --native "$QADA608_NATIVE" --verify evidence/qada608/inquisition.json
+          python3 -m scripts.qada608_proof --output evidence/qada608/proof.json
+          git rev-parse HEAD > evidence/qada608/commit.txt
+          git rev-parse 'HEAD^{tree}' > evidence/qada608/tree.txt
+          sha256sum "$QADA608_NATIVE" > evidence/qada608/native.sha256
+          (cd evidence/qada608 && sha256sum *.json *.log *.txt native.sha256 > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qada608-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada608/
+          if-no-files-found: error
+          retention-days: 30

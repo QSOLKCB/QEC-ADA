@@ -1,0 +1,41 @@
+{
+  "schema": "qada607.owner-transcript.v1",
+  "source": "Owner terminal transcript; raw files not supplied",
+  "commit": "97b59211fcbb76be192c782ed3b7f69526e9f42a",
+  "tree": "08226e92978b467e41914e3057b5aa72f0f87eb5",
+  "native_sha256": "9e66c30265da8af44779e830914b7a8e398ece2637f4d69809c34157d60f8a91",
+  "evidence_sha256": "c8c6506606ca0c4a9c2d7e7f5db2968279c877f1395c68a9b69c4a1e148fe0a6",
+  "tests": {
+    "normal": {
+      "passed": 7,
+      "seconds": "0.866"
+    },
+    "optimized": {
+      "passed": 7,
+      "seconds": "0.862"
+    },
+    "exact_replay": "PASS"
+  },
+  "supervisor": {
+    "state": {
+      "mode": "REVIEW",
+      "bad": 2,
+      "clean": 0
+    },
+    "advisories": [
+      "INSUFFICIENT_DIAGNOSTIC_EVIDENCE"
+    ],
+    "independent_votes": 0,
+    "statistical_authority": false,
+    "proposal_status": "PROPOSED_REVIEW_REQUIRED",
+    "proposal_plan_sha256": "6597343e45a30ab51966adcce265d429b2a910d6d51e7dbb907ead8854456586",
+    "changed_ids": 64,
+    "correction_authority": false,
+    "execution_authority": false
+  },
+  "pr_ci": {
+    "head": "0d788af3298016c74cac26669ccad71272d5c5fe",
+    "passed": 24,
+    "total": 24
+  }
+}
