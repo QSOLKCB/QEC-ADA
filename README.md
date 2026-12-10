@@ -1,264 +1,141 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <p align="center">
-  <img src="assets/qec-ada-banner.svg" alt="QEC-ADA v4.0.0 — The Adaptive Quantum Decoder, Generation IV · QSOL-IMC" width="1200">
+  <img src="assets/qec-ada-v6-banner.svg" alt="QEC-ADA — The Glass Box Revolution, Generation VI, QSOL-IMC" width="1200">
 </p>
-
-# QEC-ADA
 
 **Independent quantum error-correction research in Ada/SPARK and Python.**
 
-[![Release v4.0.0](https://img.shields.io/badge/release-v4.0.0-087F8C)](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0)
+[![Target v6.0.0](https://img.shields.io/badge/target-v6.0.0%20candidate-087F8C)](docs/RELEASE_NOTES_V6.md)
 [![License MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue)](LICENSE)
-[![Ada 2022](https://img.shields.io/badge/Ada-2022-213E63)](qec_ada.gpr)
+[![Ada 2022](https://img.shields.io/badge/Ada-2022-213E63)](qada502.gpr)
 [![Python stdlib](https://img.shields.io/badge/Python-stdlib-306998)](GETTING_STARTED.md)
-[![Bun 1.4.5](https://img.shields.io/badge/Bun-1.4.5-F3D5AE)](docs/QADA_OPT001_TOOLCHAIN.md)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-5463a8)](lean-toolchain)
 
 [![Correctness](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/validate.yml)
-[![Spacetime](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada403.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada403.yml)
-[![Geometry](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada404.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada404.yml)
-[![Persistence](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada405.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada405.yml)
-[![Adaptive](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada406.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada406.yml)
-[![OPT-001](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt001.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt001.yml)
-[![OPT-002](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt002.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada-opt002.yml)
-[![Scoped SPARK proof](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/proof.yml/badge.svg)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/proof.yml)
+[![Glass Box](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada601.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada601.yml)
+[![Switchboard](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada602.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada602.yml)
+[![Triple Lattice](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada603.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada603.yml)
+[![Observatory](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada604.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada604.yml)
+[![Coincidence](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada605.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada605.yml)
+[![Spectral](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml)
+[![Supervisor](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml)
+[![Inquisition](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml)
+[![Dossier](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada610.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada610.yml)
 
-[**Getting started**](GETTING_STARTED.md) · [**v4.0.0 release notes**](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0) · [**Documentation**](docs/README.md) · [**Generation IV roadmap**](ROADMAP-V4.md) · [**Generation V roadmap (proposed)**](ROADMAP-V5.md) · [**Research catalogue**](research/mine/README.md)
+Historical source-bound replay (immutable pre-dossier revision, not current-head execution badges):
+[![V Inquisition (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada508.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada508.yml)
+[![V candidate (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada509.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada509.yml)
+[![VI candidate (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada609.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada609.yml)
 
-The seven execution badges track main. The separate SPARK badge tracks the
-latest applicable proof workflow (relevant PRs or manual dispatch), not
-a proof of every main commit. Immutable release evidence is recorded below.
+[Getting started](GETTING_STARTED.md) · [Release dossier](docs/QADA610_REVOLUTION_DOSSIER.md) · [Release notes draft](docs/RELEASE_NOTES_V6.md) · [Limitations and negative evidence](docs/QADA610_LIMITATIONS.md) · [Roadmap VI](ROADMAP-V6.md) · [Historical documentation](docs/README.md)
 
-## The adaptive quantum decoder
+## The Glass Box Revolution
 
-QEC-ADA independently implements selected deterministic finite-field kernels
-and bounded quantum decoding research from [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC).
-It is not a fork or complete source port. Generation IV combines native Ada
-joint-message arithmetic with Python graph preparation, candidate search,
-logical classification and replay. Bun is optional orchestration, required
-for full matched Python/Bun qualification. Core execution is local-first:
-no Node.js, npm, Docker, CDN, cloud service or GPU is required.
+**Switch the requests. Preserve the mathematics. Expose the evidence. Isolate the execution.**
 
-**Observe · Propagate · Correlate · Remember · Infer · Eliminate · Independently verify.**
+Generation VI builds an optional observation and governance architecture around the unchanged native packed-ququart radius-one decoder. It independently reimplements selected mathematical and engineering ideas from [QSOLKCB/QEC](https://github.com/QSOLKCB/QEC), not a complete mechanical port. The native decoder remains directly usable without the Switchboard, Observatory, Supervisor, external frameworks, network, GPU, Node/npm or Docker.
 
-[v4.0.0 — THE ADAPTIVE QUANTUM DECODER](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0)
-was published 8 December 2026 (Adelaide), completing seven Generation IV
-missions, two knowledge excavations and two optimization companions.
+The qualified research target is v6.0.0; publication and production promotion are not authorized by a test receipt. The owner-qualified pre-dossier commit is [0273f5e](https://github.com/QSOLKCB/QEC-ADA/blob/0273f5ee7888bb2606ea4a93611ab99214401191/docs/QADA609_GLASS_BOX_REVOLUTION.md), tree `e5e7d60cc74327985936f3c379884fb1062c1e51`. PR #70 passed all 26 observed CI workflows on its head; the owner validated the matching merged tree and separately executed Lean 4.36.0. The dossier refresh is a distinct source revision and requires its own qualification.
 
-| Released qualification | Evidence |
-| --- | ---: |
-| Final physical histories | 60,361 (60,073 exhaustive + 288 sampled) |
-| Exact adaptive observation-target matches | 260/260, including refusal controls |
-| Native history-cost probe | 115/115 |
-| Historical source blobs protected by OPT-002 | 263/263 |
-| Final post-merge execution workflows | 7/7 |
-| Original scientific result vs accelerated replay | Exact digest match |
+```mermaid
+flowchart LR
+    O[Operator] --> S[Switchboard]
+    S --> G[Typed Glass Box]
+    D[Direct native path] --> G
+    G --> N[Native Ada decoder]
+    N --> E[Immutable receipt]
+    E --> V[Observatory]
+    V --> L[Triple Lattice]
+    V --> C[Coincidence / spectral evidence]
+    C --> U[Supervisor]
+    V --> U
+    U --> R[Reservation guard]
+    R -. Review only .-> O
+```
+
+The decoder accepts an ideal measured 8-bit syndrome for the fixed packed [[5,1,3]]_4 model and a fixed radius-one policy. FOUND means a syndrome-consistent representative, not logical success. Refusal carries no correction; offline physical-truth evaluation is separate. Routing and observation cannot change mathematical authority. The guarded v6 entry point preflights history and withholds proposals losing existing simulated reservations; it never executes a future plan.
 
 ## Quick start
 
-Install Ada 2022-capable GNAT, GPRbuild and Python. Full qualification also
-requires Linux, GNU time and Bun 1.4.5. GNATprove is a separate proof tool.
-
-```bash
+```sh
 git clone https://github.com/QSOLKCB/QEC-ADA.git
 cd QEC-ADA
-git switch --detach v4.0.0
-gprbuild -p -P qec_ada.gpr -cargs:Ada -O2 -gnata
-./build/bin/qec_ada gf3 add 1 2
-./build/bin/qec_ada selftest qutrit
+git rev-parse HEAD HEAD^{tree}
+gprbuild -p -P qada502.gpr -cargs:Ada -O2 -gnata
+./build/bin/qec_ququart_oracle_cli decode packed-ququart.v1 0
+gprbuild -p -f -P qada603.gpr -cargs:Ada -O2 -gnata -gnatwe
+./build/bin/qec_lattice_603_cli transform 3 2 0 0000000000000000 0000000000000000
 ```
 
-For complete builds, API examples, regression suites, historical
-experiments, qualification receipts, A/B benchmarks, offline GUI, donor
-audits and proof commands, follow [GETTING_STARTED.md](GETTING_STARTED.md).
+The first command prints `0 0`; the second native CLI prints two zero words. Use Python 3.11+ (prefer `uv run --no-project python`), GNAT with Ada 2022 support and GPRbuild. Lean is optional for direct execution; use the pinned toolchain for scoped proof. [Full commands and replay guide](GETTING_STARTED.md).
 
-## Four generations
-
-| Generation | Published release | Research scope |
-| --- | --- | --- |
-| I | [v1.0.0 — The Verified Quantum Kernel](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v1.0.0) | [Exact algebra, bounded GF(3) qutrit/toric decoders, configurable codes, scoped proof and performance](ROADMAP.md) |
-| II | [v2.0.0 — The Self-Correcting Machine](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v2.0.0) | [Classical computational recovery, Dixon algebra, tomography, routing, codec and journal](ROADMAP-V2.md) |
-| III | [v3.0.0 — The Persistence Engine](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v3.0.0) | [Recurrence, compensator, Dirac bridge, archive, HMM, continuous refinement and guarded recovery](ROADMAP-V3.md) |
-| IV | [v4.0.0 — The Adaptive Quantum Decoder](https://github.com/QSOLKCB/QEC-ADA/releases/tag/v4.0.0) | [Native BP, joint/spacetime decoding, geometry, persistence and invariant-driven routing](ROADMAP-V4.md) |
-
-Classical computation faults in Generations II–III and quantum Pauli-error
-models in Generation IV are distinct experimental domains.
-
-### Generation IV missions
+## Ten missions
 
 | Mission | Guide | Scope |
-| --- | --- | --- |
-| [QADA-400](https://github.com/QSOLKCB/QEC-ADA/pull/38) | [Decoder Interface](docs/QADA400_DECODER_INTERFACE.md) | Immutable syndrome-only contracts; exact small-code and radius-one oracles. |
-| [QADA-401](https://github.com/QSOLKCB/QEC-ADA/pull/41) | [Belief Propagation Engine](docs/QADA401_BELIEF_PROPAGATION.md) | Native sparse GF(2)/GF(3) CSS min-sum, trace parity and bounded reuse. |
-| [QADA-402](https://github.com/QSOLKCB/QEC-ADA/pull/42) | [Joint Decoder](docs/QADA402_JOINT_DECODER.md) | Joint Pauli costs, mixed commuting stabilizers, affine search and coset refusal. |
-| [QADA-403](https://github.com/QSOLKCB/QEC-ADA/pull/44) | [Spacetime Decoder](docs/QADA403_SPACETIME_DECODER.md) | Data/readout histories and perfect initial/terminal syndrome boundaries. |
-| [QADA-404](https://github.com/QSOLKCB/QEC-ADA/pull/45) | [Correlation Engine](docs/QADA404_CORRELATION_ENGINE.md) | Disjoint-pair synthetic geometry, same-pool ablations and family holdouts. |
-| [QADA-405](https://github.com/QSOLKCB/QEC-ADA/pull/46) | [Persistent Decoder](docs/QADA405_PERSISTENT_DECODER.md) | Sealed historical archive and guarded experimental ranking. |
-| [QADA-406](https://github.com/QSOLKCB/QEC-ADA/pull/47) | [Adaptive Quantum Decoder](docs/QADA406_ADAPTIVE_DECODER.md) | Exact zero-history route and separate conservative consensus. |
+|---|---|---|
+| QADA-600 | [MORIARTY EXCAVATION](docs/QADA600_MORIARTY_EXCAVATION.md) | Historical architecture, provenance and rights |
+| QADA-601 | [GLASS BOX](docs/QADA601_GLASS_BOX.md) | Typed syndrome-only native admission |
+| QADA-602 | [SWITCHBOARD](docs/QADA602_SWITCHBOARD.md) | Whole-request deterministic routing |
+| QADA-603 | [TRIPLE LATTICE](docs/QADA603_TRIPLE_LATTICE.md) | Packed geometry, masks, 48 symmetries |
+| QADA-604 | [OBSERVATORY](docs/QADA604_OBSERVATORY.md) | Five-stage read-only observation |
+| QADA-605 | [COINCIDENCE ENGINE](docs/QADA605_COINCIDENCE_ENGINE.md) | Friedman/Kasiski and matched nulls |
+| QADA-606 | [SPECTRAL INVARIANT](docs/QADA606_SPECTRAL_INVARIANT.md) | Exact shared lag representation |
+| QADA-607 | [SUPERVISOR](docs/QADA607_SUPERVISOR.md) | Bounded advisory governance |
+| QADA-608 | [SECOND INQUISITION](docs/QADA608_SECOND_INQUISITION.md) | Adversarial witnesses and scoped proof |
+| QADA-609 | [GLASS BOX REVOLUTION](docs/QADA609_GLASS_BOX_REVOLUTION.md) | Guarded proposal and reproducible candidate |
+| QADA-610 | [REVOLUTION DOSSIER](docs/QADA610_REVOLUTION_DOSSIER.md) | Publication, owner evidence and source identity |
 
-### Research and optimization companions
+## Evidence at a glance
 
-| Companion | Contribution |
-| --- | --- |
-| [MINE-001 · Knowledge Excavation](research/mine/README.md) ([#39](https://github.com/QSOLKCB/QEC-ADA/pull/39)) | Static source-pinned QEC catalogue, anchors, limits and independent qualification gates. |
-| [MINE-002 · Five Excavations](research/mine/QADA401_EXCAVATION.md) ([#40](https://github.com/QSOLKCB/QEC-ADA/pull/40)) | Finite fields, BP, joint inference, OSD and dependency-complete reuse. |
-| [OPT-001 · Toolchain Revolution](docs/QADA_OPT001_TOOLCHAIN.md) ([#43](https://github.com/QSOLKCB/QEC-ADA/pull/43)) | Mechanically derived bounded Ada batch workers; Python/Bun full output parity. |
-| [OPT-002 · Qualification Acceleration](docs/QADA_OPT002_QUALIFICATION.md) ([#48](https://github.com/QSOLKCB/QEC-ADA/pull/48)) | Independent request-local materialization, immutable archive indexes and full original/optimized equivalence. |
+| Qualified scope | Result |
+|---|---:|
+| Fixed syndrome domain | 256; 76 FOUND / 180 refusals |
+| QADA-608 clean native decisions per run | 1,792 |
+| Cube addresses and symmetries | 664 / 48 |
+| Combined GF(4) word-aligned payload + occupancy | 256 bytes |
+| QADA-605 frozen synthetic streams | 60 |
+| QADA-606 independent Fourier bins | 18,240 |
+| QADA-607 finite prefix comparisons | 15,625 |
+| Scoped Lean theorems | 3, owner execution PASS |
 
-## Decoder architecture
+Lattice storage excludes metadata and process allocation. The 3³ and 5³ views are lossy observations, not physical layouts or complete encodings of the 8³ source.
 
+### Performance — matched owner experiment
 
-```text
-Code + measured syndrome history + allowed geometry / prior
-    |
-    +-- validate model, dimensions, commutation and graph
-    |
-    +-- adaptive_exact
-    |     all observations zero -> exact zero-history correction
-    |     otherwise -> native joint BP -> bounded temporal candidate pool
-    |                  -> geometry ranking -> logical-coset refusal
-    |
-    +-- adaptive_consensus (experimental; archive required)
-          geometry + temporal OSD + guarded history
-          -> retain equivalent admitted geometry correction or refuse
+| Mode | Median (ms) | p95 (ms) |
+|---|---:|---:|
+| Direct native | 80.172 | 81.879 |
+| Glass Box | 136.701 | 138.309 |
+| Routed, observer off | 139.884 | 140.483 |
+| Routed, all views | 138.780 | 146.200 |
+| Separate lag calculation | 3.445 | 3.459 |
+| Shared lag invariant | 0.652 | 0.697 |
 
-Separate qualification:
-    physical histories -> independent evaluator -> logical outcomes
-    native traces <-> scalar reference -> source-bound receipt and replay
-```
+The lag workload showed **5.286× throughput and 81.08% less elapsed time** for the selected matched output (owner-reported full-precision ratio; table rounded). Six alternating rounds, one warmup per mode. Routes use 64 ordered syndromes; lag uses a separate 168-slot masked categorical sequence. Host wall time, including subprocesses where applicable; not native kernel acceleration. The separate lag baseline computes additional unused fields. The apparent -0.79% observer overhead is timing variation, not an acceleration or zero-cost claim.
 
-The interface uses X-then-Z coordinates over GF(2)/GF(3). Additive
-correction must cancel the measured syndrome. FOUND means syndrome-consistent
-admission, not guaranteed logical success; the independent evaluator checks
-the residual against the stabilizer row space. Refusal carries no
-correction. Planted fault truth never enters the decoder.
+### Formal evidence and limitations
 
-The synthetic geometry cost is six per nonidentity data event, three
-per scalar readout event, minus five for identical nonzero states on a
-declared disjoint pair in the same round. Every nonzero history has positive
-cost. All-zero observations admit the unique minimum zero history, permitting
-an exact shortcut. Invisible logical errors can still produce zero
-observations; zero syndrome does not establish zero physical error.
+The same theorem source first failed at Elan initialization (no default toolchain), then passed with Lean 4.36.0. Both receipts are preserved under [fixtures/qada610](fixtures/qada610/). The proof covers abstract protected-field preservation, base-4 roundtrip and conditional route erasure; implementation refinement to Ada/Python remains **NOT_ESTABLISHED**. No physical threshold, circuit-level recovery, durable HOLD or production adaptive promotion is claimed.
 
-## What the evidence establishes
+The original AUTO 2→1 delivery counterexample and three-call malformed-receipt replay limitation are preserved; the new guard only addresses those on its optional path. Friedman correctly identified 16/16 planted periods; Kasiski 15/16, with one missed, one false alarm and four insufficient null cases. These are small synthetic cohorts, not universal accuracy or calibrated statistical guarantees. See the [complete limitations register](docs/QADA610_LIMITATIONS.md).
 
-### Logical outcomes
+## Six generations
 
-Final 288 deterministic larger-model histories, reported separately from
-the 60,073 uniform exhaustive tiny-code controls. These are descriptive
-cohort counts, not physical hardware error-rate estimates.
+| Generation | Research programme |
+|---|---|
+| I | [The Verified Quantum Kernel](ROADMAP.md) |
+| II | [The Self-Correcting Machine](ROADMAP-V2.md) |
+| III | [The Persistence Engine](ROADMAP-V3.md) |
+| IV | [The Adaptive Quantum Decoder](ROADMAP-V4.md) |
+| V | [The Packed Revolution](ROADMAP-V5.md) · [Guide](docs/QADA509_PACKED_REVOLUTION.md) |
+| VI | [The Glass Box Revolution](ROADMAP-V6.md) |
 
-| Policy | Success | Logical failure | Unresolved |
-| --- | ---: | ---: | ---: |
-| Terminal only | 127 | 28 | 133 |
-| Spacetime OSD | 142 | 42 | 104 |
-| Independent pool | 139 | 29 | 120 |
-| Geometry | 148 | 31 | 109 |
-| Scrambled geometry | 143 | 43 | 102 |
-| Global frequency | 154 | 25 | 109 |
-| Conditional history | 150 | 26 | 112 |
-| Guarded history | 148 | 25 | 115 |
-| Shuffled history | 131 | 21 | 136 |
-| **Adaptive exact** | **148** | **31** | **109** |
-| Adaptive consensus | 139 | 23 | 126 |
+Earlier released guidance and all old blobs remain accessible at the [pre-dossier README](https://github.com/QSOLKCB/QEC-ADA/blob/0273f5ee7888bb2606ea4a93611ab99214401191/README.md) and [pre-dossier getting-started guide](https://github.com/QSOLKCB/QEC-ADA/blob/0273f5ee7888bb2606ea4a93611ab99214401191/GETTING_STARTED.md). The historical reference mirror is unchanged.
 
-Geometry recovered nine more histories than independent scoring and had
-twelve fewer logical failures than scrambled scoring. Conditional history
-did not beat global frequency in successful recovery count. Consensus
-refused eight baseline logical failures and nine baseline successes.
-Experimental promotion remains deferred; QADA-104/304/307 negative findings
-are preserved.
+## Attribution and licence
 
-### Measured and derived performance
+QSOL-IMC / Trent Slade and contributors; MPL-2.0 for QEC-ADA, with historical sources and third-party rights recorded in [NOTICE](NOTICE) and [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES/).
 
-| Experiment | Baseline → optimized | Observation |
-| --- | --- | --- |
-| QADA-406 one-shot decoder, sum of model medians | 952.389 → 838.266 ms | 11.98% lower elapsed time; 1.136×, owner Ryzen 9 5950X |
-| OPT-001 designated batch | 96 → 6 launches | 93.75% fewer launches, not an elapsed-time ratio |
-| OPT-002 seven-policy reconstruction lane | 118,552 → 16,936 calls | 101,616 eliminated; 85.71% fewer in this lane |
-| OPT-002 complete analysis | 28.395 → 23.798 s | 16.19% lower elapsed time |
-| OPT-002 search/verification | 8.537 → 4.270 s | 49.98% lower elapsed time |
+Special thanks to **Marc Brendecke** ([@Moriarty1982](https://github.com/Moriarty1982), ORCID 0009-0009-4034-598X) for inspiring the recurrence, matched Markov null, categorical spectral identity and optional evidence interoperability investigations. The source dossier pins [QuantumSphere-Unfold](https://github.com/Moriarty1982/QuantumSphere-Unfold) and the QAM handoff; no donor source copied or executed in Generation VI, no claimed QAM compatibility or transferred proof. See [QADA-600](docs/QADA600_MORIARTY_EXCAVATION.md).
 
-QADA-406 uses three alternating paired trials, eight targets per model
-including one all-zero observation; the aggregate is a sum of eight
-medians, not a separate trial. OPT-002 is one matched CI A/B pair
-([execution](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47935171223)).
-Final owner main-bound receipt: 35.17 s creation, 31.91 s replay (67.08 s
-combined); reported peak RSS 171,336 / 171,512 KiB. These are bounded
-workload observations, not universal speedup or isolated kernel-memory
-claims.
-
-### Proof and release identity
-
-The scoped SPARK history-cost proof passed on the QADA-406 prospective
-merge tree. Its Ada scalar units and proof configuration remained unchanged
-through v4.0.0. The native probe checks 97 pair, 13 single-site and five
-readout cases. [Proof run](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47928065618).
-This does not prove the whole hybrid decoder, Python refinement, BP
-convergence or correct quantum logical recovery.
-
-All seven final execution workflows passed:
-[correctness](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47936732229),
-[adaptive](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47936732219) and
-[OPT-002](https://github.com/QSOLKCB/QEC-ADA/actions/runs/47936732134).
-
-| Immutable v4.0.0 evidence | Identity |
-| --- | --- |
-| [Commit](https://github.com/QSOLKCB/QEC-ADA/commit/ff1762f147826b9e37841fadb5018742cb462758) | `ff1762f147826b9e37841fadb5018742cb462758` |
-| Tree | `5feebe9f99f67b1ed170e721f01ce84c3e7f9cca` |
-| Owner final receipt SHA-256 | `1913f9eb7d8b2e2d0e30506781317b66cb9f352618f992f2fe76543df4fcc708` |
-| Scientific result SHA-256 | `21a5796682ca4029936824ed3cfc6277efdb76e710731c547e91dba33a69b3d1` |
-| Training archive SHA-256 | `84efb5f3f099ec2fae9388affe37b5d0351f900dadaa04c765d794e9e1e2b28c` |
-
-Owner-reported receipts bind the release commit, runtime, binaries and
-source identities, not arbitrary later main commits. New documentation
-does not move the tag. Fresh receipts bind their own revision; verify
-historical receipts at their original revision.
-
-## Repository map
-
-| Location | Role |
-| --- | --- |
-| [src/](src/) | Native Ada command-line programs |
-| [codes/](codes/), [decode/](decode/README.md) | Preserved native kernels and historical decoder inventory |
-| [dec/](dec/) | Generation IV contracts, native factors, history search, adaptive API and independent evaluator |
-| [routing/](routing/), [spectral/](spectral/) | Classical routing and graph observatories |
-| [invariants/](invariants/), [spark/](spark/), [formal/](formal/) | Contracts, scoped proof targets and theorem traceability |
-| [scripts/](scripts/), [tests/](tests/) | Offline tools, experiments, receipts and regression suites |
-| [fixtures/](fixtures/), [research/](research/) | Frozen protocols, reference identities and research findings |
-| [docs/](docs/README.md), [cli/](cli/README.md) | Technical guides and historical reference documentation |
-| [gui/](gui/) | Offline HTML/CSS/JavaScript document browser and GF(3) demonstration |
-| [assets/](assets/) | Local documentation artwork |
-
-Open `gui/index.html` locally or run
-`uv run --no-project python scripts/qecada.py gui`. The GUI does not
-execute Ada or prove programs. Historical guides retain their original
-framing; see the [original README at the immutable tag](https://github.com/QSOLKCB/QEC-ADA/blob/v4.0.0/README.md)
-for previous front-page context.
-
-## Research discipline and related projects
-
-QEC-ADA distinguishes source inspection, execution, independent equivalence,
-formal proof and physical evidence. Negative experiments, logical failures,
-ambiguity and explicit refusals remain first-class research outcomes.
-No circuit-level fault tolerance, hardware threshold, universal decoding
-advantage or full historical QEC parity is claimed.
-
-- [QEC](https://github.com/QSOLKCB/QEC): primary research donor at
-  `27bbc798c4e38138ca5b0fff70b15c3271a1917d`. The [reference mirror](docs/reference/qec/)
-  preserves original bytes; [manifest](fixtures/qec_reference_manifest.json) records
-  103 files and documented exclusions.
-- [INVARIANT v1.0.0](https://github.com/QSOLKCB/INVARIANT/releases/tag/v1.0.0):
-  semantic identity, finite falsification and exact work elimination.
-  Its Lean theorems are not transferred to unrelated code.
-- [OPT](https://github.com/QSOLKCB/OPT): invariant-driven optimization patterns
-  and matched performance evidence.
-
-[AGENTS.md](AGENTS.md) records source preservation, evidence and review policy.
-
-## License and attribution
-
-Copyright 2026 QSOL-IMC / Trent Slade and contributors.
-[MPL-2.0](LICENSE); retain [NOTICE](NOTICE), donor attribution and
-[third-party license boundaries](THIRD_PARTY_LICENSES/).
-
-**QSOL-IMC — Correctness outranks speed.**
+**Mathematical integrity · architectural independence · computational efficiency · reproducible evidence.**

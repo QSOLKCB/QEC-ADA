@@ -1,0 +1,85 @@
+{
+  "schema": "qada610.owner-qualification.v1",
+  "source": "Owner terminal transcript; raw large artifacts held by owner, not uploaded. Proof receipts reconstructed from complete pasted JSON and checked against supplied SHA-256.",
+  "qualified_commit": "0273f5ee7888bb2606ea4a93611ab99214401191",
+  "qualified_tree": "e5e7d60cc74327985936f3c379884fb1062c1e51",
+  "qualified_pr_head": "f3321aefbd526d2db5c68d0771564bf22685d6ba",
+  "pr": 70,
+  "pr_ci": {
+    "passed": 26,
+    "total": 26
+  },
+  "native_sha256": "9e66c30265da8af44779e830914b7a8e398ece2637f4d69809c34157d60f8a91",
+  "tests": {
+    "normal": {
+      "passed": 6,
+      "seconds": "0.074"
+    },
+    "optimized": {
+      "passed": 6,
+      "seconds": "0.074"
+    },
+    "candidate_replay": "PASS",
+    "archive": "PASS"
+  },
+  "archive_checksums_passed": 8,
+  "artifacts": {
+    "performance.json": "04a6a4433185a0b8b754158459dc033256bdc808c70ba46430cdcd5ca412e601",
+    "release-candidate.json": "6f2f3d8ff2c6d106d748e6ff3fb4eacc27276bb7d91f14ceed6e56bb63863725",
+    "semantic.json": "6088278ea47cb23b14eac3f9a1d10a369705cd1a1dae0b172ad246966b9674cb",
+    "QEC-ADA-v6-candidate.zip": "2232fcebdf1337d5b4a63ad409cad944edaa32c64245e828fbf4e6cf7e59da93",
+    "QADA608-proof-initial-failure.json": "34a3ad29c771c7456953ca832ce943c4f49a3a9be7d9bbed75a78c7b3f1d0ec5",
+    "QADA608-proof-qualified.json": "8a0dfdb0e0f6f779b2be6df8db0bd702b6faadcb1961dfb4cc91a7665b7618a6"
+  },
+  "proof": {
+    "initial_status": "FAIL",
+    "cause": "Elan 4.1.2 had installed toolchains but no active default; lean --version failed before theorem elaboration.",
+    "qualified_status": "PASS",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "compiler_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "source_sha256": "9695469787fd48a8ae8e9aac4ab7c07cb4caa7e04f520b5feae06c8ca1729bae",
+    "theorems": [
+      "proposal_preserves_protected",
+      "digit_roundtrip",
+      "route_erasure"
+    ],
+    "refinement": "NOT_ESTABLISHED"
+  },
+  "performance": {
+    "scope": "Owner-reported rounded medians and nearest-rank p95, six alternating rounds after warmup; 64 ordered syndrome requests and separate 168-slot lag workload; projected output equality; host wall time, not kernel time",
+    "routes_ms": {
+      "native": {
+        "median": "80.172",
+        "p95": "81.879"
+      },
+      "glass": {
+        "median": "136.701",
+        "p95": "138.309"
+      },
+      "routed": {
+        "median": "139.884",
+        "p95": "140.483"
+      },
+      "observed": {
+        "median": "138.780",
+        "p95": "146.200"
+      }
+    },
+    "lag_ms": {
+      "separate": {
+        "median": "3.445",
+        "p95": "3.459"
+      },
+      "shared": {
+        "median": "0.652",
+        "p95": "0.697"
+      }
+    },
+    "reported_throughput_ratio": "5.286",
+    "reported_elapsed_reduction_percent": "81.08",
+    "reported_observer_overhead_percent": "-0.79",
+    "observer_overhead_interpretation": "Timing variation; no acceleration or zero-overhead claim."
+  },
+  "release_authorized": false,
+  "production_promotion": false
+}

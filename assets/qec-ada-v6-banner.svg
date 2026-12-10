@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">QEC-ADA — The Glass Box Revolution</title>
+  <desc id="desc">Three nested isometric wireframe lattices, a protected mathematical core and ordered evidence lines on a dark industrial background.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07121f"/><stop offset="1" stop-color="#10283b"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#39e1d2" stop-opacity=".19"/><stop offset="1" stop-color="#39e1d2" stop-opacity=".02"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#48778a" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="url(#grid)" stroke="#35576b"/>
+  <path d="M32 34H92M32 34V94M1168 286H1108M1168 286V226" fill="none" stroke="#39e1d2" stroke-width="2"/>
+  <g font-family="monospace" fill="#83a8b8">
+    <text x="52" y="55" font-size="15" letter-spacing="3">QSOL-IMC / GENERATION VI</text>
+    <text x="54" y="252" font-size="14" letter-spacing="2" fill="#7ce8d6">SWITCH · PRESERVE · EXPOSE · ISOLATE</text>
+    <text x="54" y="280" font-size="13">ADA / SPARK  ·  EXACT REPLAY  ·  LOCAL-FIRST</text>
+  </g>
+  <text x="50" y="132" font-family="sans-serif" font-size="76" font-weight="700" fill="#f3f8fb">QEC-ADA</text>
+  <text x="54" y="180" font-family="sans-serif" font-size="32" font-weight="700" letter-spacing="1.4" fill="#63e0d4">THE GLASS BOX REVOLUTION</text>
+  <text x="54" y="215" font-family="sans-serif" font-size="19" fill="#b0c4cf">v6.0.0 candidate · one protected mathematical core</text>
+  <g transform="translate(990 157)" stroke-linejoin="round">
+    <path d="M0 -119L122 -57V65L0 127 -122 65V-57Z" fill="url(#glass)" stroke="#39e1d2" stroke-width="2"/>
+    <path d="M-122 -57L0 5 122 -57M0 5V127M0 -119V-44" fill="none" stroke="#39e1d2" stroke-width="2"/>
+    <g fill="none" stroke="#5ea4c1" opacity=".55">
+      <path d="M-91 -73L31 -11V111M-61 -88L61 -26V96M-30 -104L92 -42V81"/>
+      <path d="M-122 -26L0 36 122 -26M-122 4L0 66 122 4M-122 35L0 97 122 35"/>
+      <path d="M-91 -41V81M-61 -26V96M-30 -11V111"/>
+      <path d="M122 -57L0 -119 -122 -57"/>
+    </g>
+    <path d="M0 -70L72 -34V38L0 74 -72 38V-34Z" fill="#123846" fill-opacity=".85" stroke="#a3a9ff" stroke-width="2"/>
+    <path d="M-72 -34L0 2 72 -34M0 2V74" fill="none" stroke="#a3a9ff" stroke-width="2"/>
+    <path d="M0 -34L35 -16V19L0 37 -35 19V-16Z" fill="#09232e" stroke="#f2c879" stroke-width="2.5"/>
+    <path d="M-35 -16L0 2 35 -16M0 2V37" fill="none" stroke="#f2c879" stroke-width="2"/>
+    <circle cx="0" cy="2" r="6" fill="#f2c879"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#b0c4cf">
+    <text x="850" y="34">3³ / 5³ / 8³</text>
+    <text x="850" y="303">664 CELLS / 48 SYMMETRIES</text>
+  </g>
+</svg>

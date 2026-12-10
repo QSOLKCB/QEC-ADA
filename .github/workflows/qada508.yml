@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: 0273f5ee7888bb2606ea4a93611ab99214401191
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -50,7 +51,7 @@ jobs:
       - name: Retain hostile evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qada508-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          name: qada508-frozen-0273f5e-trigger-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada508/
           if-no-files-found: error
           retention-days: 30

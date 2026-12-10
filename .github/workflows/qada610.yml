@@ -1,0 +1,40 @@
+name: QADA-610 revolution dossier
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dossier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Publication scope, proof archive and current semantic replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada610
+          gprbuild -p -f -P qada502.gpr -cargs:Ada -O2 -gnata 2>&1 | tee evidence/qada610/build.log
+          NATIVE="$PWD/build/bin/qec_ququart_oracle_cli"
+          python3 -m unittest discover -s tests -p test_qada610.py -v 2>&1 | tee evidence/qada610/normal.log
+          python3 -O -m unittest discover -s tests -p test_qada610.py -v 2>&1 | tee evidence/qada610/optimized.log
+          python3 -m scripts.qada610_dossier --native "$NATIVE" --output evidence/qada610/candidate
+          python3 -O -m scripts.qada610_dossier --native "$NATIVE" --output evidence/qada610/candidate --verify
+          (cd evidence/qada610 && sha256sum *.log candidate/*.json candidate/*.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qada610-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada610/
+          if-no-files-found: error
+          retention-days: 30
