@@ -1,0 +1,46 @@
+{
+  "schema": "qada608.owner-transcript.v1",
+  "source": "Owner terminal transcript; raw artifacts not supplied",
+  "commit": "16ef5216609e982f578d558eccc7e36ae953120f",
+  "tree": "489ebfd216ea8504e379527a594d725d2fc4a340",
+  "native_sha256": "9e66c30265da8af44779e830914b7a8e398ece2637f4d69809c34157d60f8a91",
+  "inquisition_sha256": "2a24279950f14e1323a136ec4b01b573f68a1286cd39e8a3327a3f31f67c6b54",
+  "proof_sha256": "34a3ad29c771c7456953ca832ce943c4f49a3a9be7d9bbed75a78c7b3f1d0ec5",
+  "tests": {
+    "normal": {
+      "passed": 4,
+      "seconds": "0.054"
+    },
+    "optimized": {
+      "passed": 4,
+      "seconds": "0.055"
+    },
+    "replay": "PASS"
+  },
+  "proof": {
+    "status": "FAIL",
+    "cause": "UNKNOWN: proof.json diagnostic not supplied",
+    "refinement": "NOT_ESTABLISHED"
+  },
+  "auto": {
+    "explicit_delivered": 2,
+    "auto_delivered": 1,
+    "common_receipt_equal": true
+  },
+  "malformed_receipt": {
+    "admitted": false,
+    "historical_native_calls": [
+      0,
+      7,
+      9
+    ],
+    "future_calls": 0
+  },
+  "open_findings": [
+    "AUTO_NOT_MONOTONIC",
+    "MALFORMED_RECEIPT_REPLAY_COST",
+    "OBSERVATION_ALIASES",
+    "NO_DURABLE_HOLD",
+    "FORMAL_REFINEMENT_NOT_ESTABLISHED"
+  ]
+}
