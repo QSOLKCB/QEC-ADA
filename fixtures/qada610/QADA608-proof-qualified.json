@@ -1,0 +1,9 @@
+{
+  "output": "",
+  "refinement": "NOT_ESTABLISHED",
+  "schema": "qada608.proof.v1",
+  "scope": "abstract protected-field preservation and base4 arithmetic; no implementation refinement",
+  "source_sha256": "9695469787fd48a8ae8e9aac4ab7c07cb4caa7e04f520b5feae06c8ca1729bae",
+  "status": "PASS",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n"
+}
