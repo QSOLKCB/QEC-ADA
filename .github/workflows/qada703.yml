@@ -1,0 +1,42 @@
+name: QADA-700 to 703 harmonic lattice
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  harmonic-lattice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnat gprbuild
+      - name: Exact geometry, native differential and paired replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/qada703
+          gprbuild -p -P qada701.gpr -cargs:Ada -O2 -gnata -gnatwe
+          export QADA701_NATIVE="$PWD/build/bin/qec_e8_cli"
+          test -x "$QADA701_NATIVE"
+          python3 -m unittest discover -s tests -p test_qada700_703.py -v
+          python3 -O -m unittest discover -s tests -p test_qada700_703.py -v
+          args=(--native "$QADA701_NATIVE" --seed 703 --trials 20000)
+          python3 -m scripts.qada703_lab "${args[@]}" > evidence/qada703/paired.json
+          python3 -O -m scripts.qada703_lab "${args[@]}" --verify evidence/qada703/paired.json
+          git rev-parse HEAD 'HEAD^{tree}' > evidence/qada703/revision.txt
+          sha256sum "$QADA701_NATIVE" > evidence/qada703/native.sha256
+          (cd evidence/qada703 && sha256sum *.json *.txt native.sha256 > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qada703-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: evidence/qada703/
+          if-no-files-found: error
+          retention-days: 30
