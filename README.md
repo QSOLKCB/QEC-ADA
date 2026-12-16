@@ -1,11 +1,9 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<p align="center">
-  <img src="assets/qec-ada-v6-banner.svg" alt="QEC-ADA — The Glass Box Revolution, Generation VI, QSOL-IMC" width="1200">
-</p>
+# QEC-ADA · The Harmonic Lattice
 
 **Independent quantum error-correction research in Ada/SPARK and Python.**
 
-[![Target v6.0.0](https://img.shields.io/badge/target-v6.0.0%20candidate-087F8C)](docs/RELEASE_NOTES_V6.md)
+[![Target v7.0.0](https://img.shields.io/badge/target-v7.0.0%20candidate-087F8C)](docs/RELEASE_NOTES_V7.md)
 [![License MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue)](LICENSE)
 [![Ada 2022](https://img.shields.io/badge/Ada-2022-213E63)](qada502.gpr)
 [![Python stdlib](https://img.shields.io/badge/Python-stdlib-306998)](GETTING_STARTED.md)
@@ -20,6 +18,7 @@
 [![Spectral](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml)
 [![Supervisor](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml)
 [![Inquisition](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml)
+[![Nested qualification](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada709.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada709.yml)
 [![Geometric Shield](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada706.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada706.yml)
 [![Harmonic Lattice](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada703.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada703.yml)
 
@@ -30,15 +29,26 @@ Historical source-bound replay at the pre-dossier and dossier revisions
 [![V candidate (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada509.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada509.yml)
 [![VI candidate (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada609.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada609.yml)
 
-[Getting started](GETTING_STARTED.md) · [Release dossier](docs/QADA610_REVOLUTION_DOSSIER.md) · [Release notes draft](docs/RELEASE_NOTES_V6.md) · [Limitations and negative evidence](docs/QADA610_LIMITATIONS.md) · [Roadmap VI](ROADMAP-V6.md) · [Historical documentation](docs/README.md)
+[Getting started](GETTING_STARTED.md) · [Generation VI dossier](docs/QADA610_REVOLUTION_DOSSIER.md) · [Generation VI notes](docs/RELEASE_NOTES_V6.md) · [Limitations and negative evidence](docs/QADA610_LIMITATIONS.md) · [Roadmap VI](ROADMAP-V6.md) · [Historical documentation](docs/README.md)
 
-## Generation VII research preview
+## Generation VII · v7.0.0 research candidate
+
+[Qualification and reproduction guide](docs/QADA709_HARMONIC_LATTICE.md) · [Candidate release notes](docs/RELEASE_NOTES_V7.md) · [Fixed protocol](research/QADA709_PROTOCOL.md)
+
+**QADA-707–709** connect five four-mode GKP blocks to two packed ququart words. The native decoder accepts only the measured syndromes. Independent checks cover all 65,536 joint syndrome pairs and every pattern of a single outer word. An identical logical error on all five sites can still pass every outer check.
+
+The fixed experiment reports corrected, unresolved and logical outcomes separately. Direct cancellation helped on matched tones. The shield gave mixed results and stays experimental. The dossier command builds the source archive, qualification records and report locally. Owner qualification and release are separate steps.
 
 [The Harmonic Lattice · QADA-700–703](docs/QADA700-703_HARMONIC_LATTICE.md) adds an opt-in E8 geometry, native nearest-point decoder, four-mode GKP tableau and paired displacement laboratory. The Generation VI ququart decoder remains independent. QADA-610 replays the original dossier at `339bfd5`.
 
 [The Harmonic Observer, Counterwave and Geometric Shield · QADA-704–706](docs/QADA704-706_GEOMETRIC_SHIELD.md) compare three control policies on the same noisy observations. The counterwave helped on matched tones. A delayed or unrelated sensor made performance worse, and steering towards E8 boundaries had mixed results. Both controllers remain opt-in simulations.
 
-## The Glass Box Revolution
+## Generation VI · The Glass Box Revolution
+
+<p align="center">
+  <img src="assets/qec-ada-v6-banner.svg" alt="QEC-ADA — The Glass Box Revolution, Generation VI, QSOL-IMC" width="1200">
+</p>
+
 
 **Switch the requests. Preserve the mathematics. Expose the evidence. Isolate the execution.**
 

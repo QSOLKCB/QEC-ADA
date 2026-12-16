@@ -1,0 +1,63 @@
+{
+  "inquisition_sha256": "c9eec2d929478957485fad128a523898658dbc81228306c68691a4c29563779a",
+  "schema": "qada709.pins.v1",
+  "study_sha256": "b05c73ada03fee73e8976a6e25486900397ef6b0484c1edd8faa54ca1ecffb83",
+  "witnesses": {
+    "both_refused": {
+      "correction": null,
+      "input": "1144000000",
+      "logical": null,
+      "outcome": "DETECTED_UNRESOLVED",
+      "syndrome": "1818"
+    },
+    "clean": {
+      "correction": "0000000000",
+      "input": "0000000000",
+      "logical": 0,
+      "outcome": "CORRECTED",
+      "syndrome": "0000"
+    },
+    "logical_alias": {
+      "correction": "0000000000",
+      "input": "0101010101",
+      "logical": 1,
+      "outcome": "LOGICAL_FAILURE",
+      "syndrome": "0000"
+    },
+    "miscorrection": {
+      "correction": "0000000200",
+      "input": "0101000000",
+      "logical": 2,
+      "outcome": "LOGICAL_FAILURE",
+      "syndrome": "0900"
+    },
+    "split_sites": {
+      "correction": "0110000000",
+      "input": "0110000000",
+      "logical": 0,
+      "outcome": "CORRECTED",
+      "syndrome": "0801"
+    },
+    "stabilizer": {
+      "correction": "0000000000",
+      "input": "0102020100",
+      "logical": 0,
+      "outcome": "CORRECTED",
+      "syndrome": "0000"
+    },
+    "word_a_refused": {
+      "correction": null,
+      "input": "0104000000",
+      "logical": null,
+      "outcome": "DETECTED_UNRESOLVED",
+      "syndrome": "1800"
+    },
+    "word_b_refused": {
+      "correction": null,
+      "input": "1040000000",
+      "logical": null,
+      "outcome": "DETECTED_UNRESOLVED",
+      "syndrome": "0018"
+    }
+  }
+}
