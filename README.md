@@ -20,6 +20,7 @@
 [![Spectral](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml)
 [![Supervisor](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml)
 [![Inquisition](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml)
+[![Geometric Shield](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada706.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada706.yml)
 [![Harmonic Lattice](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada703.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada703.yml)
 
 Historical source-bound replay at the pre-dossier and dossier revisions
@@ -34,6 +35,8 @@ Historical source-bound replay at the pre-dossier and dossier revisions
 ## Generation VII research preview
 
 [The Harmonic Lattice · QADA-700–703](docs/QADA700-703_HARMONIC_LATTICE.md) adds an opt-in E8 geometry, native nearest-point decoder, four-mode GKP tableau and paired displacement laboratory. The Generation VI ququart decoder remains independent. QADA-610 replays the original dossier at `339bfd5`.
+
+[The Harmonic Observer, Counterwave and Geometric Shield · QADA-704–706](docs/QADA704-706_GEOMETRIC_SHIELD.md) compare three control policies on the same noisy observations. The counterwave helped on matched tones. A delayed or unrelated sensor made performance worse, and steering towards E8 boundaries had mixed results. Both controllers remain opt-in simulations.
 
 ## The Glass Box Revolution
 
