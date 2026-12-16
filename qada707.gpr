@@ -1,0 +1,12 @@
+project Qada707 is
+   for Source_Dirs use ("dec");
+   for Source_Files use ("qec_four_state.ads", "qec_four_state.adb",
+                         "qec_ququart_oracle.ads", "qec_ququart_oracle.adb",
+                         "qec_nested.ads", "qec_nested.adb", "qec_nested_cli.adb");
+   for Main use ("qec_nested_cli.adb");
+   for Object_Dir use "build/qada707-obj";
+   for Exec_Dir use "build/bin";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata");
+   end Compiler;
+end Qada707;
