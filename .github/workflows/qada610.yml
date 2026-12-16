@@ -1,4 +1,4 @@
-name: QADA-610 revolution dossier
+name: QADA-610 revolution dossier (frozen 339bfd5)
 on:
   push:
     branches: [main]
@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: 339bfd5e49d320ec4d4fdab0accc5fcdab7ed695
           persist-credentials: false
           fetch-depth: 0
       - name: Native toolchain
@@ -34,7 +35,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: qada610-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          name: qada610-frozen-339bfd5-trigger-${{ github.sha }}-attempt-${{ github.run_attempt }}
           path: evidence/qada610/
           if-no-files-found: error
           retention-days: 30

@@ -20,14 +20,20 @@
 [![Spectral](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada606.yml)
 [![Supervisor](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada607.yml)
 [![Inquisition](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada608.yml)
-[![Dossier](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada610.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada610.yml)
+[![Harmonic Lattice](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada703.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada703.yml)
 
-Historical source-bound replay (immutable pre-dossier revision, not current-head execution badges):
+Historical source-bound replay at the pre-dossier and dossier revisions
+
+[![VI dossier (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada610.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada610.yml)
 [![V Inquisition (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada508.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada508.yml)
 [![V candidate (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada509.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada509.yml)
 [![VI candidate (frozen)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada609.yml/badge.svg?branch=main)](https://github.com/QSOLKCB/QEC-ADA/actions/workflows/qada609.yml)
 
 [Getting started](GETTING_STARTED.md) · [Release dossier](docs/QADA610_REVOLUTION_DOSSIER.md) · [Release notes draft](docs/RELEASE_NOTES_V6.md) · [Limitations and negative evidence](docs/QADA610_LIMITATIONS.md) · [Roadmap VI](ROADMAP-V6.md) · [Historical documentation](docs/README.md)
+
+## Generation VII research preview
+
+[The Harmonic Lattice · QADA-700–703](docs/QADA700-703_HARMONIC_LATTICE.md) adds an opt-in E8 geometry, native nearest-point decoder, four-mode GKP tableau and paired displacement laboratory. The Generation VI ququart decoder remains independent. QADA-610 replays the original dossier at `339bfd5`.
 
 ## The Glass Box Revolution
 

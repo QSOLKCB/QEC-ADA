@@ -1,0 +1,10 @@
+project Qada701 is
+   for Source_Dirs use ("dec");
+   for Source_Files use ("qec_e8.ads", "qec_e8.adb", "qec_e8_cli.adb");
+   for Main use ("qec_e8_cli.adb");
+   for Object_Dir use "build/qada701-obj";
+   for Exec_Dir use "build/bin";
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata", "-gnatwa");
+   end Compiler;
+end Qada701;
